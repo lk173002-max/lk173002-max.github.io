@@ -294,3 +294,7 @@ input:not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--
 .report label{display:block;margin:12px 0 6px;font-weight:700;font-size:14px}
 .report textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bcc8cf;border-radius:8px;font:inherit;margin-bottom:8px}
 #qResEdit #qWinSub{display:block}
+.count-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px}
+.count-pick[hidden]{display:none}
+.count-pick button{padding:14px 0;border:1px solid #bcc8cf;border-radius:8px;background:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.count-pick button[aria-pressed="true"]{background:#0f6b62;border-color:#0f6b62;color:#fff}

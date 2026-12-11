@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212q")
+    aptsReady = fetch("data/apts.json?v=20261212r")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -239,11 +239,38 @@
       return;
     }
     $("#qWinTitle").textContent = "바깥 창 치수";
+    if (state.est.src === "표준") {
+      showCountPicker();
+      return;
+    }
     state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
-    $("#qWinSub").textContent = state.est.src === "표준" ? "추정 치수입니다. 우리 집과 창 개수가 다르면 빼거나 더 넣고, 치수를 고쳐 주세요." : "아파트 임의 치수입니다. 실제 치수로 바꾸면 더 정확합니다.";
+    $("#qWinSub").textContent = "아파트 임의 치수입니다. 실제 치수로 바꾸면 더 정확합니다.";
     $("#qWinMsg").textContent = "";
     renderWins();
     $("#qWinBox").hidden = false;
+  }
+  function showCountPicker() {
+    state.wins = [];
+    $("#qWinTitle").textContent = "우리 집 바깥 창은 몇 개인가요?";
+    $("#qWinSub").textContent = "이 평형은 실측 자료가 없습니다. 바깥과 맞닿은 창만 세어 골라 주세요(집 안쪽 창·작은 고정창 제외).";
+    $("#qWinMsg").textContent = "";
+    const box = $("#qCount");
+    box.innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button type="button" aria-pressed="false" data-n="${n}">${n}개</button>`).join("");
+    box.hidden = false;
+    const choose = (n) => {
+      const wins = template(state.est.pick, n) || [];
+      $$("button", box).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === n)));
+      state.est.windows = wins;
+      state.wins = wins.map((w) => ({ ...w, ow: w.w, oh: w.h }));
+      state.removed = [];
+      $("#qWinMsg").textContent = "";
+      renderWins();
+      if ($("#qResPrice")) { renderPrice(); $("#qResSave").disabled = false; }
+    };
+    $$("button", box).forEach((b) => b.addEventListener("click", () => choose(Number(b.dataset.n))));
+    renderWins();
+    $("#qWinBox").hidden = false;
+    if (state.est.pick.py <= 13) choose(2);
   }
   const BLANK_WINS = [["전면 창 1", "직접 입력"], ["전면 창 2", "직접 입력"], ["후면 창 1", "직접 입력"], ["후면 창 2", "직접 입력"]];
   const filled = () => (state.wins || []).filter((w) => w.w > 0 || w.h > 0);
@@ -261,7 +288,7 @@
       msg.textContent = "";
       return true;
     }
-    if (!state.wins.length) { msg.textContent = "바꿀 창을 하나 이상 넣어 주세요."; return false; }
+    if (!state.wins.length) { msg.textContent = state.est && state.est.src === "표준" ? "우리 집 바깥 창 개수를 먼저 골라 주세요." : "바꿀 창을 하나 이상 넣어 주세요."; return false; }
     const bad = state.wins.findIndex((w) => !(w.w >= 300 && w.w <= 10000 && w.h >= 300 && w.h <= 3000));
     if (bad >= 0) {
       msg.textContent = `${state.wins[bad].pos}: 가로는 300~10,000mm, 세로는 300~3,000mm 사이로 적어 주세요.`;
@@ -273,7 +300,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212q").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212r").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -286,41 +313,31 @@
     return { est: pick(EST.apts[key]) || pick(EST.apts[state.apt.name]) || standard(parseInt(b.dataset.py, 10), lo), base: pick((EST.base || {})[key]) };
   }
   // 실측이 없는 수도권 15년 이상 아파트는, 같은 평형대 실측에서 뽑은 대표 치수를 임시로 보여 줍니다.
-  // 실측이 없는 집: 전용면적·준공연도가 가장 가까운 실측 15집을 참고합니다.
-  function nearest(a, m2, hall, py) {
-    if (!EST.samples || py <= 13) return null;
-    const region = a.addr.split(" ").slice(0, 2).join(" ");
-    const near = EST.samples.filter((s) => s[3] === hall)
-      .map((s) => ({ s, d: Math.abs(Math.log(s[1] / m2)) + 0.15 * Math.abs(s[2] - a.year) / 10 + (s[4] === region ? 0 : 0.03) }))
+  // 실측이 없는 집: 손님이 고른 창 개수와 같은 실측 가운데 면적·준공연도가 가까운 집을 참고합니다.
+  const SMALL = [{ pos: "앞 외부창 1", w: 2700, h: 2300, kind: "롱창" }, { pos: "뒤 외부창 1", w: 1200, h: 1200, kind: "하프창" }];
+  function template(p, count) {
+    if (p.py <= 13 && count === 2) return SMALL;
+    const a = p.apt, region = a.addr.split(" ").slice(0, 2).join(" ");
+    let pool = EST.samples.filter((s) => s[3] === p.hall && s[5] === count);
+    if (!pool.length) pool = EST.samples.filter((s) => s[5] === count);
+    const near = pool.map((s) => ({ s, d: Math.abs(Math.log(s[1] / p.m2)) + 0.15 * Math.abs(s[2] - a.year) / 10 + (s[4] === region ? 0 : 0.03) }))
       .sort((x, y) => x.d - y.d).slice(0, 15).map((x) => x.s);
-    if (near.length < 5) return null;
-    const freq = {};
-    near.forEach((s) => (freq[s[5]] = (freq[s[5]] || 0) + 1));
-    const count = Number(Object.entries(freq).sort((x, y) => y[1] - x[1])[0][0]);
-    const same = near.filter((s) => s[5] === count);
-    const ratios = same.map((s) => s[6]).sort((x, y) => x - y);
+    if (!near.length) return null;
+    const ratios = near.map((s) => s[6]).sort((x, y) => x - y);
     const mid = ratios[Math.floor(ratios.length / 2)];
-    const rep = same.reduce((best, s) => (Math.abs(s[6] - mid) < Math.abs(best[6] - mid) ? s : best), same[0]);
-    const src = (EST.apts[rep[0]] || {})[rep[1]];
-    if (!src) return null;
-    const total = src.windows.reduce((t, w) => t + (w.w * w.h) / EST.div, 0);
-    const k = Math.min(1.25, Math.max(0.8, (mid * m2) / total));
-    return src.windows.map((w) => ({ ...w, w: Math.round((w.w * k) / 50) * 50 }));
+    const best = near.reduce((b, s) => (Math.abs(s[6] - mid) < Math.abs(b[6] - mid) ? s : b), near[0]);
+    const wins = ((EST.apts[best[0]] || {})[best[1]] || {}).windows;
+    if (!wins) return null;
+    const main = wins.filter((w) => w.kind !== "고정창");
+    const total = main.reduce((t, w) => t + (w.w * w.h) / EST.div, 0);
+    const k = Math.min(1.25, Math.max(0.8, (mid * p.m2) / total));
+    return main.map((w) => ({ ...w, w: Math.round((w.w * k) / 50) * 50 }));
   }
   function standard(py, m2) {
     const a = state.apt;
     if (!EST.std || !py || !a.year || new Date().getFullYear() - a.year < 15 || /주상복합/.test(a.name)) return null;
     const hall = a.corridor === "복도식" || (a.corridor === "혼합식" && py <= 22) ? "복도식" : "계단식";
-    const band = EST.bands.findIndex(([x, y]) => py >= x && py <= y);
-    const near = nearest(a, m2, hall, py);
-    if (near) return { src: "표준", m2, py: py + "평", windows: near, hall, region: "전국" };
-    const other = hall === "복도식" ? "계단식" : "복도식";
-  const region = (a.addr.match(/고양|부천|수원|구리|남양주|시흥|광명|군포|서울|인천|안양|의왕|용인|오산|안산|화성|평택|대전|청주|공주|천안|전주|원주|세종|충주|계룡|예산|익산|논산|금산|아산|당진|서산/) || [""])[0];
-  let own = region && EST.std[region + "|" + hall + "|" + band];
-  if (own && own.n < 3) own = null; // 표본이 2건뿐이면 전체 표준이 더 정확합니다
-  // 같은 지역 표본이 3건 이상이면 그 지역 표준, 아니면 전체 표준
-  const x = own || EST.std[hall + "|" + band] || EST.std[other + "|" + band];
-    return x ? { src: "표준", m2, py: py + "평", windows: x.windows, n: x.n, err: x.err, longs: x.longs, hall, region: own ? region : "전국" } : null;
+    return EST.samples ? { src: "표준", m2, py: py + "평", windows: [], pick: { apt: a, m2, hall, py } } : null;
   }
   // 단지 기준가가 있으면 그 금액을 우선하고, 고객이 고친 창 치수만큼만 더하거나 뺍니다.
   // 금액은 만원 밑 자투리를 올려서 안내하고 저장합니다.
