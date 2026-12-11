@@ -310,8 +310,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261213i").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261212v").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213j").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261213j").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -342,6 +342,13 @@
     if (match.length) {
       const s = match[Math.floor(match.length / 2)];
       return EST.apts[s[0]][s[1]].windows.filter((w) => w.kind !== "고정창").map((w) => ({ ...w }));
+    }
+    // 사장님 규칙: 같은 평형·창 개수(베이)에서 롱창/하프창 구성이 같은 실측 집들의 칸별 중앙값
+    const band = (EST.bands.find(([x, y]) => p.py >= x && p.py <= y) || []).join("~");
+    const bay = EST.bay && (EST.bay[`${p.hall}|${p.py}|${count}`] || EST.bay[`${p.hall}|${band}|${count}`]);
+    if (bay && bay[0].n >= 2) {
+      const b = bay[0];
+      return b.w.map(([w, h], i) => ({ pos: "외부창 " + (i + 1), w, h, kind: i < b.l ? "롱창" : "하프창" }));
     }
     const ratios = nearby(p, EST.samples.filter((s) => s[3] === p.hall)).map((s) => s[6]).sort((x, y) => x - y);
     const target = ratios[Math.floor(ratios.length / 2)] * p.m2 * (1 + 0.04 * (count - guessCount(p)));
