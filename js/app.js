@@ -310,7 +310,7 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261213h").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213i").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   const estReady = fetch("data/estimates.json?v=20261212v").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
