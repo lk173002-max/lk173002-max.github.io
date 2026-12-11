@@ -154,6 +154,7 @@
       <p class="age">${esc(ageText(a.year))}</p>
       <a class="plan-link" href="${planUrl(a.name)}" target="_blank" rel="noopener">이 단지 평면도 보기 (네이버)</a>`;
     renderSizes(a.types);
+    estReady.then(() => { if (state.apt === a && !state.size) renderSizes(a.types); });
     showStep(2);
   }
   // 전용㎡ -> 공급 평형 추정 (전용 84㎡ ≒ 34평형)
@@ -172,12 +173,19 @@
     const box = $("#qSizes");
     let html;
     if (types && types.length) {
+      // 견적 자료가 있는 단지는 실제로 부르는 평형(예: 31평)을 씁니다.
+      const names = (EST && EST.names && state.apt && EST.names[state.apt.name + "|" + state.apt.addr]) || null;
+      let known = false;
       html = groupTypes(types).map((t) => {
         const m2 = t.min === t.max ? `${t.min}㎡` : `${t.min}~${t.max}㎡`;
-        const v = `${t.py}평형 (전용 ${m2})`;
-        return `<button type="button" role="radio" aria-checked="false" data-v="${esc(v)}" data-py="${t.py}" data-min="${t.min}" data-max="${t.max}">${t.py}평형<small>전용 ${esc(m2)} · ${t.hh.toLocaleString("ko-KR")}세대</small></button>`;
+        const nk = names && Object.keys(names).find((k) => Number(k) >= t.min && Number(k) <= t.max);
+        const label = nk ? names[nk] + "형" : `${t.py}평형`;
+        if (nk) known = true;
+        const py = nk ? String(parseInt(names[nk], 10)) : t.py;
+        const v = `${label} (전용 ${m2})`;
+        return `<button type="button" role="radio" aria-checked="false" data-v="${esc(v)}" data-py="${py}" data-label="${esc(label)}" data-min="${t.min}" data-max="${t.max}">${esc(label)}<small>전용 ${esc(m2)} · ${t.hh.toLocaleString("ko-KR")}세대</small></button>`;
       }).join("");
-      $("#qSizeSub").textContent = "이 단지에 실제로 있는 평형입니다. 평형은 전용면적으로 추정한 값입니다.";
+      $("#qSizeSub").textContent = known ? "이 단지에 실제로 있는 평형입니다." : "이 단지에 실제로 있는 평형입니다. 평형은 전용면적으로 추정한 값입니다.";
     } else {
       html = SIZES.map((s) => `<button type="button" role="radio" aria-checked="false" data-v="${esc(s.label)}">${esc(s.label)}<small>${esc(s.sub)}</small></button>`).join("");
       $("#qSizeSub").textContent = "평형 정보가 없는 단지입니다. 가까운 평형대를 골라 주세요.";
@@ -205,7 +213,7 @@
   });
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261211d").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261211e").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -239,7 +247,7 @@
     state.est = d.est; state.base = d.base;
     if (state.est) {
       state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
-      $("#qWinSub").textContent = `${state.apt.name} ${state.est.py}(전용 ${state.est.m2}㎡, ${state.est.dong}) 기준입니다. 평면도와 현장 사진으로 잡은 치수라 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`;
+      $("#qWinSub").textContent = `${state.apt.name} ${state.size.split(" ")[0]}(전용 ${state.est.m2}㎡, ${state.est.dong}) 기준입니다. 평면도와 현장 사진으로 잡은 치수라 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`;
       renderWins();
       prepareWhen(true);
       showStep(3);
@@ -388,7 +396,7 @@
     if (r) {
       box.innerHTML = `
         <p class="res-label">${esc(item.name)}님 예상 견적</p>
-        <p class="res-apt">${esc(item.apt)} ${esc(state.est ? state.est.py : state.size.split(" ")[0])} · ${state.wins ? `바깥 창 ${state.wins.length}개` : "외부창 전체 (앞·뒤)"}</p>
+        <p class="res-apt">${esc(item.apt)} ${esc(state.size.split(" ")[0])} · ${state.wins ? `바깥 창 ${state.wins.length}개` : "외부창 전체 (앞·뒤)"}</p>
         <p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p>
         ${r.base ? `<table class="res-table">
           <tr><th>단지 기준 견적 (외부창 전체)</th><td>${won(r.base)}원</td></tr>
