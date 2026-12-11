@@ -310,7 +310,7 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261212z").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   const estReady = fetch("data/estimates.json?v=20261212v").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
@@ -338,6 +338,11 @@
     if (v && v.windows && v.count === count) return v.windows;
     // 복도식 소형의 복도 쪽은 방창(보통 1500x1500). 복도 새시는 세대 창이 아닙니다.
     if (p.py <= 13 && count === 2) return p.hall === "복도식" ? [SMALL[0], { ...SMALL[1], w: 1500, h: 1500 }] : SMALL;
+    const match = sameDesign(p).filter((s) => s[5] === count).sort((x, y) => x[6] - y[6]);
+    if (match.length) {
+      const s = match[Math.floor(match.length / 2)];
+      return EST.apts[s[0]][s[1]].windows.filter((w) => w.kind !== "고정창").map((w) => ({ ...w }));
+    }
     const ratios = nearby(p, EST.samples.filter((s) => s[3] === p.hall)).map((s) => s[6]).sort((x, y) => x - y);
     const target = ratios[Math.floor(ratios.length / 2)] * p.m2 * (1 + 0.04 * (count - guessCount(p)));
     const same = EST.samples.filter((s) => s[5] === count);
@@ -356,10 +361,22 @@
     const k = Object.keys(sizes).find((x) => Math.abs(Number(x) - p.m2) <= 1);
     return k ? sizes[k] : null;
   };
+  // 주공·LH는 같은 설계를 여러 단지에 반복해 지어, 같은 크기·구조·비슷한 연도의 실측이 가장 잘 맞습니다.
+  const PUBLIC = /주공|휴먼시아|LH/;
+  const sameDesign = (p) => !PUBLIC.test(p.apt.name) ? [] : EST.samples.filter((s) =>
+    PUBLIC.test(s[0].split("|")[0]) && s[3] === p.hall && Math.abs(s[1] - p.m2) <= 1 && Math.abs(s[2] - p.apt.year) <= 3);
+  const mostCommon = (list) => {
+    const freq = {};
+    list.forEach((s) => (freq[s[5]] = (freq[s[5]] || 0) + 1));
+    const top = Object.entries(freq).sort((x, y) => y[1] - x[1])[0];
+    return top ? Number(top[0]) : 0;
+  };
   function guessCount(p) {
     const v = verified(p);
     if (v) return v.count;
     if (p.py <= 13) return 2;
+    const design = sameDesign(p);
+    if (design.length) return Math.min(10, Math.max(2, mostCommon(design)));
     const a = p.apt, region = a.addr.split(" ").slice(0, 2).join(" ");
     const near = EST.samples.filter((s) => s[3] === p.hall)
       .map((s) => ({ s, d: Math.abs(Math.log(s[1] / p.m2)) + 0.15 * Math.abs(s[2] - a.year) / 10 + (s[4] === region ? 0 : 0.03) }))
