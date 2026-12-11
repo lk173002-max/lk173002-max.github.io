@@ -153,8 +153,7 @@
         ${a.office ? `<div class="office"><dt>관리사무소</dt><dd><a href="tel:${esc(a.office.replace(/-/g, ""))}">${esc(a.office)}</a></dd></div>` : ""}
       </dl>
       ${a.corridor ? `<p class="age">${esc(corridorText(a.corridor))}</p>` : ""}
-      <p class="age">${esc(ageText(a.year))}</p>
-      <a class="plan-link" href="${planUrl(a.name)}" target="_blank" rel="noopener">이 단지 평면도 보기 (네이버)</a>`;
+      <p class="age">${esc(ageText(a.year))}</p>`;
     renderSizes(a.types);
     estReady.then(() => { if (state.apt === a && !state.size) renderSizes(a.types); });
     showStep(2);
@@ -207,12 +206,6 @@
   }
   radioGroup($("#qSizes"), (v) => {
     state.size = v; $("#qToScope").disabled = false;
-    const b = $('#qSizes [aria-checked="true"]'), link = $("#qPlan");
-    if (state.apt && b && b.dataset.py) {
-      link.href = planUrl(state.apt.name, b.dataset.py);
-      link.textContent = `${b.dataset.py}평형 평면도 보기 (네이버)`;
-      link.hidden = false;
-    } else link.hidden = true;
     loadWins();
   });
   // 평형을 고르면 그 평형의 창 치수를 바로 보여 줍니다.
@@ -309,8 +302,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261213k").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261213k").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213l").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261213l").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
