@@ -3,10 +3,11 @@ const fs = require("fs");
 const E = require("../data/estimates.json");
 const list = require("../data/apts.json").list;
 const out = {};
-const found = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], "utf8")) : {};
+const found = {};
+for (const f of process.argv.slice(2)) if (fs.existsSync(f)) for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(f, "utf8")))) found[k] = { ...found[k], ...v };
 for (const [key, sizes] of Object.entries(found))
   for (const [m2, v] of Object.entries(sizes))
-    if (v.confidence !== "low" && !(E.apts[key] || {})[m2]) (out[key] = out[key] || {})[m2] = { count: v.count, long: v.long };
+    if (v.confidence !== "low" && !(E.apts[key] || {})[m2]) (out[key] = out[key] || {})[m2] = { count: v.count, long: v.long, ...(v.hall ? { hall: v.hall } : {}) };
 // 등촌주공 소형: 마이홈 평면도(2026-12-12). 폭은 도면 칸 폭, 복도 쪽 방창은 통상 치수.
 const two = (w) => ({ count: 2, long: 1, windows: [{ pos: "앞 외부창 1", w, h: 2300, kind: "롱창" }, { pos: "뒤 방창 1", w: 1500, h: 1500, kind: "하프창" }] });
 const plans = { 1: [26, 31], 4: [26, 31], 7: [26, 31], 6: [37, 38, 42] };
