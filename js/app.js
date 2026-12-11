@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212m")
+    aptsReady = fetch("data/apts.json?v=20261212n")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -273,7 +273,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212m").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212n").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -288,19 +288,25 @@
   // 실측이 없는 수도권 15년 이상 아파트는, 같은 평형대 실측에서 뽑은 대표 치수를 임시로 보여 줍니다.
   function standard(py, m2) {
     const a = state.apt;
-    if (!EST.std || !py || !/^(경기|서울|인천)/.test(a.addr) || !a.year || new Date().getFullYear() - a.year < 15 || /주상복합/.test(a.name)) return null;
+    if (!EST.std || !py || !a.year || new Date().getFullYear() - a.year < 15 || /주상복합/.test(a.name)) return null;
     const hall = a.corridor === "복도식" || (a.corridor === "혼합식" && py <= 22) ? "복도식" : "계단식";
     const band = EST.bands.findIndex(([x, y]) => py >= x && py <= y);
     const other = hall === "복도식" ? "계단식" : "복도식";
-  const region = (a.addr.match(/고양|부천|수원|구리|남양주|시흥|광명|군포|서울|인천|안양|의왕|용인|오산|안산|화성|평택/) || [""])[0];
+  const region = (a.addr.match(/고양|부천|수원|구리|남양주|시흥|광명|군포|서울|인천|안양|의왕|용인|오산|안산|화성|평택|대전|청주|공주|천안|전주|원주|세종|충주|계룡|예산|익산|논산|금산|아산|당진|서산/) || [""])[0];
   let own = region && EST.std[region + "|" + hall + "|" + band];
   if (own && own.n < 3) own = null; // 표본이 2건뿐이면 전체 표준이 더 정확합니다
   // 같은 지역 표본이 3건 이상이면 그 지역 표준, 아니면 전체 표준
   const x = own || EST.std[hall + "|" + band] || EST.std[other + "|" + band];
-    return x ? { src: "표준", m2, py: py + "평", windows: x.windows, n: x.n, err: x.err, longs: x.longs, hall, region: own ? region : "수도권" } : null;
+    return x ? { src: "표준", m2, py: py + "평", windows: x.windows, n: x.n, err: x.err, longs: x.longs, hall, region: own ? region : "전국" } : null;
   }
   // 단지 기준가가 있으면 그 금액을 우선하고, 고객이 고친 창 치수만큼만 더하거나 뺍니다.
+  // 금액은 만원 밑 자투리를 올려서 안내하고 저장합니다.
+  const up = (v) => Math.ceil(v / 10000) * 10000;
   function quote() {
+    const r = rawQuote();
+    return r && { ...r, vat: up(r.vat), est: up(r.est) };
+  }
+  function rawQuote() {
     const own = state.wins && !state.est ? filled() : null;
     if (state.base) {
       let vat = state.base, adj = 0;

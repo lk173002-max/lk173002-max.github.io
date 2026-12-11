@@ -22,7 +22,7 @@ const hasData = (k, name) => E.apts[k] || E.apts[name];
 const best = new Map();
 let seen = 0, nomatch = new Map();
 for (const o of rows) {
-  const f = o.f.replace(/\\/g, "/");
+  const f = o.f.replace(/\\/g, "/").replace(/\/대전\([^/]*\)?[^/]*\//, "/");
   const region = regions.find((r) => f.includes(r));
   if (!region || /행사/.test(path.basename(f))) continue;
   const base = path.basename(f).replace(/\.\w+$/, "").replace(/^[\d_]+/, "").replace(/(_\d+)+(_KCC|_kcc)?$/, "");
@@ -35,7 +35,8 @@ for (const o of rows) {
   if (per < 4 || per > 14) continue;
   seen++;
   const text = (base + " " + sheet.replace(m[0], " ")).replace(/(영통|권선|장안|팔달|덕양|일산동|일산서)구/g, " ");
-  const inRegion = LIST.filter((a) => (region === "서울" || region === "인천" ? a[1].startsWith(region) : a[1].startsWith("경기") && a[1].split(" ")[1].startsWith(region)));
+  const METRO = ["서울", "인천", "대전", "대구", "부산", "광주광역", "울산", "세종"];
+  const inRegion = LIST.filter((a) => { const [p, c = ""] = a[1].split(" "); return METRO.includes(region) ? p.startsWith(region) : p !== "서울특별시" && !/광역시$/.test(p) && c.startsWith(region); });
   let cand = [];
   for (const a of inRegion) {
     const t = tokens(a[0]);
