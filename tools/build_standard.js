@@ -21,7 +21,9 @@ for (const [key, sizes] of Object.entries(E.apts)) {
 }
 const std = {}, report = [];
 for (const h of ["복도식", "계단식"]) for (let b = 0; b < BANDS.length; b++) {
-  const g = S.filter((x) => x.hall === h && x.band === b);
+  // 복도식 18~24평(밴드 0~2)은 창 크기가 거의 같아 한 묶음으로 씁니다.
+  const merged = h === "복도식" && b <= 2;
+  const g = S.filter((x) => x.hall === h && (merged ? x.band <= 2 : x.band === b));
   if (g.length < 2) continue;
   const m = med(g.map((x) => x.tot));
   // 대표 = 합계가 가운데값에 가장 가까운 실제 한 세트
@@ -29,8 +31,8 @@ for (const h of ["복도식", "계단식"]) for (let b = 0; b < BANDS.length; b+
   // 검증: 한 단지씩 빼고 나머지 가운데값으로 맞혀 본다
   const errs = g.map((x) => { const rest = g.filter((y) => y.key !== x.key); return rest.length ? Math.abs(med(rest.map((y) => y.tot)) / x.tot - 1) : null; }).filter((e) => e != null);
   const err = errs.length ? Math.round(med(errs) * 100) : null;
-  std[`${h}|${b}`] = { lo: BANDS[b][0], hi: BANDS[b][1], n: g.length, tot: Math.round(m), err, windows: rep.windows };
-  report.push({ h, 평: `${BANDS[b][0]}~${BANDS[b][1]}`, n: g.length, 자평: Math.round(m), 범위: `${Math.round(Math.min(...g.map((x) => x.tot)))}~${Math.round(Math.max(...g.map((x) => x.tot)))}`, 오차: err, 롱창: med(g.map((x) => x.long)), 창수: med(g.map((x) => x.windows.length)) });
+  std[`${h}|${b}`] = { lo: merged ? 0 : BANDS[b][0], hi: merged ? 25 : BANDS[b][1], n: g.length, tot: Math.round(m), err, windows: rep.windows };
+  report.push({ h, 평: merged ? "~25" : `${BANDS[b][0]}~${BANDS[b][1]}`, n: g.length, 자평: Math.round(m), 범위: `${Math.round(Math.min(...g.map((x) => x.tot)))}~${Math.round(Math.max(...g.map((x) => x.tot)))}`, 오차: err, 롱창: med(g.map((x) => x.long)), 창수: med(g.map((x) => x.windows.length)) });
 }
 E.std = std;
 E.bands = BANDS;
