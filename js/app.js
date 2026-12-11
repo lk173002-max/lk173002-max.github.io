@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212l")
+    aptsReady = fetch("data/apts.json?v=20261212m")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -273,7 +273,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212l").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212m").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -499,11 +499,39 @@
       $("#qResSaveMsg").textContent = "";
       $("#qResSaveMsg").className = "form-msg";
     } else $("#qResEdit").hidden = true;
+    $("#qReport").hidden = !(r || state.wins);
+    $("#qReportForm").hidden = true;
+    $("#qReportOpen").setAttribute("aria-expanded", "false");
+    $("#qReportText").value = "";
+    $("#qReportSend").disabled = false;
+    $("#qReportMsg").textContent = "";
+    $("#qReportMsg").className = "form-msg";
     $$('#qCallback input[name="callback"]').forEach((x) => { x.checked = false; });
     $("#qCallbackSave").disabled = true;
     $("#qCallbackMsg").textContent = "";
     $("#qCallbackMsg").className = "form-msg";
   }
+  $("#qReportOpen").addEventListener("click", () => {
+    const form = $("#qReportForm");
+    form.hidden = !form.hidden;
+    $("#qReportOpen").setAttribute("aria-expanded", String(!form.hidden));
+  });
+  $("#qReportSend").addEventListener("click", async () => {
+    const btn = $("#qReportSend"), msg = $("#qReportMsg");
+    msg.className = "form-msg";
+    btn.disabled = true; btn.textContent = "보내는 중…";
+    try {
+      await API.report(state.no, state.phone, { message: $("#qReportText").value.trim(), windows: winText(winsUsed()) });
+      msg.className = "form-msg ok";
+      msg.textContent = "신고가 접수되었습니다. 확인해서 바로잡겠습니다.";
+      $("#qReportForm").hidden = true;
+    } catch {
+      msg.textContent = "보내지 못했습니다. " + CFG.PHONE + "로 알려 주세요.";
+      btn.disabled = false;
+    } finally {
+      btn.textContent = "신고 보내기";
+    }
+  });
   $("#qResSave").addEventListener("click", async () => {
     const btn = $("#qResSave"), msg = $("#qResSaveMsg");
     msg.className = "form-msg";
@@ -556,11 +584,13 @@
     list(page) { return this.call({ action: "list", page, size: CFG.PAGE_SIZE }); },
     check(name, phone) { return this.call({ action: "check", name, phone }); },
     callback(no, phone, value) { return this.call({ action: "callback", no, phone, value }); },
-    update(no, phone, fields) { return this.call({ action: "update", no, phone, fields }); }
+    update(no, phone, fields) { return this.call({ action: "update", no, phone, fields }); },
+    report(no, phone, fields) { return this.call({ action: "report", no, phone, fields }); }
   } : {
     all() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } },
     async create(item) { const a = this.all(), no = Date.now(); a.unshift({ ...item, no, date: today(), state: "접수완료" }); localStorage.setItem(LS, JSON.stringify(a)); return { ok: true, no }; },
     async update(no, phone, fields) { const a = this.all(); const x = a.find((y) => y.no === no && digits(y.phone) === digits(phone)); if (!x) throw new Error("not found"); Object.assign(x, fields); localStorage.setItem(LS, JSON.stringify(a)); return { ok: true }; },
+    async report(no, phone, fields) { return this.update(no, phone, { report: fields }); },
     async callback(no, phone, value) { const a = this.all(); const x = a.find((y) => y.no === no && digits(y.phone) === digits(phone)); if (!x) throw new Error("not found"); x.callback = value; localStorage.setItem(LS, JSON.stringify(a)); return { ok: true }; },
     async list(page) {
       const a = this.all(), s = CFG.PAGE_SIZE;

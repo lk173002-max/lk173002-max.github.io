@@ -33,6 +33,7 @@ function doPost(e) {
     if (p.action === "check") return out_(check_(p.name, p.phone));
     if (p.action === "callback") return out_(callback_(p.no, p.phone, p.value));
     if (p.action === "update") return out_(update_(p.no, p.phone, p.fields || {}));
+    if (p.action === "report") return out_(report_(p.no, p.phone, p.fields || {}));
     return out_({ ok: false, error: "unknown action" });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -159,4 +160,27 @@ function logEdits_(no, name, apt, size, edits, when, replace) {
     return [date, no, clean_(name, 20), clean_(apt, 60), clean_(size, 40), clean_(e.pos, 40), kind, ow, oh, w, h, Math.round((after - before) * 10) / 10, when, "", ""];
   });
   sh.getRange(sh.getLastRow() + 1, 1, rows.length, EDIT_HEAD.length).setValues(rows);
+}
+
+// ---------- 손님이 보낸 "창 개수·사이즈가 틀려요" 신고 (시트 "오류신고" 탭) ----------
+function report_(no, phone, f) {
+  const sh = sheet_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return { ok: false, error: "not found" };
+  const rows = sh.getRange(2, 1, n, 9).getDisplayValues();
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][0]) === String(no) && digits_(rows[i][4]) === digits_(phone)) {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let rs = ss.getSheetByName("오류신고");
+      if (!rs) { rs = ss.insertSheet("오류신고"); rs.appendRow(["신고일시", "문의번호", "이름", "전화번호", "단지명", "평형", "신고내용", "화면에 보인 창 치수", "처리"]); rs.setFrozenRows(1); }
+      const date = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd HH:mm");
+      rs.appendRow([date, no, rows[i][3], rows[i][4], rows[i][5], rows[i][8], clean_(f.message, 500), clean_(f.windows, 1500), ""]);
+      rs.getRange(rs.getLastRow(), 4).setNumberFormat("@").setValue(rows[i][4]);
+      const to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+      if (to) MailApp.sendEmail(to, "[공간창호] 창 치수 오류 신고 - " + rows[i][5] + " " + rows[i][8],
+        "단지: " + rows[i][5] + "\n평형: " + rows[i][8] + "\n이름: " + rows[i][3] + "\n전화: " + rows[i][4] + "\n신고내용: " + clean_(f.message, 500) + "\n화면 치수: " + clean_(f.windows, 1500));
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: "not found" };
 }

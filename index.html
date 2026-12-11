@@ -9,7 +9,7 @@
 <meta property="og:title" content="공간창호 | 아파트 샷시 교체 전문">
 <meta property="og:description" content="우리 아파트 이름만 입력하면 견적 상담을 받을 수 있습니다. 전국 시공 · 원데이 시공 · AS 2년">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261212l">
+<link rel="stylesheet" href="css/style.css?v=20261212m">
 </head>
 <body>
 
@@ -260,6 +260,15 @@
     <!-- 6. 견적 결과 + 전화 상담 희망 여부 -->
     <section class="step" data-step="6" hidden>
       <div class="result" id="qResult"></div>
+      <div class="report" id="qReport">
+        <button type="button" class="btn btn-wide btn-line" id="qReportOpen" aria-expanded="false" aria-controls="qReportForm">창 개수·사이즈가 틀려요</button>
+        <div id="qReportForm" hidden>
+          <label for="qReportText">어디가 다른지 적어 주세요 (선택)</label>
+          <textarea id="qReportText" rows="3" maxlength="500" placeholder="예) 창이 5개예요 / 거실창 가로가 3600이에요"></textarea>
+          <button type="button" class="btn btn-wide" id="qReportSend">신고 보내기</button>
+        </div>
+        <p class="form-msg" id="qReportMsg" role="status"></p>
+      </div>
       <div class="res-edit" id="qResEdit" hidden>
         <h3>창 치수를 고치면 금액이 바로 다시 계산됩니다</h3>
         <div id="qResEditSlot"></div>
@@ -293,7 +302,7 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=20261212l"></script>
-<script src="js/app.js?v=20261212l"></script>
+<script src="js/config.js?v=20261212m"></script>
+<script src="js/app.js?v=20261212m"></script>
 </body>
 </html>
