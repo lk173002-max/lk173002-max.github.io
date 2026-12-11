@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212u")
+    aptsReady = fetch("data/apts.json?v=20261212v")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -255,7 +255,7 @@
     state.wins = [];
     $("#qWinTitle").textContent = "바깥 창 개수 확인";
     const guess = guessCount(state.est.pick);
-    $("#qWinSub").textContent = `비슷한 집 기준 ${guess}개로 예상해 골라 두었습니다. 우리 집 바깥 창 수가 다르면 눌러서 바꿔 주세요(집 안쪽 창·작은 고정창 제외).`;
+    $("#qWinSub").textContent = `${verified(state.est.pick) ? "평면도로 확인한" : "비슷한 집 기준으로 예상한"} ${guess}개를 골라 두었습니다. 우리 집 바깥 창 수가 다르면 눌러서 바꿔 주세요(집 안쪽 창·작은 고정창 제외).`;
     $("#qWinMsg").textContent = "";
     const box = $("#qCount");
     box.innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button type="button" aria-pressed="false" data-n="${n}">${n}개</button>`).join("");
@@ -306,8 +306,10 @@
     return true;
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
-  let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212u").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  let EST = null, VERIFIED = {};
+  // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
+  const verReady = fetch("data/verified.json?v=20261212v").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212v").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -330,6 +332,8 @@
   // 전체 면적은 개수와 상관없이 비슷한 집에서 한 번만 정하고, 창 1개 차이마다 4%만 더하거나 뺍니다.
   // (개수를 늘렸는데 금액이 줄어드는 일이 없게)
   function template(p, count) {
+    const v = verified(p);
+    if (v && v.windows && v.count === count) return v.windows;
     // 복도식 소형의 복도 쪽은 방창(보통 1500x1500). 복도 새시는 세대 창이 아닙니다.
     if (p.py <= 13 && count === 2) return p.hall === "복도식" ? [SMALL[0], { ...SMALL[1], w: 1500, h: 1500 }] : SMALL;
     const ratios = nearby(p, EST.samples.filter((s) => s[3] === p.hall)).map((s) => s[6]).sort((x, y) => x - y);
@@ -345,7 +349,14 @@
     return main.map((w) => ({ ...w, w: Math.round((w.w * k) / 50) * 50 }));
   }
   // 예상 창 개수: 면적·준공연도가 가까운 실측 15집에서 가장 흔한 값
+  const verified = (p) => {
+    const sizes = VERIFIED[p.apt.name + "|" + p.apt.addr] || {};
+    const k = Object.keys(sizes).find((x) => Math.abs(Number(x) - p.m2) <= 1);
+    return k ? sizes[k] : null;
+  };
   function guessCount(p) {
+    const v = verified(p);
+    if (v) return v.count;
     if (p.py <= 13) return 2;
     const a = p.apt, region = a.addr.split(" ").slice(0, 2).join(" ");
     const near = EST.samples.filter((s) => s[3] === p.hall)
