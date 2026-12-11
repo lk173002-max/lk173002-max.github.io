@@ -23,14 +23,14 @@ const best = new Map();
 let seen = 0, nomatch = new Map();
 for (const o of rows) {
   const f = o.f.replace(/\\/g, "/").replace(/\/대전\([^/]*\)?[^/]*\//, "/");
-  const region = regions.find((r) => f.includes(r));
+  const region = regions.find((r) => path.basename(f).includes(r)) || regions.find((r) => f.includes(r));
   if (!region || /행사/.test(path.basename(f))) continue;
   const base = path.basename(f).replace(/\.\w+$/, "").replace(/^[\d_]+/, "").replace(/(_\d+)+(_KCC|_kcc)?$/, "");
   const sheet = o.s;
   const m = sheet.match(/(?<!\d)([1-7]\d)(?!\d)\s*(평)?\s*([ABab])?/);
   if (!m) continue;
   const wins = o.wins.filter(([, , w, h]) => w >= 300 && w <= 10000 && h >= 300 && h <= 3000);
-  if (wins.length < 3) continue;
+  if (wins.length < 2) continue;
   const py = Number(m[1]), per = wins.reduce((t, [, , w, h]) => t + (w * h) / 90000, 0) / py;
   if (per < 4 || per > 14) continue;
   seen++;
@@ -53,11 +53,11 @@ for (const o of rows) {
   }
   cand.sort((x, y) => y.score - x.score);
   // 건설사 이름으로 못 찾으면: 파일 이름의 동네와 단지 이름이 둘 다 맞는 것 하나만 인정
-  if (!cand.length) {
+  if (!cand.length || (cand[1] && cand[1].score === cand[0].score)) {
     const flat = norm(base).replace(/재실측|[-@]/g, "");
     const hits = [];
     for (const a of inRegion) {
-      const dong = (a[1].match(/\s(\S+?)\d*(동|읍)(?=\s|\d|$)/) || [])[1];
+      const dong = (a[1].match(/\s(\S+?)\d*(동|읍|면)(?=\s|\d|$)/) || [])[1];
       if (!dong || !flat.includes(dong)) continue;
       const core = norm(a[0]).replace(new RegExp("^" + dong + "동?"), "");
       if (core.length >= 2 && flat.includes(core)) hits.push({ a, score: core.length });
@@ -66,6 +66,16 @@ for (const o of rows) {
     if (hits.length && !(hits[1] && hits[1].score === hits[0].score)) cand = [hits[0]];
   }
   // 한 파일이 붙어 있는 두 단지(예: 삼보·영남)를 함께 잰 경우에는 둘 다에 넣습니다.
+  // 차수·단지 번호가 어긋나거나, 파일에 적힌 동네와 다른 동네의 단지는 버립니다.
+  const nums = (t) => [...t.matchAll(/(\d+)(차|단지)/g)].map((x) => x[1]);
+  const dongOf = (a) => (a[1].match(/\s([가-힣]{1,4}?)\d*동(?=\s|\d|$)/) || [])[1];
+  const named = [...new Set(inRegion.map(dongOf).filter(Boolean))].filter((d) => base.includes(d + "동"));
+  const fn = nums(base);
+  cand = cand.filter((c) => {
+    const an = nums(c.a[0]);
+    if (fn.length && an.length && !fn.some((x) => an.includes(x))) return false;
+    return !named.length || named.includes(dongOf(c.a));
+  });
   const top = cand.filter((c) => c.score === cand[0].score);
   if (!cand.length || top.length > (tokens(text).v ? 3 : 1)) { nomatch.set(base, (nomatch.get(base) || 0) + 1); continue; }
   for (const { a } of top) {
