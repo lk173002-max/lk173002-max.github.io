@@ -55,6 +55,16 @@ for (const h of ["복도식", "계단식"]) for (let b = 0; b < BANDS.length; b+
   report.push({ 지역: pre || "전체", h, 평: `${BANDS[b][0]}~${BANDS[b][1]}`, 기본모양: longs, n: g.length, 자평: Math.round(m), 범위: `${Math.round(Math.min(...g.map((x) => x.tot)))}~${Math.round(Math.max(...g.map((x) => x.tot)))}`, 오차: err, 롱창: med(g.map((x) => x.long)), 창수: med(g.map((x) => x.windows.length)) });
 }
 }
+// 가까운 집 찾기용 표본: [단지키, 전용㎡, 준공연도, 복도/계단, 지역, 창 수(고정창 제외), 전용1㎡당 자평]
+E.samples = [];
+for (const [key, sizes] of Object.entries(E.apts)) {
+  const a = info.get(key);
+  if (!a) continue;
+  for (const [m2, v] of Object.entries(sizes)) {
+    if (v.src !== "실측") continue;
+    E.samples.push([key, Number(m2), a[2] || 2000, hall(a[6], parseInt(v.py, 10)), a[1].split(" ").slice(0, 2).join(" "), v.windows.filter((w) => w.kind !== "고정창").length, Math.round((tot(v.windows) / Number(m2)) * 1000) / 1000]);
+  }
+}
 E.std = std;
 E.bands = BANDS;
 fs.writeFileSync(path.join(ROOT, "data/estimates.json"), JSON.stringify(E));

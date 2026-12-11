@@ -293,3 +293,4 @@ input:not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--
 .report{margin:16px 0}
 .report label{display:block;margin:12px 0 6px;font-weight:700;font-size:14px}
 .report textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bcc8cf;border-radius:8px;font:inherit;margin-bottom:8px}
+#qResEdit #qWinSub{display:block}
