@@ -34,13 +34,13 @@ for (const o of rows) {
   const py = Number(m[1]), per = wins.reduce((t, [, , w, h]) => t + (w * h) / 90000, 0) / py;
   if (per < 4 || per > 14) continue;
   seen++;
-  const text = base + " " + sheet.replace(m[0], " ");
-  const q = tokens(text);
-  const inRegion = LIST.filter((a) => a[1].includes(region));
+  const text = (base + " " + sheet.replace(m[0], " ")).replace(/(영통|권선|장안|팔달|덕양|일산동|일산서)구/g, " ");
+  const inRegion = LIST.filter((a) => (region === "서울" || region === "인천" ? a[1].startsWith(region) : a[1].startsWith("경기") && a[1].split(" ")[1].startsWith(region)));
   let cand = [];
   for (const a of inRegion) {
     const t = tokens(a[0]);
     const dong = (a[1].match(/\s(\S+?)\d*동(?=\s|\d|$)/) || [])[1];
+    const q = tokens(dong ? text.split(dong + "동").join(" ") : text);
     if (t.v !== q.v && !(!t.v && t.b.filter((x) => q.b.includes(x)).length >= 2)) continue;
     if (t.n && q.n && t.n !== q.n) continue;
     const common = t.b.filter((x) => q.b.includes(x)).length;
@@ -51,9 +51,22 @@ for (const o of rows) {
     cand.push({ a, score: common * 4 - (t.b.length - common) - (q.b.length - common) + dongHit + (t.n && t.n === q.n ? 3 : 0) });
   }
   cand.sort((x, y) => y.score - x.score);
+  // 건설사 이름으로 못 찾으면: 파일 이름의 동네와 단지 이름이 둘 다 맞는 것 하나만 인정
+  if (!cand.length) {
+    const flat = norm(base).replace(/재실측|[-@]/g, "");
+    const hits = [];
+    for (const a of inRegion) {
+      const dong = (a[1].match(/\s(\S+?)\d*(동|읍)(?=\s|\d|$)/) || [])[1];
+      if (!dong || !flat.includes(dong)) continue;
+      const core = norm(a[0]).replace(new RegExp("^" + dong + "동?"), "");
+      if (core.length >= 2 && flat.includes(core)) hits.push({ a, score: core.length });
+    }
+    hits.sort((x, y) => y.score - x.score);
+    if (hits.length && !(hits[1] && hits[1].score === hits[0].score)) cand = [hits[0]];
+  }
   // 한 파일이 붙어 있는 두 단지(예: 삼보·영남)를 함께 잰 경우에는 둘 다에 넣습니다.
   const top = cand.filter((c) => c.score === cand[0].score);
-  if (!cand.length || top.length > (q.v ? 3 : 1)) { nomatch.set(base, (nomatch.get(base) || 0) + 1); continue; }
+  if (!cand.length || top.length > (tokens(text).v ? 3 : 1)) { nomatch.set(base, (nomatch.get(base) || 0) + 1); continue; }
   for (const { a } of top) {
   const k = `${a[0]}|${a[1]}`;
   if (hasData(k, a[0])) continue;

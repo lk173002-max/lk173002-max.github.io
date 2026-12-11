@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212e")
+    aptsReady = fetch("data/apts.json?v=20261212f")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -277,7 +277,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212e").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212f").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -296,7 +296,7 @@
     const hall = a.corridor === "복도식" || (a.corridor === "혼합식" && py <= 22) ? "복도식" : "계단식";
     const band = EST.bands.findIndex(([x, y]) => py >= x && py <= y);
     const other = hall === "복도식" ? "계단식" : "복도식";
-  const region = (a.addr.match(/고양|부천|수원|시흥|광명|군포|서울|인천|안양|의왕|용인|오산|안산|화성|평택/) || [""])[0];
+  const region = (a.addr.match(/고양|부천|수원|구리|남양주|시흥|광명|군포|서울|인천|안양|의왕|용인|오산|안산|화성|평택/) || [""])[0];
   const own = region && EST.std[region + "|" + hall + "|" + band];
   // 같은 지역 표본이 2건 이상이면 그 지역 표준, 아니면 전체 표준
   const x = own || EST.std[hall + "|" + band] || EST.std[other + "|" + band];
