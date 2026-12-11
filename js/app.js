@@ -40,10 +40,10 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json")
+    aptsReady = fetch("data/apts.json?v=20261211g")
       .then((r) => r.json())
       .then((j) => {
-        APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], key: norm(a[0]), akey: norm(a[1]) }));
+        APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
         const n = APTS.length.toLocaleString("ko-KR");
         $("#aptCount").textContent = j.sample
           ? `시안용 샘플 단지 ${n}곳이 들어 있습니다.`
@@ -150,6 +150,7 @@
         ${row("최고층", a.floors && a.floors + "층")}
         ${row("난방", a.heat)}
         ${row("복도", a.corridor)}
+        ${a.office ? `<div class="office"><dt>관리사무소</dt><dd><a href="tel:${esc(a.office.replace(/-/g, ""))}">${esc(a.office)}</a></dd></div>` : ""}
       </dl>
       ${a.corridor ? `<p class="age">${esc(corridorText(a.corridor))}</p>` : ""}
       <p class="age">${esc(ageText(a.year))}</p>
@@ -228,6 +229,7 @@
     homeWinBox();
     if (!state.est) { state.wins = null; return; }
     state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
+    state.removed = [];
     $("#qWinSub").textContent = `${state.size.split(" ")[0]} (전용 ${state.est.m2}㎡, ${state.est.dong}) 바깥 창입니다. 평면도와 현장 사진으로 잡은 치수라 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`;
     $("#qWinMsg").textContent = "";
     renderWins();
@@ -246,7 +248,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261211f").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261211g").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -326,7 +328,8 @@
   $("#qWins").addEventListener("click", (e) => {
     const b = e.target.closest("[data-del]");
     if (!b) return;
-    state.wins.splice(Number(b.dataset.del), 1);
+    const [gone] = state.wins.splice(Number(b.dataset.del), 1);
+    if (gone && gone.ow != null) state.removed.push(gone);
     renderWins();
   });
   $("#qAddWin").addEventListener("click", () => {
@@ -361,6 +364,12 @@
   });
 
   // 5단계: 접수 (이름·전화번호·주소 필수)
+  // 손님이 고친 창, 뺀 창, 더한 창만 따로 모읍니다 (시트 "치수수정" 탭에 저장).
+  const editsOf = () => !state.wins ? [] : [
+    ...state.wins.filter((w) => w.ow == null || w.w !== w.ow || w.h !== w.oh)
+      .map((w) => ({ pos: w.pos, kind: w.ow == null ? "추가" : "수정", ow: w.ow ?? "", oh: w.oh ?? "", w: w.w, h: w.h })),
+    ...(state.removed || []).map((w) => ({ pos: w.pos, kind: "삭제", ow: w.ow, oh: w.oh, w: "", h: "" }))
+  ];
   const winText = (wins) => wins.map((w) => `${w.pos} ${w.w}×${w.h}${w.ow == null ? "(추가)" : (w.w !== w.ow || w.h !== w.oh) ? `(고객 수정, 원래 ${w.ow}×${w.oh})` : ""}`).join(" / ");
   $("#quoteForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -387,7 +396,8 @@
       estVat: r ? r.vat : "",
       estNoVat: r ? r.est : "",
       pyeong: r ? r.tot : "",
-      windows: state.wins ? winText(state.wins) : ""
+      windows: state.wins ? winText(state.wins) : "",
+      edits: editsOf()
     };
     try {
       const res = await API.create(item);
@@ -461,7 +471,7 @@
     const r = quote();
     btn.disabled = true; btn.textContent = "저장하는 중…";
     try {
-      await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(state.wins), scope: `바깥 창 ${state.wins.length}개 (치수 확인)` });
+      await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(state.wins), edits: editsOf(), scope: `바깥 창 ${state.wins.length}개 (치수 확인)` });
       msg.className = "form-msg ok";
       msg.textContent = `고친 치수로 저장했습니다. 예상 견적 ${won(r.vat)}원 (부가세 포함)`;
     } catch {

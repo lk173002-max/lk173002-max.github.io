@@ -2,7 +2,7 @@
 // 사용법: node tools/convert_kapt.js <단지_기본정보.xlsx> <단지_면적정보.xlsx>
 // 필요:   npm i https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
 //
-// 결과 한 줄: [단지명, 주소, 사용승인연도, 세대수, 동수, 최고층수, 복도유형, 난방방식, [[전용㎡, 세대수], ...]]
+// 결과 한 줄: [단지명, 주소, 사용승인연도, 세대수, 동수, 최고층수, 복도유형, 난방방식, [[전용㎡, 세대수], ...], 관리사무소 연락처]
 const XLSX = require("xlsx");
 const fs = require("fs");
 const path = require("path");
@@ -19,6 +19,15 @@ function table(file) {
   return rows.slice(h + 1).map((r) => Object.fromEntries(head.map((k, i) => [k, r[i]])));
 }
 const num = (v) => { const n = parseFloat(String(v).replace(/,/g, "")); return Number.isFinite(n) ? n : 0; };
+
+// 관리사무소 연락처: 숫자만 있는 값에 하이픈을 넣고, 전화번호가 아닌 값은 비웁니다.
+function phoneText(v) {
+  const d = String(v || "").replace(/\D/g, "");
+  if (!/^(0\d{8,10}|1[568]\d{6})$/.test(d)) return "";
+  if (d.length === 8) return d.replace(/(\d{4})(\d{4})/, "$1-$2");
+  const a = d.startsWith("02") ? 2 : /^050/.test(d) ? 4 : 3;
+  return d.slice(0, a) + "-" + d.slice(a, -4) + "-" + d.slice(-4);
+}
 
 // 1) 면적: 단지코드 -> {전용㎡(정수): 세대수}
 const types = new Map();
@@ -48,7 +57,8 @@ for (const r of table(basicFile)) {
     Math.round(num(r["최고층수(건축물대장상)"]) || num(r["최고층수"])) || null,
     String(r["복도유형"] || "").trim(),
     String(r["난방방식"] || "").trim(),
-    tl
+    tl,
+    phoneText(r["관리사무소 연락처"])
   ]);
 }
 

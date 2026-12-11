@@ -52,6 +52,7 @@ function create_(it) {
       clean_(it.unit, 20), clean_(it.size, 40), clean_(it.scope, 40), clean_(it.when, 20), clean_(it.memo, 500), "미선택",
       num_(it.estVat), num_(it.estNoVat), num_(it.pyeong), clean_(it.windows, 1500)]);
     sh.getRange(sh.getLastRow(), 5).setNumberFormat("@");
+    logEdits_(no, it.name, it.apt, it.size, it.edits, "접수할 때", false);
     const to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
     if (to) MailApp.sendEmail(to, `[공간창호] 새 견적문의 - ${it.apt} ${it.name}`,
       `이름: ${it.name}\n전화: ${it.phone}\n단지: ${it.apt}\n주소: ${it.address} ${it.unit}\n평형: ${it.size}\n범위: ${it.scope}\n시기: ${it.when}\n내용: ${it.memo}\n${it.estVat ? `예상 견적: ${Number(it.estVat).toLocaleString()}원 (부가세 포함) / 샷시 ${it.pyeong}평\n창 치수: ${it.windows}\n` : ""}\n시트에서 확인: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}`);
@@ -83,6 +84,7 @@ function check_(name, phone) {
 // 처음 한 번 실행해서 권한을 허용하고 '견적문의' 시트를 만듭니다.
 function setup() {
   sheet_();
+  editSheet_();
   MailApp.getRemainingDailyQuota();
 }
 
@@ -117,10 +119,44 @@ function update_(no, phone, f) {
   for (let i = rows.length - 1; i >= 0; i--) {
     if (String(rows[i][0]) === String(no) && digits_(rows[i][4]) === digits_(phone)) {
       const r = i + 2, col = (k) => HEAD.indexOf(k) + 1;
+      const full = sh.getRange(r, 1, 1, 9).getDisplayValues()[0];
+      logEdits_(no, full[3], full[5], full[8], f.edits, "결과 화면에서 다시 고침", true);
       sh.getRange(r, col("교체범위")).setValue(clean_(f.scope, 40));
       sh.getRange(r, col("견적(부가세포함)"), 1, 4).setValues([[num_(f.estVat), num_(f.estNoVat), num_(f.pyeong), clean_(f.windows, 1500)]]);
       return { ok: true };
     }
   }
   return { ok: false, error: "not found" };
+}
+
+// ---------- 손님이 바꾼 창 치수 기록 (시트 "치수수정" 탭) ----------
+// 창 하나당 한 줄씩 쌓입니다. "검토" 칸에 확인/반영/무시 등을 적어 두고, 자주 고쳐지는 창은 치수 자료를 고치는 데 씁니다.
+const EDIT_SHEET = "치수수정";
+const EDIT_HEAD = ["기록일시", "문의번호", "이름", "단지명", "평형", "위치", "구분", "원래 가로", "원래 세로", "고친 가로", "고친 세로", "자평 차이", "언제", "검토", "메모"];
+function editSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(EDIT_SHEET);
+  if (!sh) { sh = ss.insertSheet(EDIT_SHEET); sh.appendRow(EDIT_HEAD); sh.setFrozenRows(1); }
+  return sh;
+}
+function logEdits_(no, name, apt, size, edits, when, replace) {
+  if (!Array.isArray(edits)) return;
+  const sh = editSheet_();
+  if (replace) { // 같은 문의를 결과 화면에서 다시 고치면 그 문의의 예전 기록은 지우고 최신으로 바꿉니다.
+    const n = sh.getLastRow() - 1;
+    if (n > 0) {
+      const nos = sh.getRange(2, 2, n, 1).getDisplayValues();
+      for (let i = nos.length - 1; i >= 0; i--) if (String(nos[i][0]) === String(no)) sh.deleteRow(i + 2);
+    }
+  }
+  if (!edits.length) return;
+  const date = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd HH:mm");
+  const n_ = (v) => (v === "" || v == null || isNaN(Number(v))) ? "" : Math.round(Number(v));
+  const rows = edits.slice(0, 30).map((e) => {
+    const ow = n_(e.ow), oh = n_(e.oh), w = n_(e.w), h = n_(e.h);
+    const before = ow !== "" && oh !== "" ? ow * oh / 90000 : 0, after = w !== "" && h !== "" ? w * h / 90000 : 0;
+    const kind = ["수정", "추가", "삭제"].indexOf(e.kind) >= 0 ? e.kind : "수정";
+    return [date, no, clean_(name, 20), clean_(apt, 60), clean_(size, 40), clean_(e.pos, 40), kind, ow, oh, w, h, Math.round((after - before) * 10) / 10, when, "", ""];
+  });
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, EDIT_HEAD.length).setValues(rows);
 }

@@ -280,3 +280,5 @@ input:not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--
 .res-edit h3{font-size:17px}
 .res-edit .win-box>h3{display:none}
 .res-edit .btn-wide{margin-top:12px}
+.apt-card .office{grid-column:1/-1}
+.apt-card .office a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
