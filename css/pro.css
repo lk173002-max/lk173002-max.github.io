@@ -80,3 +80,25 @@
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.why-card,.steps-day li{transition:none}}
+/* 직영 시공팀 */
+.team{background:linear-gradient(180deg,#fff,#f2f7f7)}
+.team-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:30px 0 28px}
+.team-num{background:var(--navy);color:#fff;border-radius:18px;padding:22px 18px;text-align:center;position:relative;overflow:hidden}
+.team-num::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,68,.35),transparent 70%)}
+.team-num b{display:block;font-size:clamp(32px,8vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1.1;color:var(--gold)}
+.team-num b small{font-size:.45em;color:#fff;margin-left:4px;letter-spacing:0}
+.team-num span{display:block;margin-top:6px;color:#c5d6dc;font-size:14px;font-weight:600}
+.vs{display:grid;gap:14px}
+.vs-col{border-radius:18px;padding:24px 22px}
+.vs-other{background:#fff;border:1px dashed #b6c3c9}
+.vs-us{background:linear-gradient(160deg,var(--teal-d),#0c4a56);color:#fff;box-shadow:0 24px 44px -26px rgba(11,107,99,.8)}
+.vs-col h3{margin:0 0 14px;font-size:18px;font-weight:800}
+.vs-other h3{color:var(--ink-2)}
+.vs-col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vs-col li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.55}
+.vs-other li{color:var(--ink-2)}
+.vs-other li::before{content:"×";flex:none;width:22px;height:22px;border-radius:50%;background:#e8eef0;color:#7a8b94;font-weight:900;display:grid;place-items:center;font-size:14px;line-height:1}
+.vs-us li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1100;font-weight:900;display:grid;place-items:center;font-size:13px;line-height:1}
+.vs-us li b{color:#fff}
+.team-quote{margin:26px 0 0;padding:22px 24px;border-left:5px solid var(--gold);background:#fff;border-radius:0 14px 14px 0;font-size:17px;font-weight:700;line-height:1.7;letter-spacing:-.02em;box-shadow:0 14px 30px -24px rgba(12,26,36,.4)}
+@media (min-width:900px){.team-nums{grid-template-columns:repeat(4,1fr);gap:18px}.vs{grid-template-columns:1fr 1.1fr;gap:20px}.vs-col{padding:32px 30px}.team-quote{font-size:20px}}
