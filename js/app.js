@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261211h")
+    aptsReady = fetch("data/apts.json?v=20261212a")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -238,9 +238,13 @@
       $("#qWinBox").hidden = false;
       return;
     }
-    $("#qWinTitle").textContent = "이 평형의 바깥 창 치수";
+    const guess = state.est.src === "표준";
+    $("#qWinTitle").textContent = guess ? "바깥 창 치수 (표준 추정치)" : "이 평형의 바깥 창 치수";
     state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
-    $("#qWinSub").textContent = `${state.size.split(" ")[0]} (전용 ${state.est.m2}㎡, ${state.est.dong}) 바깥 창입니다. 평면도와 현장 사진으로 잡은 치수라 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`;
+    const size = state.size.split(" ")[0];
+    $("#qWinSub").textContent = guess
+      ? `이 단지 ${size}은 실측 자료가 없어, 고양시 ${state.est.hall} 같은 평형대 실측 ${state.est.n}건의 대표 치수를 임시로 넣었습니다${state.est.err != null ? `(보통 ±${state.est.err}% 정도 차이)` : ""}. 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`
+      : `${size} (전용 ${state.est.m2}㎡) 바깥 창입니다. ${state.est.src === "실측" ? "실측 자료 기준" : "평면도와 현장 사진으로 잡은"} 치수이며 라인·확장 여부에 따라 다를 수 있으니, 실제와 다르면 숫자를 고치고 바꾸지 않을 창은 빼 주세요.`;
     $("#qWinMsg").textContent = "";
     renderWins();
     $("#qWinBox").hidden = false;
@@ -273,7 +277,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261211h").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212a").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -282,7 +286,17 @@
     if (!b || !b.dataset.min) return none;
     const lo = Number(b.dataset.min), hi = Number(b.dataset.max);
     const pick = (o) => { if (!o) return null; const k = Object.keys(o).find((m) => Number(m) >= lo && Number(m) <= hi); return k ? o[k] : null; };
-    return { est: pick(EST.apts[state.apt.name]), base: pick((EST.base || {})[state.apt.name + "|" + state.apt.addr]) };
+    const key = state.apt.name + "|" + state.apt.addr;
+    return { est: pick(EST.apts[key]) || pick(EST.apts[state.apt.name]) || standard(parseInt(b.dataset.py, 10), lo), base: pick((EST.base || {})[key]) };
+  }
+  // 실측이 없는 고양시 15년 이상 아파트는, 같은 평형대 실측에서 뽑은 대표 치수를 임시로 보여 줍니다.
+  function standard(py, m2) {
+    const a = state.apt;
+    if (!EST.std || !py || !/고양/.test(a.addr) || !a.year || new Date().getFullYear() - a.year < 15 || /주상복합/.test(a.name)) return null;
+    const hall = a.corridor === "복도식" || (a.corridor === "혼합식" && py <= 22) ? "복도식" : "계단식";
+    const band = EST.bands.findIndex(([x, y]) => py >= x && py <= y);
+    const x = EST.std[hall + "|" + band] || EST.std[(hall === "복도식" ? "계단식" : "복도식") + "|" + band];
+    return x ? { src: "표준", m2, py: py + "평", windows: x.windows, n: x.n, err: x.err, hall } : null;
   }
   // 단지 기준가가 있으면 그 금액을 우선하고, 고객이 고친 창 치수만큼만 더하거나 뺍니다.
   function quote() {
@@ -370,7 +384,7 @@
   function prepareWhen(hasEst) {
     $("#qScopeWrap").hidden = hasEst;
     $("#qWhenTitle").classList.toggle("mt", !hasEst);
-    if (hasEst) state.scope = winsUsed().length ? `바깥 창 ${winsUsed().length}개 (${state.est ? "치수 확인" : "직접 입력"})` : "외부창 전체 (앞·뒤)";
+    if (hasEst) state.scope = winsUsed().length ? `바깥 창 ${winsUsed().length}개 (${state.est ? (state.est.src === "표준" ? "표준 추정치" : "치수 확인") : "직접 입력"})` : "외부창 전체 (앞·뒤)";
     else if (state.scope && /^(바깥 창|외부창 전체)/.test(state.scope)) state.scope = null;
     scopeReady();
   }
@@ -471,7 +485,7 @@
         <p class="res-label">${esc(item.name)}님 예상 견적</p>
         <p class="res-apt">${esc(item.apt)} ${esc(state.size.split(" ")[0])} · <span id="qResCount"></span></p>
         <div id="qResPrice" aria-live="polite"></div>
-        <p class="res-note">${state.est ? "평면도와 현장 사진으로 잡은" : state.base ? "이 단지 외부창 전체 교체 기준" : "고객님이 적으신 치수 기준"} 예상 금액입니다. 방문 실측 후 최종 금액을 확정하며, 창 구성과 마감 범위에 따라 달라질 수 있습니다.</p>`;
+        <p class="res-note">${state.est ? (state.est.src === "표준" ? "같은 평형대 표준 치수(추정)로 잡은" : state.est.src === "실측" ? "실측 자료 치수 기준" : "평면도와 현장 사진으로 잡은") : state.base ? "이 단지 외부창 전체 교체 기준" : "고객님이 적으신 치수 기준"} 예상 금액입니다. 방문 실측 후 최종 금액을 확정하며, 창 구성과 마감 범위에 따라 달라질 수 있습니다.</p>`;
       renderPrice();
     } else {
       box.innerHTML = `
@@ -501,7 +515,7 @@
     if (!r || !winsUsed().length) { msg.textContent = "창 치수를 하나 이상 적어 주세요."; return; }
     btn.disabled = true; btn.textContent = "저장하는 중…";
     try {
-      await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(winsUsed()), edits: editsOf(), scope: `바깥 창 ${winsUsed().length}개 (${state.est ? "치수 확인" : "직접 입력"})` });
+      await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(winsUsed()), edits: editsOf(), scope: `바깥 창 ${winsUsed().length}개 (${state.est ? (state.est.src === "표준" ? "표준 추정치" : "치수 확인") : "직접 입력"})` });
       msg.className = "form-msg ok";
       msg.textContent = `고친 치수로 저장했습니다. 예상 견적 ${won(r.vat)}원 (부가세 포함)`;
     } catch {
