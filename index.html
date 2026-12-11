@@ -9,7 +9,7 @@
 <meta property="og:title" content="공간창호 | 아파트 샷시 교체 전문">
 <meta property="og:description" content="우리 아파트 이름만 입력하면 견적 상담을 받을 수 있습니다. 전국 시공 · 원데이 시공 · AS 2년">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261211e">
+<link rel="stylesheet" href="css/style.css?v=20261211f">
 </head>
 <body>
 
@@ -204,21 +204,18 @@
       <p class="step-sub" id="qSizeSub">이 단지에 있는 평형만 보여 드립니다.</p>
       <div class="choices" id="qSizes" role="radiogroup" aria-label="평형"></div>
       <a class="plan-link plan-link-light" id="qPlan" href="#" target="_blank" rel="noopener" hidden></a>
+      <div class="win-box" id="qWinBox" hidden>
+        <h3 class="mt">이 평형의 바깥 창 치수</h3>
+        <p class="step-sub" id="qWinSub"></p>
+        <div class="wins" id="qWins"></div>
+        <button type="button" class="link-btn add-win" id="qAddWin">창 하나 더 넣기</button>
+        <p class="win-total" id="qWinTotal" aria-live="polite"></p>
+        <p class="form-msg" id="qWinMsg" role="alert"></p>
+      </div>
       <label class="inline-field">정확한 평수를 아시면 적어 주세요 (선택)
         <input id="qPyeong" inputmode="numeric" placeholder="예) 34평, 84㎡ 등">
       </label>
       <button type="button" class="btn btn-wide" id="qToScope" disabled>다음</button>
-    </section>
-
-    <!-- 3. 창 치수 확인 (견적 자료가 있는 단지) -->
-    <section class="step" data-step="3" hidden>
-      <h3>바꿀 바깥 창을 확인해 주세요</h3>
-      <p class="step-sub" id="qWinSub">평면도와 현장 사진으로 잡은 치수입니다. 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.</p>
-      <div class="wins" id="qWins"></div>
-      <button type="button" class="link-btn add-win" id="qAddWin">창 하나 더 넣기</button>
-      <p class="win-total" id="qWinTotal" aria-live="polite"></p>
-      <p class="form-msg" id="qWinMsg" role="alert"></p>
-      <button type="button" class="btn btn-wide" id="qToWhen">다음</button>
     </section>
 
     <!-- 4. 교체 범위 / 시기 -->
@@ -263,6 +260,12 @@
     <!-- 6. 견적 결과 + 전화 상담 희망 여부 -->
     <section class="step" data-step="6" hidden>
       <div class="result" id="qResult"></div>
+      <div class="res-edit" id="qResEdit" hidden>
+        <h3>창 치수를 고치면 금액이 바로 다시 계산됩니다</h3>
+        <div id="qResEditSlot"></div>
+        <button type="button" class="btn btn-wide" id="qResSave" disabled>고친 치수로 견적 저장</button>
+        <p class="form-msg" id="qResSaveMsg" role="status"></p>
+      </div>
       <fieldset class="callback" id="qCallback">
         <legend>공간창호에서 전화로 견적을 설명해 드릴까요?</legend>
         <label class="cb-opt"><input type="radio" name="callback" value="희망"> 네, 전화 주세요</label>
@@ -290,7 +293,7 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=20261211e"></script>
-<script src="js/app.js?v=20261211e"></script>
+<script src="js/config.js?v=20261211f"></script>
+<script src="js/app.js?v=20261211f"></script>
 </body>
 </html>

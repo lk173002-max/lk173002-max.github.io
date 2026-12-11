@@ -273,3 +273,10 @@ input:not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--
 .btn-line{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 .btn-line:hover{background:var(--bg-tint)}
 .done-actions{text-align:center}
+
+/* 평형 화면 안 창 치수, 결과 화면 수정 */
+.win-box{margin-top:6px}
+.res-edit{margin:0 0 20px}
+.res-edit h3{font-size:17px}
+.res-edit .win-box>h3{display:none}
+.res-edit .btn-wide{margin-top:12px}

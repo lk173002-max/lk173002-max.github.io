@@ -32,6 +32,7 @@ function doPost(e) {
     if (p.action === "list") return out_(list_(Number(p.page) || 1, Math.min(Number(p.size) || 10, 30)));
     if (p.action === "check") return out_(check_(p.name, p.phone));
     if (p.action === "callback") return out_(callback_(p.no, p.phone, p.value));
+    if (p.action === "update") return out_(update_(p.no, p.phone, p.fields || {}));
     return out_({ ok: false, error: "unknown action" });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -101,6 +102,23 @@ function callback_(no, phone, value) {
         const to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
         if (to) MailApp.sendEmail(to, "[공간창호] 전화 상담 희망 - " + rows[i][5] + " " + rows[i][3], rows[i][3] + "님이 전화 상담을 원합니다. 전화: " + rows[i][4]);
       }
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: "not found" };
+}
+
+// 결과 화면에서 고객이 창 치수를 다시 고쳐 저장하면 견적 칸을 새 값으로 바꿉니다.
+function update_(no, phone, f) {
+  const sh = sheet_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return { ok: false, error: "not found" };
+  const rows = sh.getRange(2, 1, n, 5).getDisplayValues();
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][0]) === String(no) && digits_(rows[i][4]) === digits_(phone)) {
+      const r = i + 2, col = (k) => HEAD.indexOf(k) + 1;
+      sh.getRange(r, col("교체범위")).setValue(clean_(f.scope, 40));
+      sh.getRange(r, col("견적(부가세포함)"), 1, 4).setValues([[num_(f.estVat), num_(f.estNoVat), num_(f.pyeong), clean_(f.windows, 1500)]]);
       return { ok: true };
     }
   }

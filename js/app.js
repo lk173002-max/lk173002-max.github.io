@@ -96,6 +96,7 @@
     $("#qToScope").disabled = true; $("#qToContact").disabled = true;
     $("#quoteForm").reset(); $("#quoteMsg").textContent = "";
     $("#qPyeong").value = "";
+    homeWinBox();
     $("#qSearch").value = query;
     renderResults(query);
     showStep(1, false);
@@ -193,6 +194,7 @@
     box.innerHTML = html + `<button type="button" role="radio" aria-checked="false" data-v="잘 모르겠어요">잘 모르겠어요<small>상담 때 확인</small></button>`;
     $("#qToScope").disabled = true;
     $("#qPlan").hidden = true;
+    homeWinBox(); state.wins = null; state.est = null; state.base = null;
   }
   function radioGroup(box, onPick) {
     box.addEventListener("click", (e) => {
@@ -210,10 +212,41 @@
       link.textContent = `${b.dataset.py}평형 평면도 보기 (네이버)`;
       link.hidden = false;
     } else link.hidden = true;
+    loadWins();
   });
+  // 평형을 고르면 그 평형의 창 치수를 바로 보여 줍니다.
+  function homeWinBox() {
+    const box = $("#qWinBox");
+    $("#qPlan").after(box);
+    box.hidden = true;
+    $("#qResEdit").hidden = true;
+  }
+  async function loadWins() {
+    await estReady;
+    const d = findData();
+    state.est = d.est; state.base = d.base;
+    homeWinBox();
+    if (!state.est) { state.wins = null; return; }
+    state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
+    $("#qWinSub").textContent = `${state.size.split(" ")[0]} (전용 ${state.est.m2}㎡, ${state.est.dong}) 바깥 창입니다. 평면도와 현장 사진으로 잡은 치수라 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`;
+    $("#qWinMsg").textContent = "";
+    renderWins();
+    $("#qWinBox").hidden = false;
+  }
+  function checkWins(msg) {
+    if (!state.wins.length) { msg.textContent = "바꿀 창을 하나 이상 넣어 주세요."; return false; }
+    const bad = state.wins.findIndex((w) => !(w.w >= 300 && w.w <= 10000 && w.h >= 300 && w.h <= 3000));
+    if (bad >= 0) {
+      msg.textContent = `${state.wins[bad].pos}: 가로는 300~10,000mm, 세로는 300~3,000mm 사이로 적어 주세요.`;
+      $(`#qWins [data-i="${bad}"] input`)?.focus();
+      return false;
+    }
+    msg.textContent = "";
+    return true;
+  }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261211e").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261211f").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -243,24 +276,15 @@
 
   $("#qToScope").addEventListener("click", async () => {
     await estReady;
-    const d = findData();
-    state.est = d.est; state.base = d.base;
-    if (state.est) {
-      state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
-      $("#qWinSub").textContent = `${state.apt.name} ${state.size.split(" ")[0]}(전용 ${state.est.m2}㎡, ${state.est.dong}) 기준입니다. 평면도와 현장 사진으로 잡은 치수라 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`;
-      renderWins();
-      prepareWhen(true);
-      showStep(3);
-    } else {
-      state.wins = null;
-      prepareWhen(!!state.base);
-      showStep(4);
-    }
+    if (state.wins && !checkWins($("#qWinMsg"))) return;
+    prepareWhen(!!(state.wins || state.base));
+    showStep(4);
   });
   $("#qNoApt").addEventListener("click", () => {
     state.apt = null; state.noApt = true; state.size = null;
     $("#qAptCard").innerHTML = `<p class="nm">주택·빌라·상가 또는 목록에 없는 아파트</p><p class="age">주소를 적어 주시면 현장 확인 후 견적을 드립니다.</p>`;
     renderSizes(0);
+    homeWinBox(); state.wins = null; state.est = null; state.base = null;
     showStep(2);
   });
 
@@ -287,6 +311,7 @@
     const n = state.wins.length;
     const tot = Math.round(state.wins.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
     $("#qWinTotal").textContent = n ? `바깥 창 ${n}개 · 샷시 ${tot}평` : "";
+    if (state.step === 6 && n) { renderPrice(); $("#qResSave").disabled = false; $("#qResSaveMsg").textContent = ""; }
   }
   $("#qWins").addEventListener("input", (e) => {
     const el = e.target.closest("input[data-k]");
@@ -310,19 +335,6 @@
     const inputs = $$("#qWins input");
     inputs[inputs.length - 2]?.focus();
   });
-  $("#qToWhen").addEventListener("click", () => {
-    const msg = $("#qWinMsg");
-    if (!state.wins.length) { msg.textContent = "바꿀 창을 하나 이상 넣어 주세요."; return; }
-    const bad = state.wins.findIndex((w) => !(w.w >= 300 && w.w <= 10000 && w.h >= 300 && w.h <= 3000));
-    if (bad >= 0) {
-      msg.textContent = `${state.wins[bad].pos}: 가로는 300~10,000mm, 세로는 300~3,000mm 사이로 적어 주세요.`;
-      $(`#qWins [data-i="${bad}"] input`)?.focus();
-      return;
-    }
-    prepareWhen(true);
-    showStep(4);
-  });
-
   // 4단계: 범위, 시기
   function prepareWhen(hasEst) {
     $("#qScopeWrap").hidden = hasEst;
@@ -390,13 +402,9 @@
     }
   });
 
-  // 6단계: 견적 결과 + 전화 상담 희망
-  function renderResult(item, r) {
-    const box = $("#qResult");
-    if (r) {
-      box.innerHTML = `
-        <p class="res-label">${esc(item.name)}님 예상 견적</p>
-        <p class="res-apt">${esc(item.apt)} ${esc(state.size.split(" ")[0])} · ${state.wins ? `바깥 창 ${state.wins.length}개` : "외부창 전체 (앞·뒤)"}</p>
+  // 6단계: 견적 결과 + 창 치수 수정(금액 바로 다시 계산) + 전화 상담 희망
+  function priceHtml(r) {
+    return `
         <p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p>
         ${r.base ? `<table class="res-table">
           <tr><th>단지 기준 견적 (외부창 전체)</th><td>${won(r.base)}원</td></tr>
@@ -409,22 +417,60 @@
           <tr><th>추가금</th><td>${won(r.add)}원</td></tr>
           <tr><th>부가세 미포함</th><td>${won(r.est)}원</td></tr>
           <tr class="strong"><th>부가세 포함</th><td>${won(r.vat)}원</td></tr>
-        </table>`}
-        ${state.wins ? `<details class="res-wins"><summary>창 치수 ${state.wins.length}개 보기</summary>
-          <ul>${state.wins.map((w) => `<li><span>${esc(w.pos)}</span><b>${w.w} × ${w.h}</b></li>`).join("")}</ul>
-        </details>` : ""}
+        </table>`}`;
+  }
+  function renderPrice() {
+    const r = quote();
+    if (!r || !$("#qResPrice")) return;
+    $("#qResPrice").innerHTML = priceHtml(r);
+    $("#qResCount").textContent = state.wins ? `바깥 창 ${state.wins.length}개` : "외부창 전체 (앞·뒤)";
+  }
+  function renderResult(item, r) {
+    const box = $("#qResult");
+    if (r) {
+      box.innerHTML = `
+        <p class="res-label">${esc(item.name)}님 예상 견적</p>
+        <p class="res-apt">${esc(item.apt)} ${esc(state.size.split(" ")[0])} · <span id="qResCount"></span></p>
+        <div id="qResPrice" aria-live="polite"></div>
         <p class="res-note">${state.wins ? "평면도와 현장 사진으로 잡은" : "이 단지 외부창 전체 교체 기준"} 예상 금액입니다. 방문 실측 후 최종 금액을 확정하며, 창 구성과 마감 범위에 따라 달라질 수 있습니다.</p>`;
+      renderPrice();
     } else {
       box.innerHTML = `
         <p class="res-label">${esc(item.name)}님 견적 문의가 접수되었습니다</p>
         <p class="res-apt">${esc(item.apt)}</p>
         <p class="res-note">이 단지는 아직 창 치수 자료가 없어 방문 실측 후 정확한 견적을 드립니다. ${esc(item.phone)} 번호로 연락드리겠습니다.</p>`;
     }
+    // 창 치수가 있으면 결과 화면 아래로 옮겨 와서 계속 고칠 수 있게 합니다.
+    if (state.wins) {
+      $("#qResEditSlot").append($("#qWinBox"));
+      $("#qWinBox").hidden = false;
+      $("#qResEdit").hidden = false;
+      $("#qResSave").disabled = true;
+      $("#qResSaveMsg").textContent = "";
+      $("#qResSaveMsg").className = "form-msg";
+    } else $("#qResEdit").hidden = true;
     $$('#qCallback input[name="callback"]').forEach((x) => { x.checked = false; });
     $("#qCallbackSave").disabled = true;
     $("#qCallbackMsg").textContent = "";
     $("#qCallbackMsg").className = "form-msg";
   }
+  $("#qResSave").addEventListener("click", async () => {
+    const btn = $("#qResSave"), msg = $("#qResSaveMsg");
+    msg.className = "form-msg";
+    if (!checkWins(msg)) return;
+    const r = quote();
+    btn.disabled = true; btn.textContent = "저장하는 중…";
+    try {
+      await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(state.wins), scope: `바깥 창 ${state.wins.length}개 (치수 확인)` });
+      msg.className = "form-msg ok";
+      msg.textContent = `고친 치수로 저장했습니다. 예상 견적 ${won(r.vat)}원 (부가세 포함)`;
+    } catch {
+      msg.textContent = `저장하지 못했습니다. ${CFG.PHONE}로 연락 주셔도 됩니다.`;
+      btn.disabled = false;
+    } finally {
+      btn.textContent = "고친 치수로 견적 저장";
+    }
+  });
   $("#qCallback").addEventListener("change", () => { $("#qCallbackSave").disabled = false; $("#qCallbackMsg").textContent = ""; });
   $("#qCallbackSave").addEventListener("click", async () => {
     const v = $('#qCallback input[name="callback"]:checked')?.value;
@@ -458,10 +504,12 @@
     create(item) { return this.call({ action: "create", item }); },
     list(page) { return this.call({ action: "list", page, size: CFG.PAGE_SIZE }); },
     check(name, phone) { return this.call({ action: "check", name, phone }); },
-    callback(no, phone, value) { return this.call({ action: "callback", no, phone, value }); }
+    callback(no, phone, value) { return this.call({ action: "callback", no, phone, value }); },
+    update(no, phone, fields) { return this.call({ action: "update", no, phone, fields }); }
   } : {
     all() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } },
     async create(item) { const a = this.all(), no = Date.now(); a.unshift({ ...item, no, date: today(), state: "접수완료" }); localStorage.setItem(LS, JSON.stringify(a)); return { ok: true, no }; },
+    async update(no, phone, fields) { const a = this.all(); const x = a.find((y) => y.no === no && digits(y.phone) === digits(phone)); if (!x) throw new Error("not found"); Object.assign(x, fields); localStorage.setItem(LS, JSON.stringify(a)); return { ok: true }; },
     async callback(no, phone, value) { const a = this.all(); const x = a.find((y) => y.no === no && digits(y.phone) === digits(phone)); if (!x) throw new Error("not found"); x.callback = value; localStorage.setItem(LS, JSON.stringify(a)); return { ok: true }; },
     async list(page) {
       const a = this.all(), s = CFG.PAGE_SIZE;
