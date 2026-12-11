@@ -298,3 +298,10 @@ input:not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--
 .count-pick[hidden]{display:none}
 .count-pick button{padding:14px 0;border:1px solid #bcc8cf;border-radius:8px;background:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
 .count-pick button[aria-pressed="true"]{background:#0f6b62;border-color:#0f6b62;color:#fff}
+.steps.steps-day{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;list-style:none;padding:0;margin:0 0 12px}
+.steps.steps-day li{display:block;position:static;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:0 0 14px;overflow:hidden}
+.steps.steps-day li::before,.steps.steps-day li::after{display:none}
+.steps.steps-day img{display:block;width:100%;height:auto}
+.steps.steps-day b,.steps.steps-day span{display:block;padding:10px 14px 0}
+.steps.steps-day span{padding-top:4px;color:var(--ink-2)}
+.steps.steps-day em{display:inline-block;font-style:normal;font-weight:800;color:var(--edge);margin-right:8px}

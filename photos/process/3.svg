@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="11:00 새 창 설치"><rect width="600" height="400" fill="#f2f6f7"/><rect y="340" width="600" height="60" fill="#dfe7ea"/><g><rect x="190" y="60" width="240" height="250" fill="#fff" stroke="#12212b" stroke-width="6"/>
+<rect x="202" y="72" width="104" height="226" fill="#cfe2e0" stroke="#12212b" stroke-width="3"/>
+<rect x="314" y="72" width="104" height="226" fill="#cfe2e0" fill-opacity=".85" stroke="#12212b" stroke-width="3"/></g><g transform="translate(250 42)"><rect width="120" height="20" rx="5" fill="#f2b544" stroke="#12212b" stroke-width="3"/><circle cx="60" cy="10" r="6" fill="#b8e07a" stroke="#12212b" stroke-width="2"/></g><g transform="translate(130 180)">
+<path d="M-18 150 L-12 90 M18 150 L12 90" stroke="#12212b" stroke-width="18" stroke-linecap="round"/>
+<rect x="-26" y="30" width="52" height="68" rx="18" fill="#0b6b63"/>
+<path d="M20 45 L62 30 M10 60 L62 80" stroke="#0b6b63" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="0" cy="8" r="19" fill="#f0c7a0"/><path d="M-23 4 Q-21 -22 0 -22 Q21 -22 23 4 Z" fill="#f2b544"/><rect x="-27" y="1" width="54" height="6" rx="3" fill="#f2b544"/></g><g transform="translate(490 180) scale(-1 1)">
+<path d="M-18 150 L-12 90 M18 150 L12 90" stroke="#12212b" stroke-width="18" stroke-linecap="round"/>
+<rect x="-26" y="30" width="52" height="68" rx="18" fill="#0b6b63"/>
+<path d="M20 45 L62 40 M10 60 L62 90" stroke="#0b6b63" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="0" cy="8" r="19" fill="#f0c7a0"/><path d="M-23 4 Q-21 -22 0 -22 Q21 -22 23 4 Z" fill="#f2b544"/><rect x="-27" y="1" width="54" height="6" rx="3" fill="#f2b544"/></g><g font-family="'Malgun Gothic',sans-serif" font-weight="800"><rect x="18" y="18" width="128" height="52" rx="26" fill="#12212b"/><text x="82" y="54" font-size="28" fill="#fff" text-anchor="middle">11:00</text></g></svg>
