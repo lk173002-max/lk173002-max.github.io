@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212s")
+    aptsReady = fetch("data/apts.json?v=20261212t")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -217,6 +217,8 @@
   });
   // 평형을 고르면 그 평형의 창 치수를 바로 보여 줍니다.
   function homeWinBox() {
+    const c = $("#qCount");
+    if (c) { c.hidden = true; c.innerHTML = ""; }
     const box = $("#qWinBox");
     $("#qPlan").after(box);
     box.hidden = true;
@@ -259,6 +261,10 @@
     box.innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button type="button" aria-pressed="false" data-n="${n}">${n}개</button>`).join("");
     box.hidden = false;
     const choose = (n) => {
+      const on = $('[aria-pressed="true"]', box);
+      if (on && Number(on.dataset.n) === n) return;
+      const edited = state.removed.length || state.wins.some((w) => w.ow == null || w.w !== w.ow || w.h !== w.oh);
+      if (on && edited && !confirm("직접 고친 창 치수가 지워집니다. 창 개수를 바꿀까요?")) return;
       const wins = template(state.est.pick, n) || [];
       $$("button", box).forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === n)));
       state.est.windows = wins;
@@ -301,7 +307,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212s").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212t").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -316,22 +322,25 @@
   // 실측이 없는 수도권 15년 이상 아파트는, 같은 평형대 실측에서 뽑은 대표 치수를 임시로 보여 줍니다.
   // 실측이 없는 집: 손님이 고른 창 개수와 같은 실측 가운데 면적·준공연도가 가까운 집을 참고합니다.
   const SMALL = [{ pos: "앞 외부창 1", w: 2700, h: 2300, kind: "롱창" }, { pos: "뒤 외부창 1", w: 1200, h: 1200, kind: "하프창" }];
+  const nearby = (p, pool) => {
+    const region = p.apt.addr.split(" ").slice(0, 2).join(" ");
+    return pool.map((s) => ({ s, d: Math.abs(Math.log(s[1] / p.m2)) + 0.15 * Math.abs(s[2] - p.apt.year) / 10 + (s[4] === region ? 0 : 0.03) }))
+      .sort((x, y) => x.d - y.d).slice(0, 15).map((x) => x.s);
+  };
+  // 전체 면적은 개수와 상관없이 비슷한 집에서 한 번만 정하고, 창 1개 차이마다 4%만 더하거나 뺍니다.
+  // (개수를 늘렸는데 금액이 줄어드는 일이 없게)
   function template(p, count) {
     if (p.py <= 13 && count === 2) return SMALL;
-    const a = p.apt, region = a.addr.split(" ").slice(0, 2).join(" ");
-    let pool = EST.samples.filter((s) => s[3] === p.hall && s[5] === count);
-    if (!pool.length) pool = EST.samples.filter((s) => s[5] === count);
-    const near = pool.map((s) => ({ s, d: Math.abs(Math.log(s[1] / p.m2)) + 0.15 * Math.abs(s[2] - a.year) / 10 + (s[4] === region ? 0 : 0.03) }))
-      .sort((x, y) => x.d - y.d).slice(0, 15).map((x) => x.s);
-    if (!near.length) return null;
-    const ratios = near.map((s) => s[6]).sort((x, y) => x - y);
-    const mid = ratios[Math.floor(ratios.length / 2)];
-    const best = near.reduce((b, s) => (Math.abs(s[6] - mid) < Math.abs(b[6] - mid) ? s : b), near[0]);
-    const wins = ((EST.apts[best[0]] || {})[best[1]] || {}).windows;
+    const ratios = nearby(p, EST.samples.filter((s) => s[3] === p.hall)).map((s) => s[6]).sort((x, y) => x - y);
+    const target = ratios[Math.floor(ratios.length / 2)] * p.m2 * (1 + 0.04 * (count - guessCount(p)));
+    const same = EST.samples.filter((s) => s[5] === count);
+    const close = same.filter((s) => s[1] / p.m2 >= 0.75 && s[1] / p.m2 <= 1.35);
+    const inHall = close.filter((s) => s[3] === p.hall);
+    const best = nearby(p, inHall.length ? inHall : close.length ? close : same)[0];
+    const wins = best && ((EST.apts[best[0]] || {})[best[1]] || {}).windows;
     if (!wins) return null;
     const main = wins.filter((w) => w.kind !== "고정창");
-    const total = main.reduce((t, w) => t + (w.w * w.h) / EST.div, 0);
-    const k = Math.min(1.25, Math.max(0.8, (mid * p.m2) / total));
+    const k = target / main.reduce((t, w) => t + (w.w * w.h) / EST.div, 0);
     return main.map((w) => ({ ...w, w: Math.round((w.w * k) / 50) * 50 }));
   }
   // 예상 창 개수: 면적·준공연도가 가까운 실측 15집에서 가장 흔한 값
