@@ -73,3 +73,9 @@ function check_(name, phone) {
     .map((r) => ({ name: r[3], apt: r[5], size: r[8], scope: r[9], date: String(r[1]).slice(0, 10), state: r[2] }));
   return { ok: true, items };
 }
+
+// 처음 한 번 실행해서 권한을 허용하고 '견적문의' 시트를 만듭니다.
+function setup() {
+  sheet_();
+  MailApp.getRemainingDailyQuota();
+}
