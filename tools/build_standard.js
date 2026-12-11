@@ -19,9 +19,14 @@ for (const [key, sizes] of Object.entries(E.apts)) {
     S.push({ key, py, band, hall: hall(a[6], py), year: a[2], tot: tot(v.windows), windows: v.windows, long: v.windows.filter((w) => w.h >= 2000).length });
   }
 }
+// 지역마다 집 모양이 달라 지역별 표준을 먼저 만들고, 표본이 없는 칸은 전체 표준을 씁니다.
+const REGIONS = ["고양", "부천", "수원", "시흥", "광명", "군포", "서울", "인천", "안양", "의왕", "용인", "오산", "안산", "화성", "평택"];
 const std = {}, report = [];
+for (const region of ["", ...REGIONS]) {
+const pool = region ? S.filter((x) => x.key.split("|")[1].includes(region)) : S;
+const pre = region ? region + "|" : "";
 for (const h of ["복도식", "계단식"]) for (let b = 0; b < BANDS.length; b++) {
-  let g = S.filter((x) => x.hall === h && x.band === b);
+  let g = pool.filter((x) => x.hall === h && x.band === b);
   // 복도식 18·21·24평은 앞창 모양(롱창 2개 / 롱창 1개+하프창)끼리 비슷합니다. 표본이 많은 모양을 기본값으로 씁니다.
   let longs = null;
   if (h === "복도식" && b <= 2) {
@@ -37,8 +42,9 @@ for (const h of ["복도식", "계단식"]) for (let b = 0; b < BANDS.length; b+
   // 검증: 한 단지씩 빼고 나머지 가운데값으로 맞혀 본다
   const errs = g.map((x) => { const rest = g.filter((y) => y.key !== x.key); return rest.length ? Math.abs(med(rest.map((y) => y.tot)) / x.tot - 1) : null; }).filter((e) => e != null);
   const err = errs.length ? Math.round(med(errs) * 100) : null;
-  std[`${h}|${b}`] = { lo: BANDS[b][0], hi: BANDS[b][1], longs, n: g.length, tot: Math.round(m), err, windows: rep.windows };
-  report.push({ h, 평: `${BANDS[b][0]}~${BANDS[b][1]}`, 기본모양: longs, n: g.length, 자평: Math.round(m), 범위: `${Math.round(Math.min(...g.map((x) => x.tot)))}~${Math.round(Math.max(...g.map((x) => x.tot)))}`, 오차: err, 롱창: med(g.map((x) => x.long)), 창수: med(g.map((x) => x.windows.length)) });
+  std[`${pre}${h}|${b}`] = { lo: BANDS[b][0], hi: BANDS[b][1], longs, n: g.length, tot: Math.round(m), err, windows: rep.windows };
+  report.push({ 지역: pre || "전체", h, 평: `${BANDS[b][0]}~${BANDS[b][1]}`, 기본모양: longs, n: g.length, 자평: Math.round(m), 범위: `${Math.round(Math.min(...g.map((x) => x.tot)))}~${Math.round(Math.max(...g.map((x) => x.tot)))}`, 오차: err, 롱창: med(g.map((x) => x.long)), 창수: med(g.map((x) => x.windows.length)) });
+}
 }
 E.std = std;
 E.bands = BANDS;
