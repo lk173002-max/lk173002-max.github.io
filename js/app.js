@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212c")
+    aptsReady = fetch("data/apts.json?v=20261212d")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -243,7 +243,7 @@
     state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
     const size = state.size.split(" ")[0];
     $("#qWinSub").textContent = guess
-      ? `이 단지 ${size}은 실측 자료가 없어, 고양시 ${state.est.hall} 같은 평형대 실측 ${state.est.n}건의 대표 치수를 임시로 넣었습니다${state.est.err != null ? `(보통 ±${state.est.err}% 정도 차이)` : ""}. 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`
+      ? `이 단지 ${size}은 실측 자료가 없어, 고양시 ${state.est.hall} 같은 평형대 실측 ${state.est.n}건의 ${state.est.longs ? `앞쪽 롱창 ${state.est.longs}개 형태의 ` : ""}대표 치수를 임시로 넣었습니다${state.est.err != null ? `(보통 ±${state.est.err}% 정도 차이)` : ""}. 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`
       : `${size} (전용 ${state.est.m2}㎡) 바깥 창입니다. ${state.est.src === "실측" ? "실측 자료 기준" : "평면도와 현장 사진으로 잡은"} 치수이며 라인·확장 여부에 따라 다를 수 있으니, 실제와 다르면 숫자를 고치고 바꾸지 않을 창은 빼 주세요.`;
     $("#qWinMsg").textContent = "";
     renderWins();
@@ -277,7 +277,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212c").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212d").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -296,7 +296,7 @@
     const hall = a.corridor === "복도식" || (a.corridor === "혼합식" && py <= 22) ? "복도식" : "계단식";
     const band = EST.bands.findIndex(([x, y]) => py >= x && py <= y);
     const x = EST.std[hall + "|" + band] || EST.std[(hall === "복도식" ? "계단식" : "복도식") + "|" + band];
-    return x ? { src: "표준", m2, py: py + "평", windows: x.windows, n: x.n, err: x.err, hall } : null;
+    return x ? { src: "표준", m2, py: py + "평", windows: x.windows, n: x.n, err: x.err, longs: x.longs, hall } : null;
   }
   // 단지 기준가가 있으면 그 금액을 우선하고, 고객이 고친 창 치수만큼만 더하거나 뺍니다.
   function quote() {
