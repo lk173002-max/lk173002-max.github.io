@@ -74,23 +74,23 @@
 
   // ---------- 견적 단계 화면 ----------
   const dlg = $("#quote");
-  const state = { step: 1, apt: null, size: null, scope: null, when: null, noApt: false };
+  const state = { step: 1, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null };
   const history = [];
 
   function showStep(n, push = true) {
     if (push && state.step !== n) history.push(state.step);
     state.step = n;
     $$(".step", dlg).forEach((s) => { s.hidden = Number(s.dataset.step) !== n; });
-    $("#qBar").style.width = (n / 5) * 100 + "%";
-    $("#qBack").hidden = n === 1 || n === 5;
+    $("#qBar").style.width = (n / 6) * 100 + "%";
+    $("#qBack").hidden = n === 1 || n === 6;
     dlg.scrollTop = 0;
-    const focusEl = { 1: "#qSearch", 4: '#quoteForm input[name="name"]' }[n];
+    const focusEl = { 1: "#qSearch", 5: '#quoteForm input[name="name"]' }[n];
     if (focusEl) setTimeout(() => $(focusEl, dlg)?.focus(), 60);
   }
   $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) showStep(p, false); });
 
   function openQuote(query = "") {
-    Object.assign(state, { apt: null, size: null, scope: null, when: null, noApt: false });
+    Object.assign(state, { apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
     history.length = 0;
     $$(".choices [aria-checked]", dlg).forEach((b) => b.setAttribute("aria-checked", "false"));
     $("#qToScope").disabled = true; $("#qToContact").disabled = true;
@@ -175,7 +175,7 @@
       html = groupTypes(types).map((t) => {
         const m2 = t.min === t.max ? `${t.min}㎡` : `${t.min}~${t.max}㎡`;
         const v = `${t.py}평형 (전용 ${m2})`;
-        return `<button type="button" role="radio" aria-checked="false" data-v="${esc(v)}" data-py="${t.py}">${t.py}평형<small>전용 ${esc(m2)} · ${t.hh.toLocaleString("ko-KR")}세대</small></button>`;
+        return `<button type="button" role="radio" aria-checked="false" data-v="${esc(v)}" data-py="${t.py}" data-min="${t.min}" data-max="${t.max}">${t.py}평형<small>전용 ${esc(m2)} · ${t.hh.toLocaleString("ko-KR")}세대</small></button>`;
       }).join("");
       $("#qSizeSub").textContent = "이 단지에 실제로 있는 평형입니다. 평형은 전용면적으로 추정한 값입니다.";
     } else {
@@ -203,7 +203,52 @@
       link.hidden = false;
     } else link.hidden = true;
   });
-  $("#qToScope").addEventListener("click", () => showStep(3));
+  // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
+  let EST = null;
+  const estReady = fetch("data/estimates.json?v=20261211d").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const won = (n) => Math.round(n).toLocaleString("ko-KR");
+  function findData() {
+    const none = { est: null, base: null };
+    if (!state.apt || !EST) return none;
+    const b = $('#qSizes [aria-checked="true"]');
+    if (!b || !b.dataset.min) return none;
+    const lo = Number(b.dataset.min), hi = Number(b.dataset.max);
+    const pick = (o) => { if (!o) return null; const k = Object.keys(o).find((m) => Number(m) >= lo && Number(m) <= hi); return k ? o[k] : null; };
+    return { est: pick(EST.apts[state.apt.name]), base: pick((EST.base || {})[state.apt.name + "|" + state.apt.addr]) };
+  }
+  // 단지 기준가가 있으면 그 금액을 우선하고, 고객이 고친 창 치수만큼만 더하거나 뺍니다.
+  function quote() {
+    if (state.base) {
+      let vat = state.base, adj = 0;
+      if (state.wins) adj = calcEst(state.wins).vat - calcEst(state.est.windows).vat;
+      vat += adj;
+      return { base: state.base, adj, vat, est: Math.round(vat / (1 + EST.vat)), tot: state.wins ? calcEst(state.wins).tot : "" };
+    }
+    return state.wins ? calcEst(state.wins) : null;
+  }
+  function calcEst(wins) {
+    const tot = Math.round(wins.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
+    const add = tot >= EST.extra[0][0] ? EST.extra[1][1] : EST.extra[0][1];
+    const est = Math.round(tot * EST.unit + add);
+    return { tot, prod: Math.round(tot * EST.unit), add, est, vat: Math.round(est * (1 + EST.vat)) };
+  }
+
+  $("#qToScope").addEventListener("click", async () => {
+    await estReady;
+    const d = findData();
+    state.est = d.est; state.base = d.base;
+    if (state.est) {
+      state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
+      $("#qWinSub").textContent = `${state.apt.name} ${state.est.py}(전용 ${state.est.m2}㎡, ${state.est.dong}) 기준입니다. 평면도와 현장 사진으로 잡은 치수라 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`;
+      renderWins();
+      prepareWhen(true);
+      showStep(3);
+    } else {
+      state.wins = null;
+      prepareWhen(!!state.base);
+      showStep(4);
+    }
+  });
   $("#qNoApt").addEventListener("click", () => {
     state.apt = null; state.noApt = true; state.size = null;
     $("#qAptCard").innerHTML = `<p class="nm">주택·빌라·상가 또는 목록에 없는 아파트</p><p class="age">주소를 적어 주시면 현장 확인 후 견적을 드립니다.</p>`;
@@ -211,7 +256,73 @@
     showStep(2);
   });
 
-  // 3단계: 범위, 시기
+  // 3단계: 창 치수 확인·수정
+  function renderWins() {
+    const box = $("#qWins");
+    box.innerHTML = state.wins.map((w, i) => `
+      <div class="win" data-i="${i}">
+        <div class="win-head">
+          <b>${esc(w.pos)}</b>
+          <span class="win-kind">${esc(w.kind)}</span>
+          <button type="button" class="win-del" data-del="${i}" aria-label="${esc(w.pos)} 빼기">빼기</button>
+        </div>
+        <div class="win-dims">
+          <label>가로<input type="number" inputmode="numeric" min="300" max="10000" step="10" value="${w.w}" data-k="w" data-i="${i}"><span>mm</span></label>
+          <span class="x" aria-hidden="true">×</span>
+          <label>세로<input type="number" inputmode="numeric" min="300" max="3000" step="10" value="${w.h}" data-k="h" data-i="${i}"><span>mm</span></label>
+        </div>
+        <p class="win-note">${w.w !== w.ow || w.h !== w.oh ? `고친 치수입니다 (처음 ${w.ow ?? "-"} × ${w.oh ?? "-"})` : ""}</p>
+      </div>`).join("") || `<p class="b-empty">바꿀 창이 없습니다. 아래에서 창을 넣어 주세요.</p>`;
+    updateWinTotal();
+  }
+  function updateWinTotal() {
+    const n = state.wins.length;
+    const tot = Math.round(state.wins.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
+    $("#qWinTotal").textContent = n ? `바깥 창 ${n}개 · 샷시 ${tot}평` : "";
+  }
+  $("#qWins").addEventListener("input", (e) => {
+    const el = e.target.closest("input[data-k]");
+    if (!el) return;
+    const w = state.wins[Number(el.dataset.i)];
+    w[el.dataset.k] = Math.round(Number(el.value) || 0);
+    const note = el.closest(".win").querySelector(".win-note");
+    note.textContent = w.w !== w.ow || w.h !== w.oh ? `고친 치수입니다 (처음 ${w.ow ?? "-"} × ${w.oh ?? "-"})` : "";
+    $("#qWinMsg").textContent = "";
+    updateWinTotal();
+  });
+  $("#qWins").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-del]");
+    if (!b) return;
+    state.wins.splice(Number(b.dataset.del), 1);
+    renderWins();
+  });
+  $("#qAddWin").addEventListener("click", () => {
+    state.wins.push({ pos: `추가 창 ${state.wins.filter((w) => w.ow == null).length + 1}`, w: 1500, h: 1250, kind: "직접 추가", ow: null, oh: null });
+    renderWins();
+    const inputs = $$("#qWins input");
+    inputs[inputs.length - 2]?.focus();
+  });
+  $("#qToWhen").addEventListener("click", () => {
+    const msg = $("#qWinMsg");
+    if (!state.wins.length) { msg.textContent = "바꿀 창을 하나 이상 넣어 주세요."; return; }
+    const bad = state.wins.findIndex((w) => !(w.w >= 300 && w.w <= 10000 && w.h >= 300 && w.h <= 3000));
+    if (bad >= 0) {
+      msg.textContent = `${state.wins[bad].pos}: 가로는 300~10,000mm, 세로는 300~3,000mm 사이로 적어 주세요.`;
+      $(`#qWins [data-i="${bad}"] input`)?.focus();
+      return;
+    }
+    prepareWhen(true);
+    showStep(4);
+  });
+
+  // 4단계: 범위, 시기
+  function prepareWhen(hasEst) {
+    $("#qScopeWrap").hidden = hasEst;
+    $("#qWhenTitle").classList.toggle("mt", !hasEst);
+    if (hasEst) state.scope = state.wins ? `바깥 창 ${state.wins.length}개 (치수 확인)` : "외부창 전체 (앞·뒤)";
+    else if (state.scope && /^(바깥 창|외부창 전체)/.test(state.scope)) state.scope = null;
+    scopeReady();
+  }
   const scopeReady = () => { $("#qToContact").disabled = !(state.scope && state.when); };
   radioGroup($("#qScope"), (v) => { state.scope = v; scopeReady(); });
   radioGroup($("#qWhen"), (v) => { state.when = v; scopeReady(); });
@@ -220,14 +331,17 @@
     $("#qSummary").innerHTML = `<b>${esc(state.apt ? state.apt.name : "단지 직접 입력")}</b>
       ${state.apt ? `<span>${esc(state.apt.addr)}</span>` : ""}
       <span>${esc(sizeLine)} / ${esc(state.scope)} / ${esc(state.when)}</span>`;
+    $("#qContactSub").textContent = (state.wins || state.base)
+      ? "이름, 전화번호, 주소를 적으시면 바로 다음 화면에서 견적 금액을 보여 드립니다."
+      : "이름, 전화번호, 주소를 적으시면 접수됩니다. 이 단지는 방문 실측 후 견적을 드립니다.";
+    $("#qSubmit").textContent = (state.wins || state.base) ? "견적 금액 보기" : "견적 문의 접수";
     const addr = $('#quoteForm input[name="address"]');
-    addr.required = state.noApt;
-    addr.value = state.apt ? state.apt.addr : "";
-    $("#qAddrWrap").firstChild.textContent = state.noApt ? "주소 (필수)" : "주소 또는 지역";
-    showStep(4);
+    if (!addr.value) addr.value = state.apt ? state.apt.addr : "";
+    showStep(5);
   });
 
-  // 4단계: 접수 (전화번호 필수)
+  // 5단계: 접수 (이름·전화번호·주소 필수)
+  const winText = (wins) => wins.map((w) => `${w.pos} ${w.w}×${w.h}${w.ow == null ? "(추가)" : (w.w !== w.ow || w.h !== w.oh) ? `(고객 수정, 원래 ${w.ow}×${w.oh})` : ""}`).join(" / ");
   $("#quoteForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target, msg = $("#quoteMsg");
@@ -235,10 +349,11 @@
     if (f.website.value) return; // 자동 등록 차단
     if (!f.name.value.trim()) { msg.textContent = "이름을 입력해 주세요."; f.name.focus(); return; }
     if (!validPhone(f.phone.value)) { msg.textContent = "전화번호를 정확히 입력해 주세요. 전화번호가 있어야 견적이 접수됩니다."; f.phone.focus(); return; }
-    if (f.address.required && !f.address.value.trim()) { msg.textContent = "주소를 입력해 주세요."; f.address.focus(); return; }
+    if (!f.address.value.trim()) { msg.textContent = "주소를 입력해 주세요."; f.address.focus(); return; }
     if (!f.agree.checked) { msg.textContent = "개인정보 수집·이용에 동의해 주셔야 접수됩니다."; return; }
-    const btn = $('button[type="submit"]', f);
+    const btn = $("#qSubmit"), label = btn.textContent;
     btn.disabled = true; btn.textContent = "접수하는 중…";
+    const r = quote();
     const item = {
       name: f.name.value.trim(),
       phone: fmtPhone(f.phone.value),
@@ -248,17 +363,76 @@
       size: state.size + ($("#qPyeong").value.trim() ? ` (${$("#qPyeong").value.trim()})` : ""),
       scope: state.scope,
       when: state.when,
-      memo: f.memo.value.trim()
+      memo: f.memo.value.trim(),
+      estVat: r ? r.vat : "",
+      estNoVat: r ? r.est : "",
+      pyeong: r ? r.tot : "",
+      windows: state.wins ? winText(state.wins) : ""
     };
     try {
-      await API.create(item);
-      $("#qDoneText").textContent = `${item.name}님, ${item.phone} 번호로 공간창호에서 연락드립니다.`;
-      showStep(5, false);
+      const res = await API.create(item);
+      state.no = res.no; state.phone = item.phone;
+      renderResult(item, r);
+      showStep(6, false);
       loadBoard(1);
     } catch (err) {
       msg.textContent = `접수하지 못했습니다. 잠시 후 다시 시도하시거나 ${CFG.PHONE}로 전화 주세요.`;
     } finally {
-      btn.disabled = false; btn.textContent = "견적 문의 접수";
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+
+  // 6단계: 견적 결과 + 전화 상담 희망
+  function renderResult(item, r) {
+    const box = $("#qResult");
+    if (r) {
+      box.innerHTML = `
+        <p class="res-label">${esc(item.name)}님 예상 견적</p>
+        <p class="res-apt">${esc(item.apt)} ${esc(state.est ? state.est.py : state.size.split(" ")[0])} · ${state.wins ? `바깥 창 ${state.wins.length}개` : "외부창 전체 (앞·뒤)"}</p>
+        <p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p>
+        ${r.base ? `<table class="res-table">
+          <tr><th>단지 기준 견적 (외부창 전체)</th><td>${won(r.base)}원</td></tr>
+          ${state.wins && r.adj ? `<tr><th>고치신 창 치수 반영</th><td>${r.adj > 0 ? "+" : "−"}${won(Math.abs(r.adj))}원</td></tr>` : ""}
+          <tr><th>부가세 미포함</th><td>${won(r.est)}원</td></tr>
+          <tr class="strong"><th>부가세 포함</th><td>${won(r.vat)}원</td></tr>
+        </table>` : `<table class="res-table">
+          <tr><th>샷시 외부 자평 합계</th><td>${r.tot}평</td></tr>
+          <tr><th>제품 가격 (자평 × ${won(EST.unit)}원)</th><td>${won(r.prod)}원</td></tr>
+          <tr><th>추가금</th><td>${won(r.add)}원</td></tr>
+          <tr><th>부가세 미포함</th><td>${won(r.est)}원</td></tr>
+          <tr class="strong"><th>부가세 포함</th><td>${won(r.vat)}원</td></tr>
+        </table>`}
+        ${state.wins ? `<details class="res-wins"><summary>창 치수 ${state.wins.length}개 보기</summary>
+          <ul>${state.wins.map((w) => `<li><span>${esc(w.pos)}</span><b>${w.w} × ${w.h}</b></li>`).join("")}</ul>
+        </details>` : ""}
+        <p class="res-note">${state.wins ? "평면도와 현장 사진으로 잡은" : "이 단지 외부창 전체 교체 기준"} 예상 금액입니다. 방문 실측 후 최종 금액을 확정하며, 창 구성과 마감 범위에 따라 달라질 수 있습니다.</p>`;
+    } else {
+      box.innerHTML = `
+        <p class="res-label">${esc(item.name)}님 견적 문의가 접수되었습니다</p>
+        <p class="res-apt">${esc(item.apt)}</p>
+        <p class="res-note">이 단지는 아직 창 치수 자료가 없어 방문 실측 후 정확한 견적을 드립니다. ${esc(item.phone)} 번호로 연락드리겠습니다.</p>`;
+    }
+    $$('#qCallback input[name="callback"]').forEach((x) => { x.checked = false; });
+    $("#qCallbackSave").disabled = true;
+    $("#qCallbackMsg").textContent = "";
+    $("#qCallbackMsg").className = "form-msg";
+  }
+  $("#qCallback").addEventListener("change", () => { $("#qCallbackSave").disabled = false; $("#qCallbackMsg").textContent = ""; });
+  $("#qCallbackSave").addEventListener("click", async () => {
+    const v = $('#qCallback input[name="callback"]:checked')?.value;
+    if (!v) return;
+    const btn = $("#qCallbackSave"), msg = $("#qCallbackMsg");
+    btn.disabled = true; btn.textContent = "저장하는 중…";
+    try {
+      await API.callback(state.no, state.phone, v);
+      msg.className = "form-msg ok";
+      msg.textContent = v === "희망" ? "저장했습니다. 공간창호에서 전화로 연락드리겠습니다." : "저장했습니다. 전화 대신 문자로 안내드리겠습니다.";
+    } catch {
+      msg.className = "form-msg";
+      msg.textContent = `저장하지 못했습니다. ${CFG.PHONE}로 직접 연락 주셔도 됩니다.`;
+      btn.disabled = false;
+    } finally {
+      btn.textContent = "선택 저장";
     }
   });
 
@@ -275,10 +449,12 @@
     },
     create(item) { return this.call({ action: "create", item }); },
     list(page) { return this.call({ action: "list", page, size: CFG.PAGE_SIZE }); },
-    check(name, phone) { return this.call({ action: "check", name, phone }); }
+    check(name, phone) { return this.call({ action: "check", name, phone }); },
+    callback(no, phone, value) { return this.call({ action: "callback", no, phone, value }); }
   } : {
     all() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } },
-    async create(item) { const a = this.all(); a.unshift({ ...item, id: Date.now(), date: today(), state: "접수완료" }); localStorage.setItem(LS, JSON.stringify(a)); return { ok: true }; },
+    async create(item) { const a = this.all(), no = Date.now(); a.unshift({ ...item, no, date: today(), state: "접수완료" }); localStorage.setItem(LS, JSON.stringify(a)); return { ok: true, no }; },
+    async callback(no, phone, value) { const a = this.all(); const x = a.find((y) => y.no === no && digits(y.phone) === digits(phone)); if (!x) throw new Error("not found"); x.callback = value; localStorage.setItem(LS, JSON.stringify(a)); return { ok: true }; },
     async list(page) {
       const a = this.all(), s = CFG.PAGE_SIZE;
       return { ok: true, total: a.length, items: a.slice((page - 1) * s, page * s).map((x) => ({ name: maskName(x.name), apt: x.apt, size: x.size, date: x.date, state: x.state })) };

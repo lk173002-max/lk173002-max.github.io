@@ -7,13 +7,15 @@
  * 시트의 "상태" 칸을 접수완료 → 상담완료 → 시공완료 로 바꾸면 홈페이지 목록에도 바로 반영됩니다.
  */
 const SHEET = "견적문의";
-const HEAD = ["번호", "접수일", "상태", "이름", "전화번호", "단지명", "주소", "동호수", "평형", "교체범위", "희망시기", "문의내용"];
+const HEAD = ["번호", "접수일", "상태", "이름", "전화번호", "단지명", "주소", "동호수", "평형", "교체범위", "희망시기", "문의내용", "전화상담", "견적(부가세포함)", "견적(부가세미포함)", "샷시자평", "창치수"];
 const NOTIFY_EMAIL = ""; // 새 문의를 메일로 받으려면 받을 주소를 적으세요. 비우면 시트 주인에게 보냅니다.
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET);
   if (!sh) { sh = ss.insertSheet(SHEET); sh.appendRow(HEAD); sh.setFrozenRows(1); }
+  const cur = sh.getRange(1, 1, 1, HEAD.length).getValues()[0];
+  if (cur.join("|") !== HEAD.join("|")) sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]);
   return sh;
 }
 const out_ = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -29,6 +31,7 @@ function doPost(e) {
     if (p.action === "create") return out_(create_(p.item || {}));
     if (p.action === "list") return out_(list_(Number(p.page) || 1, Math.min(Number(p.size) || 10, 30)));
     if (p.action === "check") return out_(check_(p.name, p.phone));
+    if (p.action === "callback") return out_(callback_(p.no, p.phone, p.value));
     return out_({ ok: false, error: "unknown action" });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -41,14 +44,16 @@ function create_(it) {
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     const sh = sheet_();
-    const no = sh.getLastRow(); // 머리줄 제외한 번호
+    const last = sh.getLastRow();
+    const no = last < 2 ? 1 : (Number(sh.getRange(last, 1).getValue()) || last - 1) + 1; // 줄을 지워도 번호가 겹치지 않게
     const date = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd HH:mm");
     sh.appendRow([no, date, "접수완료", clean_(it.name, 20), clean_(it.phone, 13), clean_(it.apt, 60), clean_(it.address, 80),
-      clean_(it.unit, 20), clean_(it.size, 40), clean_(it.scope, 20), clean_(it.when, 20), clean_(it.memo, 500)]);
+      clean_(it.unit, 20), clean_(it.size, 40), clean_(it.scope, 40), clean_(it.when, 20), clean_(it.memo, 500), "미선택",
+      num_(it.estVat), num_(it.estNoVat), num_(it.pyeong), clean_(it.windows, 1500)]);
     sh.getRange(sh.getLastRow(), 5).setNumberFormat("@");
     const to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
     if (to) MailApp.sendEmail(to, `[공간창호] 새 견적문의 - ${it.apt} ${it.name}`,
-      `이름: ${it.name}\n전화: ${it.phone}\n단지: ${it.apt}\n주소: ${it.address} ${it.unit}\n평형: ${it.size}\n범위: ${it.scope}\n시기: ${it.when}\n내용: ${it.memo}\n\n시트에서 확인: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}`);
+      `이름: ${it.name}\n전화: ${it.phone}\n단지: ${it.apt}\n주소: ${it.address} ${it.unit}\n평형: ${it.size}\n범위: ${it.scope}\n시기: ${it.when}\n내용: ${it.memo}\n${it.estVat ? `예상 견적: ${Number(it.estVat).toLocaleString()}원 (부가세 포함) / 샷시 ${it.pyeong}평\n창 치수: ${it.windows}\n` : ""}\n시트에서 확인: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}`);
     return { ok: true, no };
   } finally { lock.releaseLock(); }
 }
@@ -78,4 +83,26 @@ function check_(name, phone) {
 function setup() {
   sheet_();
   MailApp.getRemainingDailyQuota();
+}
+
+const num_ = (v) => (v === "" || v == null || isNaN(Number(v))) ? "" : Number(v);
+
+// 결과 화면에서 고객이 고른 전화 상담 희망 여부를 저장합니다.
+function callback_(no, phone, value) {
+  if (["희망", "원하지 않음"].indexOf(value) < 0) return { ok: false, error: "bad value" };
+  const sh = sheet_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return { ok: false, error: "not found" };
+  const rows = sh.getRange(2, 1, n, 5).getDisplayValues();
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (String(rows[i][0]) === String(no) && digits_(rows[i][4]) === digits_(phone)) {
+      sh.getRange(i + 2, HEAD.indexOf("전화상담") + 1).setValue(value);
+      if (value === "희망") {
+        const to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+        if (to) MailApp.sendEmail(to, "[공간창호] 전화 상담 희망 - " + rows[i][5] + " " + rows[i][3], rows[i][3] + "님이 전화 상담을 원합니다. 전화: " + rows[i][4]);
+      }
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: "not found" };
 }
