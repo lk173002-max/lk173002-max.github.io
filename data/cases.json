@@ -1,1 +1,10 @@
-[]
+[
+  { "title": "인천 서창동 태평아파트", "area": "인천 남동구", "size": "", "scope": "외부창 전체", "photo": "photos/cases/incheon-seochang-taepyeong.jpg" },
+  { "title": "구로 새솔금호아파트", "area": "서울 구로구", "size": "", "scope": "", "photo": "photos/cases/seoul-guro-saesol-geumho.jpg" },
+  { "title": "부천 원미두산아파트", "area": "경기 부천시", "size": "", "scope": "", "photo": "photos/cases/bucheon-wonmi-doosan.jpg" },
+  { "title": "세종 다정동 가온마을1단지", "area": "세종시", "size": "", "scope": "", "photo": "photos/cases/sejong-dajeong-gaon1.jpg" },
+  { "title": "강북 북한산SK시티", "area": "서울 강북구", "size": "", "scope": "", "photo": "photos/cases/seoul-gangbuk-bukhansan-skcity.jpg" },
+  { "title": "봉천동 두산3단지", "area": "서울 관악구", "size": "", "scope": "", "photo": "photos/cases/seoul-gwanak-bongcheon-doosan3.jpg" },
+  { "title": "동소문동 송산아파트", "area": "서울 성북구", "size": "", "scope": "", "photo": "photos/cases/seoul-seongbuk-dongsomun-songsan.jpg" },
+  { "title": "남서울 건영아파트", "area": "서울 금천구", "size": "", "scope": "", "photo": "photos/cases/seoul-geumcheon-namseoul-geonyeong.jpg" }
+]
