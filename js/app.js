@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261211g")
+    aptsReady = fetch("data/apts.json?v=20261211h")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -227,15 +227,40 @@
     const d = findData();
     state.est = d.est; state.base = d.base;
     homeWinBox();
-    if (!state.est) { state.wins = null; return; }
-    state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
     state.removed = [];
+    $("#qWinMsg").textContent = "";
+    if (!state.est) {
+      // 치수 자료가 없는 평형: "자료없음"으로 알리고 손님이 직접 넣게 합니다.
+      state.wins = BLANK_WINS.map(([pos, kind]) => ({ pos, kind, w: "", h: "", ow: null, oh: null }));
+      $("#qWinTitle").textContent = "바깥 창 치수 (자료없음)";
+      $("#qWinSub").textContent = "이 평형은 확인된 창 치수 자료가 없습니다. 아시는 창의 가로·세로(mm)를 직접 적어 주세요. 모르시면 비워 두고 다음으로 넘어가셔도 됩니다.";
+      renderWins();
+      $("#qWinBox").hidden = false;
+      return;
+    }
+    $("#qWinTitle").textContent = "이 평형의 바깥 창 치수";
+    state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
     $("#qWinSub").textContent = `${state.size.split(" ")[0]} (전용 ${state.est.m2}㎡, ${state.est.dong}) 바깥 창입니다. 평면도와 현장 사진으로 잡은 치수라 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`;
     $("#qWinMsg").textContent = "";
     renderWins();
     $("#qWinBox").hidden = false;
   }
+  const BLANK_WINS = [["전면 창 1", "직접 입력"], ["전면 창 2", "직접 입력"], ["후면 창 1", "직접 입력"], ["후면 창 2", "직접 입력"]];
+  const filled = () => (state.wins || []).filter((w) => w.w > 0 || w.h > 0);
+  // 실제로 견적·저장에 쓰는 창: 자료가 있으면 전부, 없으면 손님이 적은 칸만.
+  const winsUsed = () => !state.wins ? [] : state.est ? state.wins : filled();
   function checkWins(msg) {
+    // 자료 없는 평형은 비워 둔 칸은 건너뛰고, 적은 칸만 검사합니다.
+    if (state.wins && !state.est) {
+      const bad0 = state.wins.findIndex((w) => (w.w > 0 || w.h > 0) && !(w.w >= 300 && w.w <= 10000 && w.h >= 300 && w.h <= 3000));
+      if (bad0 >= 0) {
+        msg.textContent = `${state.wins[bad0].pos}: 가로(300~10,000mm)와 세로(300~3,000mm)를 모두 적어 주세요.`;
+        $(`#qWins [data-i="${bad0}"] input`)?.focus();
+        return false;
+      }
+      msg.textContent = "";
+      return true;
+    }
     if (!state.wins.length) { msg.textContent = "바꿀 창을 하나 이상 넣어 주세요."; return false; }
     const bad = state.wins.findIndex((w) => !(w.w >= 300 && w.w <= 10000 && w.h >= 300 && w.h <= 3000));
     if (bad >= 0) {
@@ -248,7 +273,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261211g").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261211h").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -261,12 +286,14 @@
   }
   // 단지 기준가가 있으면 그 금액을 우선하고, 고객이 고친 창 치수만큼만 더하거나 뺍니다.
   function quote() {
+    const own = state.wins && !state.est ? filled() : null;
     if (state.base) {
       let vat = state.base, adj = 0;
-      if (state.wins) adj = calcEst(state.wins).vat - calcEst(state.est.windows).vat;
+      if (state.wins && state.est) adj = calcEst(state.wins).vat - calcEst(state.est.windows).vat;
       vat += adj;
-      return { base: state.base, adj, vat, est: Math.round(vat / (1 + EST.vat)), tot: state.wins ? calcEst(state.wins).tot : "" };
+      return { base: state.base, adj, vat, est: Math.round(vat / (1 + EST.vat)), tot: state.wins && state.est ? calcEst(state.wins).tot : own && own.length ? calcEst(own).tot : "" };
     }
+    if (own) return own.length ? { ...calcEst(own), own: true } : null;
     return state.wins ? calcEst(state.wins) : null;
   }
   function calcEst(wins) {
@@ -279,7 +306,7 @@
   $("#qToScope").addEventListener("click", async () => {
     await estReady;
     if (state.wins && !checkWins($("#qWinMsg"))) return;
-    prepareWhen(!!(state.wins || state.base));
+    prepareWhen(!!(winsUsed().length || state.base));
     showStep(4);
   });
   $("#qNoApt").addEventListener("click", () => {
@@ -301,17 +328,18 @@
           <button type="button" class="win-del" data-del="${i}" aria-label="${esc(w.pos)} 빼기">빼기</button>
         </div>
         <div class="win-dims">
-          <label>가로<input type="number" inputmode="numeric" min="300" max="10000" step="10" value="${w.w}" data-k="w" data-i="${i}"><span>mm</span></label>
+          <label>가로<input type="number" inputmode="numeric" min="300" max="10000" step="10" value="${w.w}" placeholder="가로" data-k="w" data-i="${i}"><span>mm</span></label>
           <span class="x" aria-hidden="true">×</span>
-          <label>세로<input type="number" inputmode="numeric" min="300" max="3000" step="10" value="${w.h}" data-k="h" data-i="${i}"><span>mm</span></label>
+          <label>세로<input type="number" inputmode="numeric" min="300" max="3000" step="10" value="${w.h}" placeholder="세로" data-k="h" data-i="${i}"><span>mm</span></label>
         </div>
-        <p class="win-note">${w.w !== w.ow || w.h !== w.oh ? `고친 치수입니다 (처음 ${w.ow ?? "-"} × ${w.oh ?? "-"})` : ""}</p>
+        <p class="win-note">${w.ow != null && (w.w !== w.ow || w.h !== w.oh) ? `고친 치수입니다 (처음 ${w.ow} × ${w.oh})` : ""}</p>
       </div>`).join("") || `<p class="b-empty">바꿀 창이 없습니다. 아래에서 창을 넣어 주세요.</p>`;
     updateWinTotal();
   }
   function updateWinTotal() {
-    const n = state.wins.length;
-    const tot = Math.round(state.wins.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
+    const list = state.est ? state.wins : filled().filter((w) => w.w > 0 && w.h > 0);
+    const n = list.length;
+    const tot = Math.round(list.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
     $("#qWinTotal").textContent = n ? `바깥 창 ${n}개 · 샷시 ${tot}평` : "";
     if (state.step === 6 && n) { renderPrice(); $("#qResSave").disabled = false; $("#qResSaveMsg").textContent = ""; }
   }
@@ -321,7 +349,7 @@
     const w = state.wins[Number(el.dataset.i)];
     w[el.dataset.k] = Math.round(Number(el.value) || 0);
     const note = el.closest(".win").querySelector(".win-note");
-    note.textContent = w.w !== w.ow || w.h !== w.oh ? `고친 치수입니다 (처음 ${w.ow ?? "-"} × ${w.oh ?? "-"})` : "";
+    note.textContent = w.ow != null && (w.w !== w.ow || w.h !== w.oh) ? `고친 치수입니다 (처음 ${w.ow} × ${w.oh})` : "";
     $("#qWinMsg").textContent = "";
     updateWinTotal();
   });
@@ -342,7 +370,7 @@
   function prepareWhen(hasEst) {
     $("#qScopeWrap").hidden = hasEst;
     $("#qWhenTitle").classList.toggle("mt", !hasEst);
-    if (hasEst) state.scope = state.wins ? `바깥 창 ${state.wins.length}개 (치수 확인)` : "외부창 전체 (앞·뒤)";
+    if (hasEst) state.scope = winsUsed().length ? `바깥 창 ${winsUsed().length}개 (${state.est ? "치수 확인" : "직접 입력"})` : "외부창 전체 (앞·뒤)";
     else if (state.scope && /^(바깥 창|외부창 전체)/.test(state.scope)) state.scope = null;
     scopeReady();
   }
@@ -354,10 +382,10 @@
     $("#qSummary").innerHTML = `<b>${esc(state.apt ? state.apt.name : "단지 직접 입력")}</b>
       ${state.apt ? `<span>${esc(state.apt.addr)}</span>` : ""}
       <span>${esc(sizeLine)} / ${esc(state.scope)} / ${esc(state.when)}</span>`;
-    $("#qContactSub").textContent = (state.wins || state.base)
+    $("#qContactSub").textContent = (winsUsed().length || state.base)
       ? "이름, 전화번호, 주소를 적으시면 바로 다음 화면에서 견적 금액을 보여 드립니다."
       : "이름, 전화번호, 주소를 적으시면 접수됩니다. 이 단지는 방문 실측 후 견적을 드립니다.";
-    $("#qSubmit").textContent = (state.wins || state.base) ? "견적 금액 보기" : "견적 문의 접수";
+    $("#qSubmit").textContent = (winsUsed().length || state.base) ? "견적 금액 보기" : "견적 문의 접수";
     const addr = $('#quoteForm input[name="address"]');
     if (!addr.value) addr.value = state.apt ? state.apt.addr : "";
     showStep(5);
@@ -366,7 +394,7 @@
   // 5단계: 접수 (이름·전화번호·주소 필수)
   // 손님이 고친 창, 뺀 창, 더한 창만 따로 모읍니다 (시트 "치수수정" 탭에 저장).
   const editsOf = () => !state.wins ? [] : [
-    ...state.wins.filter((w) => w.ow == null || w.w !== w.ow || w.h !== w.oh)
+    ...winsUsed().filter((w) => w.ow == null || w.w !== w.ow || w.h !== w.oh)
       .map((w) => ({ pos: w.pos, kind: w.ow == null ? "추가" : "수정", ow: w.ow ?? "", oh: w.oh ?? "", w: w.w, h: w.h })),
     ...(state.removed || []).map((w) => ({ pos: w.pos, kind: "삭제", ow: w.ow, oh: w.oh, w: "", h: "" }))
   ];
@@ -396,7 +424,7 @@
       estVat: r ? r.vat : "",
       estNoVat: r ? r.est : "",
       pyeong: r ? r.tot : "",
-      windows: state.wins ? winText(state.wins) : "",
+      windows: state.wins ? winText(winsUsed()) : "",
       edits: editsOf()
     };
     try {
@@ -431,18 +459,19 @@
   }
   function renderPrice() {
     const r = quote();
-    if (!r || !$("#qResPrice")) return;
-    $("#qResPrice").innerHTML = priceHtml(r);
-    $("#qResCount").textContent = state.wins ? `바깥 창 ${state.wins.length}개` : "외부창 전체 (앞·뒤)";
+    if (!$("#qResPrice")) return;
+    $("#qResPrice").innerHTML = r ? priceHtml(r) : `<p class="res-note">치수 자료없음. 아래에 창 치수를 적으면 예상 금액이 계산됩니다.</p>`;
+    const n = winsUsed().length;
+    $("#qResCount").textContent = n ? `바깥 창 ${n}개` : state.base ? "외부창 전체 (앞·뒤)" : "치수 자료없음";
   }
   function renderResult(item, r) {
     const box = $("#qResult");
-    if (r) {
+    if (r || state.wins) {
       box.innerHTML = `
         <p class="res-label">${esc(item.name)}님 예상 견적</p>
         <p class="res-apt">${esc(item.apt)} ${esc(state.size.split(" ")[0])} · <span id="qResCount"></span></p>
         <div id="qResPrice" aria-live="polite"></div>
-        <p class="res-note">${state.wins ? "평면도와 현장 사진으로 잡은" : "이 단지 외부창 전체 교체 기준"} 예상 금액입니다. 방문 실측 후 최종 금액을 확정하며, 창 구성과 마감 범위에 따라 달라질 수 있습니다.</p>`;
+        <p class="res-note">${state.est ? "평면도와 현장 사진으로 잡은" : state.base ? "이 단지 외부창 전체 교체 기준" : "고객님이 적으신 치수 기준"} 예상 금액입니다. 방문 실측 후 최종 금액을 확정하며, 창 구성과 마감 범위에 따라 달라질 수 있습니다.</p>`;
       renderPrice();
     } else {
       box.innerHTML = `
@@ -469,9 +498,10 @@
     msg.className = "form-msg";
     if (!checkWins(msg)) return;
     const r = quote();
+    if (!r || !winsUsed().length) { msg.textContent = "창 치수를 하나 이상 적어 주세요."; return; }
     btn.disabled = true; btn.textContent = "저장하는 중…";
     try {
-      await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(state.wins), edits: editsOf(), scope: `바깥 창 ${state.wins.length}개 (치수 확인)` });
+      await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(winsUsed()), edits: editsOf(), scope: `바깥 창 ${winsUsed().length}개 (${state.est ? "치수 확인" : "직접 입력"})` });
       msg.className = "form-msg ok";
       msg.textContent = `고친 치수로 저장했습니다. 예상 견적 ${won(r.vat)}원 (부가세 포함)`;
     } catch {
