@@ -251,6 +251,7 @@
     const guess = guessCount(state.est.pick);
     $("#qWinSub").textContent = `${verified(state.est.pick) ? "평면도로 확인한" : "비슷한 집 기준으로 예상한"} ${guess}개를 골라 두었습니다. 우리 집 바깥 창 수가 다르면 눌러서 바꿔 주세요(집 안쪽 창·작은 고정창 제외).`;
     $("#qWinMsg").textContent = "";
+    if ($("#qNoData")) $("#qNoData").hidden = !state.est.pick.newer;
     const box = $("#qCount");
     box.innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button type="button" aria-pressed="false" data-n="${n}">${n}개</button>`).join("");
     box.hidden = false;
@@ -302,8 +303,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261213l").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261213l").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213m").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261213m").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -387,9 +388,9 @@
   }
   function standard(py, m2) {
     const a = state.apt;
-    if (!EST.std || !py || !a.year || new Date().getFullYear() - a.year < 15 || /주상복합/.test(a.name)) return null;
+    if (!EST.std || !py || !a.year || /주상복합/.test(a.name)) return null;
     const hall = a.corridor === "복도식" || (a.corridor === "혼합식" && py <= 22) ? "복도식" : "계단식";
-    return EST.samples ? { src: "표준", m2, py: py + "평", windows: [], pick: { apt: a, m2, hall, py } } : null;
+    return EST.samples ? { src: "표준", m2, py: py + "평", windows: [], pick: { apt: a, m2, hall, py, newer: new Date().getFullYear() - a.year < 15 } } : null;
   }
   // 단지 기준가가 있으면 그 금액을 우선하고, 고객이 고친 창 치수만큼만 더하거나 뺍니다.
   // 금액은 만원 밑 자투리를 올려서 안내하고 저장합니다.
@@ -576,6 +577,7 @@
       box.innerHTML = `
         <p class="res-label">${esc(item.name)}님 예상 견적</p>
         <p class="res-apt">${esc(item.apt)} ${esc(state.size.split(" ")[0])} · <span id="qResCount"></span></p>
+        ${state.est && state.est.src === "표준" && state.est.pick && state.est.pick.newer ? `<p class="no-data"><strong>준공 15년 이내 단지입니다</strong>정확한 사이즈가 필요합니다.<br>아래에서 우리 집 창 사이즈를 입력해 주세요.</p>` : ""}
         <div id="qResPrice" aria-live="polite"></div>
         <ul class="res-notice">
           <li>${state.est ? "아래 치수는 <b>아파트 임의 치수</b>입니다. 치수를 바꾸시면 더 정확한 견적이 나옵니다." : "치수를 정확히 적으실수록 더 정확한 견적이 나옵니다."}</li>
