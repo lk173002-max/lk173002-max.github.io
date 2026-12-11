@@ -1,0 +1,75 @@
+/**
+ * 공간창호 견적문의 저장용 (구글 시트 + Apps Script)
+ * 1) 새 구글 시트를 만들고 [확장 프로그램 > Apps Script]를 엽니다.
+ * 2) 이 파일 내용을 통째로 붙여넣고 저장합니다.
+ * 3) [배포 > 새 배포 > 웹 앱] / 실행: 나 / 액세스: 모든 사용자 → 배포 후 나온 …/exec 주소를
+ *    홈페이지 js/config.js 의 API_URL 에 넣습니다.
+ * 시트의 "상태" 칸을 접수완료 → 상담완료 → 시공완료 로 바꾸면 홈페이지 목록에도 바로 반영됩니다.
+ */
+const SHEET = "견적문의";
+const HEAD = ["번호", "접수일", "상태", "이름", "전화번호", "단지명", "주소", "동호수", "평형", "교체범위", "희망시기", "문의내용"];
+const NOTIFY_EMAIL = ""; // 새 문의를 메일로 받으려면 받을 주소를 적으세요. 비우면 시트 주인에게 보냅니다.
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET);
+  if (!sh) { sh = ss.insertSheet(SHEET); sh.appendRow(HEAD); sh.setFrozenRows(1); }
+  return sh;
+}
+const out_ = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+const clean_ = (v, n) => String(v == null ? "" : v).replace(/[\r\n]+/g, " ").replace(/^[=+\-@]/, "'$&").slice(0, n || 200);
+const digits_ = (v) => String(v || "").replace(/\D/g, "");
+const mask_ = (n) => { n = String(n || ""); return n.length <= 1 ? n + "*" : n[0] + "*".repeat(Math.min(n.length - 1, 2)); };
+
+function doGet() { return out_({ ok: true, service: "공간창호 견적문의" }); }
+
+function doPost(e) {
+  try {
+    const p = JSON.parse(e.postData.contents);
+    if (p.action === "create") return out_(create_(p.item || {}));
+    if (p.action === "list") return out_(list_(Number(p.page) || 1, Math.min(Number(p.size) || 10, 30)));
+    if (p.action === "check") return out_(check_(p.name, p.phone));
+    return out_({ ok: false, error: "unknown action" });
+  } catch (err) {
+    return out_({ ok: false, error: String(err) });
+  }
+}
+
+function create_(it) {
+  if (!/^01[016789]\d{7,8}$/.test(digits_(it.phone))) return { ok: false, error: "전화번호가 필요합니다" };
+  if (!String(it.name || "").trim()) return { ok: false, error: "이름이 필요합니다" };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = sheet_();
+    const no = sh.getLastRow(); // 머리줄 제외한 번호
+    const date = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd HH:mm");
+    sh.appendRow([no, date, "접수완료", clean_(it.name, 20), clean_(it.phone, 13), clean_(it.apt, 60), clean_(it.address, 80),
+      clean_(it.unit, 20), clean_(it.size, 40), clean_(it.scope, 20), clean_(it.when, 20), clean_(it.memo, 500)]);
+    sh.getRange(sh.getLastRow(), 5).setNumberFormat("@");
+    const to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+    if (to) MailApp.sendEmail(to, `[공간창호] 새 견적문의 - ${it.apt} ${it.name}`,
+      `이름: ${it.name}\n전화: ${it.phone}\n단지: ${it.apt}\n주소: ${it.address} ${it.unit}\n평형: ${it.size}\n범위: ${it.scope}\n시기: ${it.when}\n내용: ${it.memo}\n\n시트에서 확인: ${SpreadsheetApp.getActiveSpreadsheet().getUrl()}`);
+    return { ok: true, no };
+  } finally { lock.releaseLock(); }
+}
+
+function rows_() {
+  const sh = sheet_();
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, HEAD.length).getDisplayValues().reverse();
+}
+
+function list_(page, size) {
+  const all = rows_();
+  const items = all.slice((page - 1) * size, page * size).map((r) => ({ name: mask_(r[3]), apt: r[5], size: r[8], date: String(r[1]).slice(0, 10), state: r[2] }));
+  return { ok: true, total: all.length, items };
+}
+
+function check_(name, phone) {
+  const d = digits_(phone), nm = String(name || "").trim();
+  if (!nm || d.length < 10) return { ok: true, items: [] };
+  const items = rows_().filter((r) => r[3] === nm && digits_(r[4]) === d)
+    .map((r) => ({ name: r[3], apt: r[5], size: r[8], scope: r[9], date: String(r[1]).slice(0, 10), state: r[2] }));
+  return { ok: true, items };
+}
