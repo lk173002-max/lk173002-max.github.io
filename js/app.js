@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212t")
+    aptsReady = fetch("data/apts.json?v=20261212u")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -307,7 +307,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212t").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212u").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -330,7 +330,8 @@
   // 전체 면적은 개수와 상관없이 비슷한 집에서 한 번만 정하고, 창 1개 차이마다 4%만 더하거나 뺍니다.
   // (개수를 늘렸는데 금액이 줄어드는 일이 없게)
   function template(p, count) {
-    if (p.py <= 13 && count === 2) return SMALL;
+    // 복도식 소형의 복도 쪽은 방창(보통 1500x1500). 복도 새시는 세대 창이 아닙니다.
+    if (p.py <= 13 && count === 2) return p.hall === "복도식" ? [SMALL[0], { ...SMALL[1], w: 1500, h: 1500 }] : SMALL;
     const ratios = nearby(p, EST.samples.filter((s) => s[3] === p.hall)).map((s) => s[6]).sort((x, y) => x - y);
     const target = ratios[Math.floor(ratios.length / 2)] * p.m2 * (1 + 0.04 * (count - guessCount(p)));
     const same = EST.samples.filter((s) => s[5] === count);
