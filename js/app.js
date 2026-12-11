@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212r")
+    aptsReady = fetch("data/apts.json?v=20261212s")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -251,8 +251,9 @@
   }
   function showCountPicker() {
     state.wins = [];
-    $("#qWinTitle").textContent = "우리 집 바깥 창은 몇 개인가요?";
-    $("#qWinSub").textContent = "이 평형은 실측 자료가 없습니다. 바깥과 맞닿은 창만 세어 골라 주세요(집 안쪽 창·작은 고정창 제외).";
+    $("#qWinTitle").textContent = "바깥 창 개수 확인";
+    const guess = guessCount(state.est.pick);
+    $("#qWinSub").textContent = `비슷한 집 기준 ${guess}개로 예상해 골라 두었습니다. 우리 집 바깥 창 수가 다르면 눌러서 바꿔 주세요(집 안쪽 창·작은 고정창 제외).`;
     $("#qWinMsg").textContent = "";
     const box = $("#qCount");
     box.innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button type="button" aria-pressed="false" data-n="${n}">${n}개</button>`).join("");
@@ -270,7 +271,7 @@
     $$("button", box).forEach((b) => b.addEventListener("click", () => choose(Number(b.dataset.n))));
     renderWins();
     $("#qWinBox").hidden = false;
-    if (state.est.pick.py <= 13) choose(2);
+    if (guess) choose(guess);
   }
   const BLANK_WINS = [["전면 창 1", "직접 입력"], ["전면 창 2", "직접 입력"], ["후면 창 1", "직접 입력"], ["후면 창 2", "직접 입력"]];
   const filled = () => (state.wins || []).filter((w) => w.w > 0 || w.h > 0);
@@ -300,7 +301,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212r").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212s").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -332,6 +333,18 @@
     const total = main.reduce((t, w) => t + (w.w * w.h) / EST.div, 0);
     const k = Math.min(1.25, Math.max(0.8, (mid * p.m2) / total));
     return main.map((w) => ({ ...w, w: Math.round((w.w * k) / 50) * 50 }));
+  }
+  // 예상 창 개수: 면적·준공연도가 가까운 실측 15집에서 가장 흔한 값
+  function guessCount(p) {
+    if (p.py <= 13) return 2;
+    const a = p.apt, region = a.addr.split(" ").slice(0, 2).join(" ");
+    const near = EST.samples.filter((s) => s[3] === p.hall)
+      .map((s) => ({ s, d: Math.abs(Math.log(s[1] / p.m2)) + 0.15 * Math.abs(s[2] - a.year) / 10 + (s[4] === region ? 0 : 0.03) }))
+      .sort((x, y) => x.d - y.d).slice(0, 15).map((x) => x.s);
+    const freq = {};
+    near.forEach((s) => (freq[s[5]] = (freq[s[5]] || 0) + 1));
+    const top = Object.entries(freq).sort((x, y) => y[1] - x[1])[0];
+    return top ? Math.min(10, Math.max(2, Number(top[0]))) : 0;
   }
   function standard(py, m2) {
     const a = state.apt;
