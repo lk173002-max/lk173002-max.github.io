@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212j")
+    aptsReady = fetch("data/apts.json?v=20261212l")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -238,13 +238,9 @@
       $("#qWinBox").hidden = false;
       return;
     }
-    const guess = state.est.src === "표준";
-    $("#qWinTitle").textContent = guess ? "바깥 창 치수 (표준 추정치)" : "이 평형의 바깥 창 치수";
+    $("#qWinTitle").textContent = "바깥 창 치수";
     state.wins = state.est.windows.map((w) => ({ ...w, ow: w.w, oh: w.h }));
-    const size = state.size.split(" ")[0];
-    $("#qWinSub").textContent = guess
-      ? `이 단지 ${size}은 실측 자료가 없어, ${state.est.region} ${state.est.hall} 같은 평형대 실측 ${state.est.n}건의 ${state.est.longs ? `앞쪽 롱창 ${state.est.longs}개 형태의 ` : ""}대표 치수를 임시로 넣었습니다${state.est.err != null ? `(보통 ±${state.est.err}% 정도 차이)` : ""}. 실제와 다르면 숫자를 고치고, 바꾸지 않을 창은 빼 주세요.`
-      : `${size} (전용 ${state.est.m2}㎡) 바깥 창입니다. ${state.est.src === "실측" ? "실측 자료 기준" : "평면도와 현장 사진으로 잡은"} 치수이며 라인·확장 여부에 따라 다를 수 있으니, 실제와 다르면 숫자를 고치고 바꾸지 않을 창은 빼 주세요.`;
+    $("#qWinSub").textContent = "아파트 임의 치수입니다. 실제 치수로 바꾸면 더 정확합니다.";
     $("#qWinMsg").textContent = "";
     renderWins();
     $("#qWinBox").hidden = false;
@@ -277,7 +273,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212j").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212l").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -482,7 +478,11 @@
         <p class="res-label">${esc(item.name)}님 예상 견적</p>
         <p class="res-apt">${esc(item.apt)} ${esc(state.size.split(" ")[0])} · <span id="qResCount"></span></p>
         <div id="qResPrice" aria-live="polite"></div>
-        <p class="res-note">${state.est ? (state.est.src === "표준" ? "같은 평형대 표준 치수(추정)로 잡은" : state.est.src === "실측" ? "실측 자료 치수 기준" : "평면도와 현장 사진으로 잡은") : state.base ? "이 단지 외부창 전체 교체 기준" : "고객님이 적으신 치수 기준"} 예상 금액입니다. 방문 실측 후 최종 금액을 확정하며, 창 구성과 마감 범위에 따라 달라질 수 있습니다.</p>`;
+        <ul class="res-notice">
+          <li>${state.est ? "아래 치수는 <b>아파트 임의 치수</b>입니다. 치수를 바꾸시면 더 정확한 견적이 나옵니다." : "치수를 정확히 적으실수록 더 정확한 견적이 나옵니다."}</li>
+          <li><b>추가요금</b>이 생길 수 있는 경우: 최상층 · 15층 이상 · 확장창 · 사다리차 사용 불가</li>
+          <li><b>방범창은 별도</b>입니다.</li>
+        </ul>`;
       renderPrice();
     } else {
       box.innerHTML = `

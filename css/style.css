@@ -256,6 +256,9 @@ input:not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--
 .res-apt{margin:2px 0 10px;font-weight:700}
 .res-big{margin:0 0 16px;font-size:clamp(32px,9vw,42px);font-weight:900;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tape)}
 .res-big small{display:block;font-size:13px;font-weight:600;color:#b8c6ce;letter-spacing:0}
+.res-notice{list-style:none;margin:14px 0 0;padding:16px;border-radius:10px;background:rgba(255,255,255,.08);font-size:17px;line-height:1.55;color:#fff;word-break:keep-all}
+.res-notice li+li{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16)}
+.res-notice b{color:var(--tape)}
 .res-brand{padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
 .res-brand span{display:block;font-size:15px;font-weight:800;color:#fff}
 .res-brand .res-big{margin:4px 0 0;font-size:clamp(28px,8vw,36px)}
@@ -285,3 +288,5 @@ input:not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--
 .res-edit .btn-wide{margin-top:12px}
 .apt-card .office{grid-column:1/-1}
 .apt-card .office a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+#qResEdit #qWinSub,#qResEdit #qWinTitle{display:none}
