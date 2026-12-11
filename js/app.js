@@ -40,7 +40,7 @@
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
-    aptsReady = fetch("data/apts.json?v=20261212h")
+    aptsReady = fetch("data/apts.json?v=20261212j")
       .then((r) => r.json())
       .then((j) => {
         APTS = j.list.map((a) => ({ name: a[0], addr: a[1], year: a[2], hh: a[3], dong: a[4], floors: a[5], corridor: a[6], heat: a[7], types: a[8] || [], office: a[9] || "", key: norm(a[0]), akey: norm(a[1]) }));
@@ -277,7 +277,7 @@
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null;
-  const estReady = fetch("data/estimates.json?v=20261212h").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261212j").then((r) => r.json()).then((j) => (EST = j)).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -297,8 +297,9 @@
     const band = EST.bands.findIndex(([x, y]) => py >= x && py <= y);
     const other = hall === "복도식" ? "계단식" : "복도식";
   const region = (a.addr.match(/고양|부천|수원|구리|남양주|시흥|광명|군포|서울|인천|안양|의왕|용인|오산|안산|화성|평택/) || [""])[0];
-  const own = region && EST.std[region + "|" + hall + "|" + band];
-  // 같은 지역 표본이 2건 이상이면 그 지역 표준, 아니면 전체 표준
+  let own = region && EST.std[region + "|" + hall + "|" + band];
+  if (own && own.n < 3) own = null; // 표본이 2건뿐이면 전체 표준이 더 정확합니다
+  // 같은 지역 표본이 3건 이상이면 그 지역 표준, 아니면 전체 표준
   const x = own || EST.std[hall + "|" + band] || EST.std[other + "|" + band];
     return x ? { src: "표준", m2, py: py + "평", windows: x.windows, n: x.n, err: x.err, longs: x.longs, hall, region: own ? region : "수도권" } : null;
   }
@@ -459,21 +460,13 @@
   });
 
   // 6단계: 견적 결과 + 창 치수 수정(금액 바로 다시 계산) + 전화 상담 희망
+  // 손님에게는 계산 내역 없이 두 브랜드 가격만 보여 줍니다. KCC창호는 LX보다 30만원 낮게 안내합니다.
+  const KCC_LESS = 300000;
+  const kccOf = (vat) => Math.max(0, vat - KCC_LESS);
   function priceHtml(r) {
     return `
-        <p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p>
-        ${r.base ? `<table class="res-table">
-          <tr><th>단지 기준 견적 (외부창 전체)</th><td>${won(r.base)}원</td></tr>
-          ${state.wins && r.adj ? `<tr><th>고치신 창 치수 반영</th><td>${r.adj > 0 ? "+" : "−"}${won(Math.abs(r.adj))}원</td></tr>` : ""}
-          <tr><th>부가세 미포함</th><td>${won(r.est)}원</td></tr>
-          <tr class="strong"><th>부가세 포함</th><td>${won(r.vat)}원</td></tr>
-        </table>` : `<table class="res-table">
-          <tr><th>샷시 외부 자평 합계</th><td>${r.tot}평</td></tr>
-          <tr><th>제품 가격 (자평 × ${won(EST.unit)}원)</th><td>${won(r.prod)}원</td></tr>
-          <tr><th>추가금</th><td>${won(r.add)}원</td></tr>
-          <tr><th>부가세 미포함</th><td>${won(r.est)}원</td></tr>
-          <tr class="strong"><th>부가세 포함</th><td>${won(r.vat)}원</td></tr>
-        </table>`}`;
+        <div class="res-brand"><span>LX하우시스 뷰프레임</span><p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p></div>
+        <div class="res-brand"><span>KCC창호</span><p class="res-big">${won(kccOf(r.vat))}원<small>부가세 포함</small></p></div>`;
   }
   function renderPrice() {
     const r = quote();
@@ -521,7 +514,7 @@
     try {
       await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(winsUsed()), edits: editsOf(), scope: `바깥 창 ${winsUsed().length}개 (${state.est ? (state.est.src === "표준" ? "표준 추정치" : "치수 확인") : "직접 입력"})` });
       msg.className = "form-msg ok";
-      msg.textContent = `고친 치수로 저장했습니다. 예상 견적 ${won(r.vat)}원 (부가세 포함)`;
+      msg.textContent = `고친 치수로 저장했습니다. LX하우시스 ${won(r.vat)}원 · KCC창호 ${won(kccOf(r.vat))}원 (부가세 포함)`;
     } catch {
       msg.textContent = `저장하지 못했습니다. ${CFG.PHONE}로 연락 주셔도 됩니다.`;
       btn.disabled = false;
