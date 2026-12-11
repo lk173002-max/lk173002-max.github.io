@@ -261,7 +261,6 @@
     const box = $("#qCount");
     box.innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button type="button" aria-pressed="false" data-n="${n}">${n}개</button>`).join("");
     box.hidden = false;
-    $("#qNoData").hidden = false;
     const choose = (n) => {
       const on = $('[aria-pressed="true"]', box);
       if (on && Number(on.dataset.n) === n) return;
@@ -310,8 +309,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261213j").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261213j").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213k").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261213k").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -585,7 +584,6 @@
         <p class="res-label">${esc(item.name)}님 예상 견적</p>
         <p class="res-apt">${esc(item.apt)} ${esc(state.size.split(" ")[0])} · <span id="qResCount"></span></p>
         <div id="qResPrice" aria-live="polite"></div>
-        ${state.est && state.est.src === "표준" ? `<p class="no-data"><strong>실측 자료가 없는 집입니다</strong>임의 숫자로 계산한 견적입니다.<br>아래에서 우리 집 창 사이즈를 입력해 주세요.</p>` : ""}
         <ul class="res-notice">
           <li>${state.est ? "아래 치수는 <b>아파트 임의 치수</b>입니다. 치수를 바꾸시면 더 정확한 견적이 나옵니다." : "치수를 정확히 적으실수록 더 정확한 견적이 나옵니다."}</li>
           <li><b>추가요금</b>이 생길 수 있는 경우: 최상층 · 15층 이상 · 확장창 · 사다리차 사용 불가</li>
