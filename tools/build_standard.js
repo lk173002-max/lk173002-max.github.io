@@ -31,6 +31,7 @@ for (const h of ["복도식", "계단식"]) for (let b = 0; b < BANDS.length; b+
   let longs = null;
   if (h === "복도식" && b <= 2) {
     const by = {};
+    g = g.filter((x) => x.long <= 2);
     for (const x of g) if (x.long <= 2) (by[x.long] = by[x.long] || []).push(x); // 롱창 3개 이상은 계단식 구조가 섞인 것
     const top = Object.entries(by).sort((p, q) => q[1].length - p[1].length || q[0] - p[0])[0];
     if (top && top[1].length >= 2) { longs = Number(top[0]); g = top[1]; }
