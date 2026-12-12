@@ -17,6 +17,7 @@ const tokens = (s) => {
   const b = [...new Set(BUILDERS.filter((x) => t.includes(x) && !(x === "동아" && t.includes("신동아") && !t.replace(/신동아/g, "").includes("동아"))))];
   return { v, b, n: (t.match(/(\d+)단지/) || [])[1] };
 };
+const MAP = process.env.MAP ? JSON.parse(fs.readFileSync(process.env.MAP, "utf8")) : {};
 const hasData = (k, name) => E.apts[k] || E.apts[name];
 
 const best = new Map();
@@ -76,6 +77,8 @@ for (const o of rows) {
     if (fn.length && an.length && !fn.some((x) => an.includes(x))) return false;
     return !named.length || named.includes(dongOf(c.a));
   });
+  // 사람이 확인한 파일 이름 → 단지 대응표(MAP 환경변수)가 있으면 그것을 씁니다.
+  if (MAP[base]) { const a = LIST.find((x) => x[0] + "|" + x[1] === MAP[base]); if (a) cand = [{ a, score: 99 }]; }
   const top = cand.filter((c) => c.score === cand[0].score);
   if (!cand.length || top.length > (tokens(text).v ? 3 : 1)) { nomatch.set(base, (nomatch.get(base) || 0) + 1); continue; }
   for (const { a } of top) {
