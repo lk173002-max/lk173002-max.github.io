@@ -17,8 +17,8 @@
 <meta property="og:title" content="공간창호 | 아파트 샷시 교체 전문">
 <meta property="og:description" content="우리 아파트 이름만 입력하면 견적 상담을 받을 수 있습니다. 전국 시공 · 원데이 시공 · AS 2년">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261213o">
-<link rel="stylesheet" href="css/pro.css?v=20261213o">
+<link rel="stylesheet" href="css/style.css?v=20261213p">
+<link rel="stylesheet" href="css/pro.css?v=20261213p">
 </head>
 <body>
 
@@ -225,7 +225,7 @@
     <a class="foot-tel" href="tel:01089889723">010-8988-9723</a>
     <p class="foot-small">아파트 샷시·창호 교체 · 원데이 시공 · AS 2년</p>
     <p class="foot-small"><a href="#" data-open-privacy>개인정보처리방침</a></p>
-    <p class="foot-copy">© 공간창호</p>
+    <p class="foot-copy">© 공간창호 · <a href="#" data-open-admin class="foot-admin">관리자</a></p>
   </div>
 </footer>
 
@@ -352,6 +352,18 @@
   </div>
 </dialog>
 
+<dialog class="sheet" id="admin" aria-labelledby="adTitle">
+  <div class="sheet-in">
+    <div class="sheet-top"><span></span><p class="sheet-title" id="adTitle">관리자 · 견적 목록</p><button type="button" class="close" data-close>닫기</button></div>
+    <form class="admin-login" id="adForm">
+      <label>관리자 비밀번호<input id="adPass" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+      <button type="submit" class="btn">견적 보기</button>
+      <p class="admin-msg" id="adMsg" aria-live="polite"></p>
+    </form>
+    <div class="admin-list" id="adList" hidden></div>
+  </div>
+</dialog>
+
 <dialog class="sheet small" id="privacy" aria-labelledby="pvTitle">
   <div class="sheet-in">
     <div class="sheet-top"><span></span><p class="sheet-title" id="pvTitle">개인정보 수집·이용 안내</p><button type="button" class="close" data-close>닫기</button></div>
@@ -364,8 +376,8 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=20261213o"></script>
-<script src="js/app.js?v=20261213o"></script>
+<script src="js/config.js?v=20261213p"></script>
+<script src="js/app.js?v=20261213p"></script>
 <script>
 (function(){var els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});

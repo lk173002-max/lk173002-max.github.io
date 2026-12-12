@@ -102,3 +102,19 @@
 .vs-us li b{color:#fff}
 .team-quote{margin:26px 0 0;padding:22px 24px;border-left:5px solid var(--gold);background:#fff;border-radius:0 14px 14px 0;font-size:17px;font-weight:700;line-height:1.7;letter-spacing:-.02em;box-shadow:0 14px 30px -24px rgba(12,26,36,.4)}
 @media (min-width:900px){.team-nums{grid-template-columns:repeat(4,1fr);gap:18px}.vs{grid-template-columns:1fr 1.1fr;gap:20px}.vs-col{padding:32px 30px}.team-quote{font-size:20px}}
+
+/* 관리자 */
+.foot-admin{color:inherit;opacity:.55;text-decoration:none}
+.admin-login{display:grid;gap:12px;padding:8px 0}
+.admin-login input{display:block;width:100%;margin-top:6px;padding:12px;font-size:18px;border:1px solid #c9d3d8;border-radius:10px}
+.admin-msg{color:#c0392b;font-weight:700;min-height:1.2em;margin:0}
+.admin-total{font-weight:700;margin:4px 0 10px}
+.admin-card{border:1px solid #dfe6ea;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff;font-size:14px;line-height:1.55}
+.admin-card header{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.admin-card time{margin-left:auto;color:#6b7b84;font-size:13px}
+.admin-card p{margin:2px 0}
+.admin-state{background:#eef6f5;color:#0b6b63;border-radius:20px;padding:1px 8px;font-size:12px;font-weight:700}
+.admin-price{font-weight:800;color:#0b3a46}
+.admin-memo{background:#f6f8f9;border-radius:8px;padding:6px 8px}
+.admin-nav{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.admin-login[hidden],.admin-list[hidden]{display:none}

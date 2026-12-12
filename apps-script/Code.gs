@@ -33,6 +33,7 @@ function doPost(e) {
     if (p.action === "check") return out_(check_(p.name, p.phone));
     if (p.action === "callback") return out_(callback_(p.no, p.phone, p.value));
     if (p.action === "update") return out_(update_(p.no, p.phone, p.fields || {}));
+    if (p.action === "admin") return out_(admin_(p.pass, Number(p.page) || 1));
     if (p.action === "report") return out_(report_(p.no, p.phone, p.fields || {}));
     return out_({ ok: false, error: "unknown action" });
   } catch (err) {
@@ -183,4 +184,20 @@ function report_(no, phone, f) {
     }
   }
   return { ok: false, error: "not found" };
+}
+
+
+// 관리자 견적 보기: 비밀번호는 코드에 적지 않고 [프로젝트 설정 > 스크립트 속성]의 ADMIN_PASS 에 넣습니다.
+// 10분 동안 5번 틀리면 잠시 막아 비밀번호 맞히기를 어렵게 합니다.
+function admin_(pass, page) {
+  const want = PropertiesService.getScriptProperties().getProperty("ADMIN_PASS");
+  if (!want) return { ok: false, error: "관리자 비밀번호가 아직 설정되지 않았습니다" };
+  const cache = CacheService.getScriptCache(), fails = Number(cache.get("adminFail") || 0);
+  if (fails >= 5) return { ok: false, error: "비밀번호를 여러 번 틀렸습니다. 10분 뒤 다시 시도해 주세요" };
+  if (String(pass || "") !== want) { cache.put("adminFail", String(fails + 1), 600); return { ok: false, error: "비밀번호가 맞지 않습니다" }; }
+  const size = 30, all = rows_();
+  const items = all.slice((page - 1) * size, page * size).map((r) => {
+    const o = {}; HEAD.forEach((h, i) => { o[h] = r[i]; }); return o;
+  });
+  return { ok: true, total: all.length, page, size, items };
 }

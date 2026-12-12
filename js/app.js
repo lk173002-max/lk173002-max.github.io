@@ -109,6 +109,41 @@
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
     $$("[data-close]", d).forEach((b) => b.addEventListener("click", () => d.close()));
   });
+  // ---------- 관리자: 비밀번호를 넣으면 구글 시트의 견적문의를 그대로 봅니다 (비밀번호 확인은 구글 쪽에서만) ----------
+  (() => {
+    const dlg = $("#admin"); if (!dlg) return;
+    const H = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    let pass = "", page = 1;
+    const won = (v) => { const n = Number(String(v || "").replace(/,/g, "")); return v && !isNaN(n) ? n.toLocaleString() + "원" : (v || "-"); };
+    async function load() {
+      const msg = $("#adMsg"), list = $("#adList");
+      msg.textContent = "불러오는 중…";
+      try {
+        if (!CFG.API_URL) throw new Error("견적 저장소(API_URL)가 설정되지 않았습니다");
+        const r = await fetch(CFG.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "admin", pass, page }) });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error === "unknown action" ? "구글 Apps Script를 새 코드로 다시 배포해야 합니다" : j.error);
+        msg.textContent = "";
+        $("#adForm").hidden = true;
+        const pages = Math.max(1, Math.ceil(j.total / j.size));
+        list.innerHTML = `<p class="admin-total">전체 ${j.total}건 · ${page}/${pages}쪽</p>` + j.items.map((x) => `
+          <article class="admin-card">
+            <header><b>#${H(x["번호"])}</b> <span class="admin-state">${H(x["상태"])}</span> <time>${H(x["접수일"])}</time></header>
+            <p class="admin-who">${H(x["이름"])} · <a href="tel:${H(String(x["전화번호"]).replace(/\D/g, ""))}">${H(x["전화번호"])}</a> · 전화상담 ${H(x["전화상담"] || "-")}</p>
+            <p>${H(x["단지명"])} ${H(x["평형"])} · ${H(x["주소"])} ${H(x["동호수"])}</p>
+            <p>범위 ${H(x["교체범위"] || "-")} · 희망 ${H(x["희망시기"] || "-")} · 샷시 ${H(x["샷시자평"] || "-")}평</p>
+            <p class="admin-price">견적 ${H(won(x["견적(부가세포함)"]))} <small>(부가세 포함)</small></p>
+            ${x["문의내용"] ? `<p class="admin-memo">${H(x["문의내용"])}</p>` : ""}
+            ${x["창치수"] ? `<details><summary>창 치수</summary><p>${H(x["창치수"])}</p></details>` : ""}
+          </article>`).join("") + `<div class="admin-nav">${page > 1 ? '<button type="button" class="btn-line" data-ad="-1">이전</button>' : ""}${page < pages ? '<button type="button" class="btn-line" data-ad="1">다음</button>' : ""}</div>`;
+        list.hidden = false;
+        list.querySelectorAll("[data-ad]").forEach((b) => b.addEventListener("click", () => { page += Number(b.dataset.ad); load(); }));
+      } catch (e) { msg.textContent = e.message || "불러오지 못했습니다"; }
+    }
+    document.querySelectorAll("[data-open-admin]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $("#adForm").hidden = false; $("#adList").hidden = true; $("#adPass").value = ""; $("#adMsg").textContent = ""; dlg.showModal(); }));
+    $("#adForm").addEventListener("submit", (e) => { e.preventDefault(); pass = $("#adPass").value.trim(); page = 1; load(); });
+    dlg.addEventListener("close", () => { pass = ""; $("#adList").innerHTML = ""; });
+  })();
   $$("[data-open-privacy]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $("#privacy").showModal(); }));
 
   // 1단계: 검색
@@ -303,8 +338,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261213o").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261213o").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213p").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261213p").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
