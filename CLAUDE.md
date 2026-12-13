@@ -27,3 +27,15 @@
 | 견적문의 현황·상태 변경 | `inquiries` |
 | 블로그·인스타 홍보 글 | `promote` |
 | K-apt·실측 자료 갱신 | `update-measurements` |
+| 견적서 PDF | `quote` (`node tools/quote_sheet.js`) |
+| 문자·후기 답글 문구 | `customer-reply` |
+| 네이버·구글 검색 노출 | `local-seo` (`node tools/seo_check.js`) |
+| 색·글꼴·말투 기준 | `gongan-brand` |
+| 브라우저로 눌러 보기 | `site-test` |
+| 화면 디자인 새로 만들기 | `frontend-design` (Anthropic 공식, `gongan-brand` 가 우선) |
+| 오류 원인 찾기 | `systematic-debugging` (superpowers) |
+| "다 됐다"고 말하기 전 확인 | `verification-before-completion` (superpowers) |
+
+## 자동 안전장치 (`.claude/settings.json` 훅)
+- 커밋 직전(`.claude/hooks/guard_commit.js`): 업체 번호가 아닌 휴대폰 번호, `*.xlsx/*.csv/*.jsonl`, 깨진 `data/*.json`, 화면 파일을 고치고 `?v=` 를 안 올린 경우 커밋을 막습니다. 막히면 이유를 고치고 다시 커밋하세요(훅을 끄거나 우회하지 않음).
+- 파일 수정 직후(`.claude/hooks/check_json.js`): `data/*.json` 문법 확인.

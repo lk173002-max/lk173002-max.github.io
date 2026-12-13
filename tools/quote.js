@@ -17,7 +17,7 @@ function calc(wins) {
   const est = Math.round(tot * E.unit + add);
   return { tot, vat: up(Math.round(est * (1 + E.vat))), est: up(est) };
 }
-const line = (r) => `샷시 ${r.tot}자 → LX하우시스 ${won(r.vat)} / KCC창호 ${won(Math.max(0, r.vat - KCC_LESS))} (부가세 포함, 미포함 ${won(r.est)})`;
+const line = (r) => `샷시 ${r.tot}평(자) → LX하우시스 ${won(r.vat)} / KCC창호 ${won(Math.max(0, r.vat - KCC_LESS))} (부가세 포함, 미포함 ${won(r.est)})`;
 
 const args = process.argv.slice(2);
 if (!args.length) { console.log("사용: node tools/quote.js <단지명> [평형]  |  --wins 2700x2300,1200x1200"); process.exit(1); }
