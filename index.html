@@ -14,12 +14,12 @@
 <meta property="og:url" content="https://lk173002-max.github.io/">
 <meta property="og:site_name" content="공간창호">
 <meta property="og:image" content="https://lk173002-max.github.io/photos/cases/bucheon-wonmi-doosan.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"공간창호","url":"https://lk173002-max.github.io/","telephone":"010-8988-9723","image":"https://lk173002-max.github.io/photos/cases/bucheon-wonmi-doosan.jpg","description":"아파트 샷시·창호 교체 전문. 직영 시공팀, 원데이 시공, AS 2년, 전국 시공.","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"대전광역시","addressLocality":"동구 삼성동"},"areaServed":"대한민국 전국","sameAs":["https://blog.naver.com/killers3"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"공간창호","url":"https://lk173002-max.github.io/","telephone":"010-8988-9723","image":"https://lk173002-max.github.io/photos/cases/bucheon-wonmi-doosan.jpg","description":"아파트 샷시·창호 교체 전문. 직영 시공팀, 원데이 시공, AS 2년, 전국 시공.","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"대전광역시","addressLocality":"동구 삼성동"},"areaServed":"대한민국 전국","sameAs":["https://blog.naver.com/killers3","https://www.instagram.com/lk1730023/","https://www.youtube.com/@gongganchangho"]}</script>
 <meta property="og:title" content="공간창호 | 아파트 샷시 교체 전문">
 <meta property="og:description" content="우리 아파트 이름만 입력하면 견적 상담을 받을 수 있습니다. 전국 시공 · 원데이 시공 · AS 2년">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261213r">
-<link rel="stylesheet" href="css/pro.css?v=20261213r">
+<link rel="stylesheet" href="css/style.css?v=20261214a">
+<link rel="stylesheet" href="css/pro.css?v=20261214a">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
       <a href="#about">회사소개</a>
       <a href="#process">시공과정</a>
       <a href="#cases">시공사례</a>
+      <a href="#info">창호 정보</a>
       <a href="#board">견적문의</a>
       <a href="#check">접수확인</a>
     </nav>
@@ -45,6 +46,8 @@
       <a href="#about">회사소개</a>
     <a href="#process">시공과정</a>
     <a href="#cases">시공사례</a>
+    <a href="#info">창호 정보</a>
+    <a href="#sns">SNS 바로가기</a>
     <a href="#board">견적문의</a>
     <a href="#check">접수확인</a>
   </nav>
@@ -174,6 +177,34 @@
         <p class="sec-note">현장 사진을 차례로 올리고 있습니다.</p>
       </div>
       <div class="cases" id="caseList"></div>
+    </div>
+  </section>
+
+  <!-- 창호 정보 (data/info.json) -->
+  <section class="sec sec-tint" id="info">
+    <div class="wrap">
+      <div class="sec-row">
+        <h2>창호 정보</h2>
+        <p class="sec-note">견적 받기 전에 알아 두면 좋은 내용을 짧은 영상과 글로 올립니다.</p>
+      </div>
+      <p class="info-ai" id="infoStatus">영상 속 내레이션은 AI 음성입니다.</p>
+      <div class="info-list" id="infoList"></div>
+      <button class="btn btn-line info-btn" type="button" id="infoMore" hidden>이전 글 더 보기</button>
+    </div>
+  </section>
+
+  <!-- SNS 연결 -->
+  <section class="sec" id="sns">
+    <div class="wrap">
+      <div class="sec-row">
+        <h2>공간창호 SNS</h2>
+        <p class="sec-note">시공 현장과 창호 정보를 더 보실 수 있습니다.</p>
+      </div>
+      <div class="sns">
+        <a class="sns-card sns-ig" href="https://www.instagram.com/lk1730023/" target="_blank" rel="noopener"><b>인스타그램</b><span>짧은 영상과 현장 사진</span><i aria-hidden="true">바로가기 →</i></a>
+        <a class="sns-card sns-yt" href="https://www.youtube.com/@gongganchangho" target="_blank" rel="noopener"><b>유튜브</b><span>시공사례와 창호 정보 영상</span><i aria-hidden="true">바로가기 →</i></a>
+        <a class="sns-card sns-nb" href="https://blog.naver.com/killers3" target="_blank" rel="noopener"><b>네이버 블로그</b><span>시공 후기와 자세한 글</span><i aria-hidden="true">바로가기 →</i></a>
+      </div>
     </div>
   </section>
 
@@ -381,8 +412,9 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=20261213r"></script>
-<script src="js/app.js?v=20261213r"></script>
+<script src="js/config.js?v=20261214a"></script>
+<script src="js/app.js?v=20261214a"></script>
+<script src="js/info.js?v=20261214a"></script>
 <script>
 (function(){var els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
