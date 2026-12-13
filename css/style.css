@@ -94,7 +94,7 @@ h3{font-size:20px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.4}
 .btn:disabled{background:#dfe6e9;color:#4a5a66;cursor:not-allowed}
 .next-hint{margin:16px 0 -8px;font-size:15px;font-weight:600;color:var(--ink-2);text-align:center}
 .next-hint[hidden]{display:none}
-.step h3:focus{outline:none}
+.step h3:focus,#qResult:focus{outline:none}
 .btn-wide{width:100%;padding:16px;font-size:17px;margin-top:20px}
 
 /* 회사소개 */

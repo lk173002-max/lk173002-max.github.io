@@ -84,7 +84,7 @@
     $("#qBar").style.width = (n / 6) * 100 + "%";
     $("#qBack").hidden = n === 1 || n === 6;
     dlg.scrollTop = 0;
-    const focusEl = { 1: "#qSearch", 5: '#quoteForm input[name="name"]' }[n];
+    const focusEl = { 1: "#qSearch", 5: '#quoteForm input[name="name"]', 6: "#qResult" }[n];
     // 화면 읽기 사용자가 위치를 잃지 않게: 정해진 칸이 없으면 새 단계의 제목으로 초점을 옮깁니다.
     const head = () => { const h = $$(`.step[data-step="${n}"] h3`, dlg).find((x) => x.offsetParent !== null); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
     setTimeout(() => (focusEl ? $(focusEl, dlg)?.focus() : head()), 60);
@@ -344,8 +344,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261213q").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261213q").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213r").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261213r").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
