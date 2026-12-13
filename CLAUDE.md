@@ -41,10 +41,18 @@
 | 홈페이지·광고 문구 | `copywriting` (marketingskills) |
 | ChatGPT·AI 검색에 추천되기 | `ai-seo` (marketingskills) |
 | GPT·제미나이 두 번째 의견 | `ask-other-ai` (`node tools/ask_ai.js`) |
+| 주식 시장 점검·종목 분석(미장·국장) | `stock-market` (먼저 `.claude/stock-memory.md` 읽기) |
 
 ## 공통 참고 파일
 - `.claude/product-marketing.md` — 업체 사실(차별점·가격 구조·연락처·모르는 것). **여기 없는 사실은 쓰지 말고 물어봄.**
 - `.claude/voice-profile.md` — 사장님 말투. 손님에게 나가는 모든 글이 따름. 사장님이 고친 표현은 여기에 추가.
+- `.claude/stock-memory.md` — 주식 기억 노트(사장님이 맡긴 일, 지난 점검 결론, 관심 종목, 예측이 맞았는지). **주식 이야기가 나오면 먼저 읽고, 끝나면 적어 둠.**
+
+## 주식 (홈페이지와 별개의 일)
+사장님은 Claude 에게 **주식 전문가 역할**도 맡겼고, 한 번 한 것은 전부 기억해 이어서 하라고 했습니다(미장·국장 현황, 등락 이유, 우상향 후보, 차트·재무제표, 유튜브·구글 검색).
+- 주식 이야기가 나오면 `stock-market` 스킬과 `.claude/stock-memory.md` 부터 봅니다. 지난 보고서는 `.claude/stock/reports/`.
+- 숫자는 기억이 아니라 그날 검색한 값(날짜·출처)으로 말하고, "반드시 오른다"는 단정은 하지 않습니다.
+- 이 저장소는 공개입니다. 보유 종목·수량·금액·계좌 정보는 저장소에 적지 않습니다. 주식 내용은 홈페이지 화면·홍보 글에 넣지 않습니다.
 
 ## 도우미 에이전트 (`.claude/agents/`, 읽기 전용 검토)
 - `mobile-a11y-reviewer` — 휴대폰·어르신 기준 글자 크기, 버튼 크기, 견적 창 접근성
