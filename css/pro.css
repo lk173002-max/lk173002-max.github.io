@@ -13,7 +13,7 @@
 .hero2 .apt-search input{color:var(--ink);padding:16px 14px}
 .hero2 .apt-search button{border-radius:10px;padding:0 24px;background:linear-gradient(180deg,#e9a62f,#d68f12);color:#1a1100;font-size:16px}
 .hero2 .apt-search button:hover{background:linear-gradient(180deg,#f2b544,#e09a18)}
-.hero2 .hint{color:#8fb0ba}
+.hero2 .hint{color:#c5d6dc}
 .hero2-badges{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:24px 0 0;padding:0}
 .hero2-badges li{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-weight:700;font-size:14px}
 .hero2-badges li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
@@ -48,7 +48,7 @@
 .why-card::after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transform:scaleX(.18);transform-origin:left;transition:transform .35s}
 .why-card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(12,26,36,.4);border-color:#b9d4d1}
 .why-card:hover::after{transform:scaleX(1)}
-.why-no{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.1em}
+.why-no{font-size:14px;font-weight:900;color:var(--teal-d);letter-spacing:.1em}
 .why-card h3{margin:8px 0 8px;font-size:21px;font-weight:800}
 .why-card p{margin:0;color:var(--ink-2);font-size:15px}
 @media (min-width:900px){.why{grid-template-columns:repeat(4,1fr);gap:18px}}

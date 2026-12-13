@@ -85,7 +85,11 @@
     $("#qBack").hidden = n === 1 || n === 6;
     dlg.scrollTop = 0;
     const focusEl = { 1: "#qSearch", 5: '#quoteForm input[name="name"]' }[n];
-    if (focusEl) setTimeout(() => $(focusEl, dlg)?.focus(), 60);
+    // 화면 읽기 사용자가 위치를 잃지 않게: 정해진 칸이 없으면 새 단계의 제목으로 초점을 옮깁니다.
+    const head = () => { const h = $$(`.step[data-step="${n}"] h3`, dlg).find((x) => x.offsetParent !== null); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+    setTimeout(() => (focusEl ? $(focusEl, dlg)?.focus() : head()), 60);
+    const no = { 1: 1, 2: 2, 4: 3, 5: 4, 6: 5 }[n];
+    if (no) $("#qStepSr").textContent = `전체 5단계 중 ${no}단계`;
   }
   $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) showStep(p, false); });
 
@@ -151,15 +155,17 @@
   $("#qSearch").addEventListener("input", (e) => { clearTimeout(searchTimer); searchTimer = setTimeout(() => renderResults(e.target.value), 120); });
   async function renderResults(q) {
     const ul = $("#qResults");
-    if (norm(q).length < 2) { ul.innerHTML = ""; return; }
+    if (norm(q).length < 2) { ul.innerHTML = ""; $("#qResultsSr").textContent = ""; return; }
     await loadApts();
     const list = searchApts(q);
     if (!list.length) {
       ul.innerHTML = `<li class="none">“${esc(q)}”으로 찾은 단지가 없습니다. 글자를 줄이거나 동 이름으로 찾아보세요. 없으면 아래 버튼으로 직접 입력할 수 있습니다.</li>`;
+      $("#qResultsSr").textContent = "찾은 단지가 없습니다.";
       return;
     }
-    ul.innerHTML = list.map((a, i) => `<li><button type="button" role="option" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년 사용승인` : ""}${a.hh ? ` · ${a.hh.toLocaleString("ko-KR")}세대` : ""}</span></button></li>`).join("");
+    ul.innerHTML = list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년 사용승인` : ""}${a.hh ? ` · ${a.hh.toLocaleString("ko-KR")}세대` : ""}</span></button></li>`).join("");
     $$("button", ul).forEach((b) => b.addEventListener("click", () => pickApt(list[Number(b.dataset.i)])));
+    $("#qResultsSr").textContent = `단지 ${list.length}곳을 찾았습니다.`;
   }
 
   // 2단계: 단지 확인 + 평형
@@ -338,8 +344,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261213p").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261213p").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261213q").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261213q").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -523,6 +529,13 @@
     else if (state.scope && /^(바깥 창|외부창 전체)/.test(state.scope)) state.scope = null;
     scopeReady();
   }
+  // 다음 버튼이 꺼져 있으면 그 이유(바로 위 안내)를 보여 줍니다.
+  ["#qToScope", "#qToContact"].forEach((id) => {
+    const b = $(id), hint = $(id + "Hint");
+    const sync = () => { hint.hidden = !b.disabled; };
+    new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ["disabled"] });
+    sync();
+  });
   const scopeReady = () => { $("#qToContact").disabled = !(state.scope && state.when); };
   radioGroup($("#qScope"), (v) => { state.scope = v; scopeReady(); });
   radioGroup($("#qWhen"), (v) => { state.when = v; scopeReady(); });
@@ -556,7 +569,7 @@
     if (!f.name.value.trim()) { msg.textContent = "이름을 입력해 주세요."; f.name.focus(); return; }
     if (!validPhone(f.phone.value)) { msg.textContent = "전화번호를 정확히 입력해 주세요. 전화번호가 있어야 견적이 접수됩니다."; f.phone.focus(); return; }
     if (!f.address.value.trim()) { msg.textContent = "주소를 입력해 주세요."; f.address.focus(); return; }
-    if (!f.agree.checked) { msg.textContent = "개인정보 수집·이용에 동의해 주셔야 접수됩니다."; return; }
+    if (!f.agree.checked) { msg.textContent = "개인정보 수집·이용에 동의해 주셔야 접수됩니다."; f.agree.focus(); return; }
     const btn = $("#qSubmit"), label = btn.textContent;
     btn.disabled = true; btn.textContent = "접수하는 중…";
     const r = quote();
