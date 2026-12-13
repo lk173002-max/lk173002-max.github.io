@@ -35,6 +35,19 @@
 | 화면 디자인 새로 만들기 | `frontend-design` (Anthropic 공식, `gongan-brand` 가 우선) |
 | 오류 원인 찾기 | `systematic-debugging` (superpowers) |
 | "다 됐다"고 말하기 전 확인 | `verification-before-completion` (superpowers) |
+| 새 문의 빠른 답장 초안 | `inquiries` (speed-to-lead) |
+| 지난 손님 AS 안내·후기·소개 | `past-customers` |
+| 홈페이지 문의 늘리기(전환율) | `cro` (marketingskills) |
+| 홈페이지·광고 문구 | `copywriting` (marketingskills) |
+| ChatGPT·AI 검색에 추천되기 | `ai-seo` (marketingskills) |
+
+## 공통 참고 파일
+- `.claude/product-marketing.md` — 업체 사실(차별점·가격 구조·연락처·모르는 것). **여기 없는 사실은 쓰지 말고 물어봄.**
+- `.claude/voice-profile.md` — 사장님 말투. 손님에게 나가는 모든 글이 따름. 사장님이 고친 표현은 여기에 추가.
+
+## 도우미 에이전트 (`.claude/agents/`, 읽기 전용 검토)
+- `mobile-a11y-reviewer` — 휴대폰·어르신 기준 글자 크기, 버튼 크기, 견적 창 접근성
+- `privacy-guard` — 커밋·게시 전 손님 개인정보(번호, 동호수, 얼굴, 번호판, EXIF) 검사
 
 ## 자동 안전장치 (`.claude/settings.json` 훅)
 - 커밋 직전(`.claude/hooks/guard_commit.js`): 업체 번호가 아닌 휴대폰 번호, `*.xlsx/*.csv/*.jsonl`, 깨진 `data/*.json`, 화면 파일을 고치고 `?v=` 를 안 올린 경우 커밋을 막습니다. 막히면 이유를 고치고 다시 커밋하세요(훅을 끄거나 우회하지 않음).
