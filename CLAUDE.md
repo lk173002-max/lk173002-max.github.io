@@ -42,6 +42,13 @@
 | ChatGPT·AI 검색에 추천되기 | `ai-seo` (marketingskills) |
 | GPT·제미나이 두 번째 의견 | `ask-other-ai` (`node tools/ask_ai.js`) |
 
+## 설치한 플러그인 (`.claude/settings.json` 의 enabledPlugins)
+- `small-business` (Anthropic 공식): 손님 찾기·문의 정리·전화 목록·후기 관리·주간 점검. 돈·손님에게 닿는 일은 사장님 승인 후에만.
+- `marketing` (Anthropic 공식): 홍보 계획·경쟁사 비교·글쓰기·SEO 점검
+- `design` (Anthropic 공식): 화면 검토·접근성·안내 문구
+- `superpowers` (obra): 계획·디버깅·마무리 확인
+- 플러그인 안의 외부 연결(HubSpot, Slack 등)은 연결 안 돼 있어도 괜찮습니다. 위 "꼭 지킬 것"이 플러그인 안내보다 우선합니다.
+
 ## 공통 참고 파일
 - `.claude/product-marketing.md` — 업체 사실(차별점·가격 구조·연락처·모르는 것). **여기 없는 사실은 쓰지 말고 물어봄.**
 - `.claude/voice-profile.md` — 사장님 말투. 손님에게 나가는 모든 글이 따름. 사장님이 고친 표현은 여기에 추가.
