@@ -795,16 +795,14 @@
   });
 
   // ---------- 시공사례 ----------
-  fetch("data/cases.json").then((r) => r.json()).then((cases) => {
+  fetch("data/blog_cases.json").then((r) => r.json()).then((cases) => {
     const box = $("#caseList");
-    const real = cases.filter((c) => c.photo);
-    const empty = Math.max(0, 8 - real.length);
-    box.innerHTML = real.map((c) => `
-      <figure class="case" style="margin:0">
-        <div class="case-img"><img src="${esc(c.photo)}" alt="${esc(c.title)} 시공 사진" loading="lazy"></div>
-        <b>${esc(c.title)}</b><span>${esc([c.area, c.size, c.scope].filter(Boolean).join(" · "))}</span>
-      </figure>`).join("")
-      + Array.from({ length: real.length ? 0 : empty }, () => `
-      <div class="case case-empty"><div class="case-img">시공 사진 준비 중</div><b>&nbsp;</b></div>`).join("");
+    if (!cases.length) return;
+    box.innerHTML = cases.slice(0, 8).map((c) => `
+      <a class="case cs-card" href="case.html?id=${esc(c.id)}">
+        <div class="case-img"><img src="photos/blog/${esc(c.id)}/01.jpg" alt="${esc(c.title)} 시공 사진" loading="lazy" width="900" height="675"></div>
+        <b>${esc(c.title)}</b><span>${esc(c.region)} · 사진 ${c.n}장</span>
+      </a>`).join("");
+    $("#caseAll").textContent = `시공사례 전체 보기 (${cases.length}곳)`;
   }).catch(() => {});
 })();

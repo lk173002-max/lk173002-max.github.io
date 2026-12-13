@@ -1,0 +1,49 @@
+/* 시공사례 목록·상세, 직영 공장 섹션 */
+.cs-list-page{padding-top:36px;padding-bottom:56px}
+.cs-h1{margin:0 0 10px;font-size:clamp(28px,6vw,44px);letter-spacing:-.03em}
+.cs-tools input{width:100%;max-width:520px;font:inherit;font-size:16px;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.cs-tools input:focus{outline:2px solid var(--teal);border-color:transparent}
+.cs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.cs-chips button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,transform .1s}
+.cs-chips button:hover{background:var(--bg-tint)}
+.cs-chips button:active{transform:scale(.97)}
+.cs-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cs-grid{margin-top:0}
+.cs-card{color:var(--ink);transition:transform .2s}
+.cs-card:hover{transform:translateY(-2px)}
+.cs-card .case-img img{transition:transform .5s}
+.cs-card:hover .case-img img{transform:scale(1.03)}
+.cs-card small{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.cs-more{display:flex;margin:28px auto 0}
+.cs-empty{color:var(--ink-2);padding:30px 0}
+/* 상세 */
+.cs-post{max-width:760px;padding-top:30px;padding-bottom:40px}
+.cs-back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--teal-d);text-decoration:none}
+.cs-post h1{margin:6px 0 10px;font-size:clamp(24px,5.4vw,36px);line-height:1.3;letter-spacing:-.03em}
+.cs-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.cs-meta li{font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--bg-tint);color:var(--ink-2)}
+.cs-post p.cs-p{font-size:17px;line-height:1.85;margin:0 0 22px;color:var(--ink)}
+.cs-ph{margin:0 0 22px;border-radius:14px;overflow:hidden;background:var(--glass)}
+.cs-ph img{display:block;width:100%;height:auto}
+.cs-src{margin:28px 0 0;font-size:14px}
+.cs-src a{color:var(--teal-d);font-weight:700}
+.cs-near{margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
+.cs-near h2{font-size:20px;margin:0 0 14px}
+/* 상담 안내 */
+.cs-cta{background:linear-gradient(160deg,var(--navy) 0,var(--navy-2) 100%);color:#fff;padding:40px 0}
+.cs-cta-t{font-size:clamp(20px,4.6vw,28px);font-weight:900;letter-spacing:-.02em;margin:0 0 4px}
+.cs-cta-b{display:flex;flex-wrap:wrap;gap:10px}
+.cs-cta .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+@media (max-width:600px){.cs-cta-b .btn{width:100%}}
+/* 직영 공장 섹션 */
+.factory-in{display:grid;gap:26px;align-items:center}
+@media (min-width:900px){.factory-in{grid-template-columns:1.25fr 1fr;gap:44px}}
+.factory-photo{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(12,26,36,.6)}
+.factory-photo img{display:block;width:100%;height:auto;transition:transform .6s}
+.factory-photo:hover img{transform:scale(1.02)}
+.factory-steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.factory-steps li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.factory-steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal-d);color:#fff;display:grid;place-items:center;font-size:14px}
+.factory-steps span{line-height:1.5}
+.factory-steps strong{display:block}
+.cases-all{display:flex;margin:26px auto 0;width:max-content}
