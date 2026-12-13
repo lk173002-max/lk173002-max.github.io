@@ -40,6 +40,7 @@
 | 홈페이지 문의 늘리기(전환율) | `cro` (marketingskills) |
 | 홈페이지·광고 문구 | `copywriting` (marketingskills) |
 | ChatGPT·AI 검색에 추천되기 | `ai-seo` (marketingskills) |
+| GPT·제미나이 두 번째 의견 | `ask-other-ai` (`node tools/ask_ai.js`) |
 
 ## 공통 참고 파일
 - `.claude/product-marketing.md` — 업체 사실(차별점·가격 구조·연락처·모르는 것). **여기 없는 사실은 쓰지 말고 물어봄.**
