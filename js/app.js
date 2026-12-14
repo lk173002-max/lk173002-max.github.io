@@ -344,8 +344,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261215b").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261215b").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261215c").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261215c").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -615,9 +615,9 @@
         await API.call({ action: "sms", phone: fmtPhone(f.phone.value) });
         vf.phone = digits(f.phone.value); vf.token = "";
         $("#qCodeRow").hidden = false; send.textContent = "인증번호 다시 받기";
-        say("문자로 인증번호를 보냈습니다. 3분 안에 입력해 주세요.", true); $("#qCode").focus();
+        say("문자로 인증번호를 보냈습니다. 10분 안에 입력해 주세요.", true); $("#qCode").focus();
       } catch (err) { say(err.message && err.message !== "fail" ? err.message : `문자를 보내지 못했습니다. ${CFG.PHONE}로 전화 주세요.`); }
-      finally { setTimeout(() => { send.disabled = false; }, 30000); }
+      finally { send.disabled = false; }
     });
     $("#qCodeCheck").addEventListener("click", async () => {
       const code = $("#qCode").value.trim();
