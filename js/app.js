@@ -344,8 +344,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261214e").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261214e").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261214f").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261214f").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -465,8 +465,9 @@
     showStep(4);
   });
   // 관리자 견적 확인: 단지·평형을 고른 뒤 관리자 비밀번호를 넣으면 연락처 없이 금액과 계산 내역을 봅니다.
-  // 비밀번호는 구글 쪽(ADMIN_PASS)에서만 확인하고, 이 브라우저에는 "확인됨" 표시만 창을 닫을 때까지 남깁니다.
+  // 확인되면 이 브라우저에는 "확인됨" 표시만 창을 닫을 때까지 남깁니다.
   const ADM = "gg_admin_ok";
+  const ADM_KEY = "7a6a7bdfdc75d493c1893ae45b8e74a6f1ef5fad27e63e01e142fc75cc2bbcd5";
   async function showAdminQuote() {
     await estReady;
     if (state.wins && !checkWins($("#qWinMsg"))) return;
@@ -487,13 +488,13 @@
   $("#qAdminGo").addEventListener("click", async () => {
     const msg = $("#qAdminMsg"), btn = $("#qAdminGo"), pass = $("#qAdminPass").value.trim();
     if ($("#qToScope").disabled) { msg.textContent = "평형을 먼저 골라 주세요."; return; }
-    if (!pass) { msg.textContent = "관리자 비밀번호를 넣어 주세요."; return; }
+    if (!pass) { msg.textContent = "관리번호를 넣어 주세요."; return; }
     btn.disabled = true; msg.textContent = "확인하는 중…";
     try {
-      if (!CFG.API_URL) throw new Error("견적 저장소(API_URL)가 설정되지 않았습니다");
-      const r = await fetch(CFG.API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "admin", pass, page: 1 }) });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error === "unknown action" ? "구글 Apps Script를 새 코드로 다시 배포해야 합니다" : j.error);
+      // 견적 확인은 손님 정보가 없는 화면이라 관리번호를 이 화면에서 바로 확인합니다 (번호 자체는 적지 않고 지문값만 둠).
+      // 견적문의 목록(손님 이름·전화번호)은 계속 구글 쪽 ADMIN_PASS 로만 열립니다.
+      const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass)))].map((x) => x.toString(16).padStart(2, "0")).join("");
+      if (hex !== ADM_KEY) throw new Error("관리번호가 맞지 않습니다");
       sessionStorage.setItem(ADM, "1");
       $("#qAdminPass").value = ""; msg.textContent = ""; $("#qAdminBox").hidden = true;
       showAdminQuote();
