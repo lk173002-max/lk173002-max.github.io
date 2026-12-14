@@ -1,0 +1,36 @@
+/* 화사한 테마: 어두운 남색 바탕을 햇살 드는 밝은 하늘색·크림색으로 바꿉니다.
+   이 파일을 빼면 예전 어두운 화면으로 돌아갑니다. */
+:root{--bg-tint:#f2f9fb;--sun:#d97706;--sky:#e6f4fa;--cream:#fff8ea}
+
+/* 첫 화면 */
+.hero2{background:
+  radial-gradient(900px 520px at 88% -8%,rgba(255,206,120,.55) 0,transparent 62%),
+  radial-gradient(700px 500px at -10% 110%,rgba(18,163,150,.14) 0,transparent 60%),
+  linear-gradient(180deg,var(--sky) 0,#f8fcfd 70%,#fff 100%);color:var(--ink)}
+.hero2::before{background:repeating-linear-gradient(90deg,rgba(12,26,36,.035) 0 1px,transparent 1px 120px)}
+.hero2 h1{color:#0f2430}
+.hero2 h1 em{background:linear-gradient(90deg,#e07b00,#f0a020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 .lead{color:#3f5a66}
+.hero2 .hint{color:#5a7480}
+.hero2 .apt-search{box-shadow:0 18px 40px -18px rgba(12,60,80,.35),0 0 0 1px #d6e8ef}
+.eyebrow{color:#a85d00;border-color:rgba(217,119,6,.35);background:#fff4df}
+.hero2-badges li{background:#fff;border-color:#d6e8ef;color:var(--ink);box-shadow:0 6px 16px -12px rgba(12,60,80,.4)}
+.hero2-badges li::before{background:var(--teal)}
+.shot{box-shadow:0 26px 50px -22px rgba(12,60,80,.45)}
+.float{box-shadow:0 18px 36px -16px rgba(12,60,80,.4)}
+
+/* 진행 순서 띠: 남색 → 크림색 */
+.flow{background:linear-gradient(180deg,var(--cream) 0,#fffdf7 100%);color:var(--ink)}
+.flow h2{color:var(--ink)}
+.flow .kicker{color:var(--sun)}
+.flow .sec-lead,.flow p{color:#4a5d66}
+.flow-list li{background:#fff;border-color:#f1e2bf;box-shadow:0 12px 28px -20px rgba(150,100,20,.45)}
+.flow-list span{color:#55666e}
+
+/* 맨 아래 상담 띠: 짙은 남색 → 밝은 청록 */
+.cta{background:radial-gradient(700px 300px at 90% 0,rgba(255,214,140,.35) 0,transparent 60%),linear-gradient(120deg,#13a89a,#0e8fa3)}
+.cta p{color:#eafaf8}
+.cta-tel{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+
+/* 시공사례 페이지 상담 띠 */
+.cs-cta{background:radial-gradient(700px 300px at 90% 0,rgba(255,214,140,.35) 0,transparent 60%),linear-gradient(120deg,#13a89a,#0e8fa3)}
