@@ -344,8 +344,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261214f").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261214f").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261215a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261215a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -678,6 +678,7 @@
         <ul class="res-notice">
           <li>${state.est ? "아래 치수는 <b>아파트 임의 치수</b>입니다. 치수를 바꾸시면 더 정확한 견적이 나옵니다." : "치수를 정확히 적으실수록 더 정확한 견적이 나옵니다."}</li>
           <li><b>추가요금</b>이 생길 수 있는 경우: 최상층 · 15층 이상 · 확장창 · 사다리차 사용 불가</li>
+          <li>장비, 확장, 15층 이상 및 최상층 등 <b>현장 상황에 따라 견적은 변동될 수 있습니다.</b> 참고만 해 주세요.</li>
           <li><b>방범창은 별도</b>입니다.</li>
         </ul>`;
       renderPrice();
