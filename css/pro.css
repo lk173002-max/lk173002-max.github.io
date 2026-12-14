@@ -149,3 +149,11 @@
 .sns-nb{background:#067a3a}
 @media (min-width:700px){.sns{grid-template-columns:repeat(3,1fr);gap:18px}}
 @media (prefers-reduced-motion:reduce){.sns-card{transition:none}.sns-card:hover{transform:none}}
+
+.admin-q-open{opacity:.6;font-size:13px}
+.admin-q{display:grid;gap:10px;margin-top:6px;padding:14px;border:1px dashed #c9d3d8;border-radius:12px}
+.admin-q input{display:block;width:100%;margin-top:6px;padding:12px;font-size:18px;border:1px solid #c9d3d8;border-radius:10px}
+.admin-detail{margin:12px 0 0;padding:12px 14px;border:1px dashed rgba(255,255,255,.4);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;display:grid;gap:4px;font-size:14px}
+.admin-detail div{display:flex;justify-content:space-between;gap:12px}
+.admin-detail dt{color:rgba(255,255,255,.72)}
+.admin-detail dd{margin:0;font-weight:700;color:#fff}
