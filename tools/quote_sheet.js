@@ -36,7 +36,7 @@ td.n{text-align:right}.big{display:flex;gap:16px}.box{flex:1;border:2px solid #0
 <div class="big"><div class="box">LX하우시스 뷰프레임<b>${won(vat)}</b>부가세 포함 (미포함 ${won(up(est))})</div>
 <div class="box">KCC창호<b>${won(Math.max(0, vat - KCC_LESS))}</b>부가세 포함</div></div>
 <p class="note">${opt.memo ? esc(opt.memo) + "<br>" : ""}· 위 금액은 치수 기준 견적이며, 무료 실측 후 확정됩니다.<br>· 시공은 하루에 끝나며(원데이 시공), AS는 2년입니다.</p>
-<footer>공간창호 · ${PHONE} · lk173002-max.github.io</footer></html>`;
+<footer>공간창호 · ${PHONE} · 공간창호.kr</footer></html>`;
 (async () => {
   const { chromium } = require("playwright");
   const b = await chromium.launch(), p = await b.newPage();

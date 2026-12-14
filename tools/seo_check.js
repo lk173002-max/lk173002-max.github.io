@@ -4,7 +4,7 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, "..");
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const html = rd("index.html");
-const SITE = "https://lk173002-max.github.io/";
+const SITE = "https://xn--s39awrz46e9li.kr/";
 const out = { bad: [], soso: [], good: [] };
 const bad = (m) => out.bad.push(m), soso = (m) => out.soso.push(m), good = (m) => out.good.push(m);
 const meta = (attr, name) => { const m = html.match(new RegExp(`<meta[^>]+${attr}="${name}"[^>]*content="([^"]*)"`)) || html.match(new RegExp(`<meta[^>]+content="([^"]*)"[^>]*${attr}="${name}"`)); return m && m[1]; };
