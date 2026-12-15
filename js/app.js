@@ -94,7 +94,7 @@
   $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) showStep(p, false); });
 
   function openQuote(query = "") {
-    Object.assign(state, { apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
+    Object.assign(state, { admin: false, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
     history.length = 0;
     $$(".choices [aria-checked]", dlg).forEach((b) => b.setAttribute("aria-checked", "false"));
     $("#qToScope").disabled = true; $("#qToContact").disabled = true;
@@ -344,8 +344,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261214d").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261214d").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261215a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261215a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -463,6 +463,43 @@
     if (state.wins && !checkWins($("#qWinMsg"))) return;
     prepareWhen(!!(winsUsed().length || state.base));
     showStep(4);
+  });
+  // 관리자 견적 확인: 단지·평형을 고른 뒤 관리자 비밀번호를 넣으면 연락처 없이 금액과 계산 내역을 봅니다.
+  // 확인되면 이 브라우저에는 "확인됨" 표시만 창을 닫을 때까지 남깁니다.
+  const ADM = "gg_admin_ok";
+  const ADM_KEY = "7a6a7bdfdc75d493c1893ae45b8e74a6f1ef5fad27e63e01e142fc75cc2bbcd5";
+  async function showAdminQuote() {
+    await estReady;
+    if (state.wins && !checkWins($("#qWinMsg"))) return;
+    state.admin = true;
+    renderResult({ name: "관리자", apt: state.apt ? state.apt.name : "직접 입력", phone: "" }, quote());
+    showStep(6);
+  }
+  $("#qAdminOpen").addEventListener("click", () => {
+    const msg = $("#qAdminMsg"), box = $("#qAdminBox");
+    if ($("#qToScope").disabled) { box.hidden = false; msg.textContent = "평형을 먼저 골라 주세요."; return; }
+    if (sessionStorage.getItem(ADM)) return showAdminQuote();
+    box.hidden = !box.hidden;
+    $("#qAdminOpen").setAttribute("aria-expanded", String(!box.hidden));
+    msg.textContent = "";
+    if (!box.hidden) $("#qAdminPass").focus();
+  });
+  $("#qAdminPass").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#qAdminGo").click(); } });
+  $("#qAdminGo").addEventListener("click", async () => {
+    const msg = $("#qAdminMsg"), btn = $("#qAdminGo"), pass = $("#qAdminPass").value.trim();
+    if ($("#qToScope").disabled) { msg.textContent = "평형을 먼저 골라 주세요."; return; }
+    if (!pass) { msg.textContent = "관리번호를 넣어 주세요."; return; }
+    btn.disabled = true; msg.textContent = "확인하는 중…";
+    try {
+      // 견적 확인은 손님 정보가 없는 화면이라 관리번호를 이 화면에서 바로 확인합니다 (번호 자체는 적지 않고 지문값만 둠).
+      // 견적문의 목록(손님 이름·전화번호)은 계속 구글 쪽 ADMIN_PASS 로만 열립니다.
+      const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pass)))].map((x) => x.toString(16).padStart(2, "0")).join("");
+      if (hex !== ADM_KEY) throw new Error("관리번호가 맞지 않습니다");
+      sessionStorage.setItem(ADM, "1");
+      $("#qAdminPass").value = ""; msg.textContent = ""; $("#qAdminBox").hidden = true;
+      showAdminQuote();
+    } catch (e) { msg.textContent = e.message || "확인하지 못했습니다"; }
+    finally { btn.disabled = false; }
   });
   $("#qNoApt").addEventListener("click", () => {
     state.apt = null; state.noApt = true; state.size = null;
@@ -614,10 +651,21 @@
   function renderPrice() {
     const r = quote();
     if (!$("#qResPrice")) return;
-    $("#qResPrice").innerHTML = r ? priceHtml(r) : `<p class="res-note">치수 자료없음. 아래에 창 치수를 적으면 예상 금액이 계산됩니다.</p>`;
+    $("#qResPrice").innerHTML = r ? priceHtml(r) + (state.admin ? adminDetail(r) : "") : `<p class="res-note">치수 자료없음. 아래에 창 치수를 적으면 예상 금액이 계산됩니다.</p>`;
     const n = winsUsed().length;
     const fixed = winsUsed().filter((w) => w.kind === "고정창").length;
     $("#qResCount").textContent = n ? `바깥 창 ${n - fixed}개${fixed ? ` + 고정창 ${fixed}개` : ""}` : state.base ? "외부창 전체 (앞·뒤)" : "치수 자료없음";
+  }
+  // 관리자 확인용 계산 내역 (손님 화면에는 나오지 않음)
+  function adminDetail(r) {
+    const row = (k, v) => v === "" || v == null ? "" : `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    return `<dl class="admin-detail">
+      ${row("샷시 자평", r.tot)}
+      ${r.base ? row("단지 기준가", won(r.base) + "원") + row("치수 수정 반영", (r.adj >= 0 ? "+" : "") + won(r.adj) + "원") : row("제품 금액", won(r.prod) + "원") + row("부대 비용", won(r.add) + "원")}
+      ${row("부가세 제외", won(r.est) + "원")}
+      ${row("부가세 포함", won(r.vat) + "원")}
+      ${row("치수 출처", state.est ? (state.est.src === "표준" ? "표준 추정치" : "실측·확인 치수") : state.base ? "단지 기준가" : "직접 입력")}
+    </dl>`;
   }
   function renderResult(item, r) {
     const box = $("#qResult");
@@ -630,6 +678,7 @@
         <ul class="res-notice">
           <li>${state.est ? "아래 치수는 <b>아파트 임의 치수</b>입니다. 치수를 바꾸시면 더 정확한 견적이 나옵니다." : "치수를 정확히 적으실수록 더 정확한 견적이 나옵니다."}</li>
           <li><b>추가요금</b>이 생길 수 있는 경우: 최상층 · 15층 이상 · 확장창 · 사다리차 사용 불가</li>
+          <li>장비, 확장, 15층 이상 및 최상층 등 <b>현장 상황에 따라 견적은 변동될 수 있습니다.</b> 참고만 해 주세요.</li>
           <li><b>방범창은 별도</b>입니다.</li>
         </ul>`;
       renderPrice();
@@ -655,6 +704,9 @@
     $("#qReportSend").disabled = false;
     $("#qReportMsg").textContent = "";
     $("#qReportMsg").className = "form-msg";
+    // 관리자 확인은 접수가 아니므로 신고·저장·전화 상담 칸을 숨깁니다.
+    if (state.admin) { $("#qReport").hidden = true; $("#qResSave").hidden = true; $("#qCallback").hidden = true; }
+    else { $("#qResSave").hidden = false; $("#qCallback").hidden = false; }
     $$('#qCallback input[name="callback"]').forEach((x) => { x.checked = false; });
     $("#qCallbackSave").disabled = true;
     $("#qCallbackMsg").textContent = "";
