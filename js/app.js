@@ -344,8 +344,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261215a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261215a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261216a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261216a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -598,6 +598,38 @@
     ...(state.removed || []).map((w) => ({ pos: w.pos, kind: "삭제", ow: w.ow, oh: w.oh, w: "", h: "" }))
   ];
   const winText = (wins) => wins.map((w) => `${w.pos} ${w.w}×${w.h}${w.ow == null ? "(추가)" : (w.w !== w.ow || w.h !== w.oh) ? `(고객 수정, 원래 ${w.ow}×${w.oh})` : ""}`).join(" / ");
+  // ---------- 휴대폰 문자 인증 (config 의 PHONE_VERIFY 가 true 일 때만) ----------
+  const VERIFY = !!(CFG.PHONE_VERIFY && CFG.API_URL);
+  const vf = { phone: "", token: "" };
+  if (VERIFY) {
+    const f = $("#quoteForm"), vmsg = $("#qVerifyMsg"), send = $("#qSmsSend");
+    $("#qVerify").hidden = false;
+    const say = (t, ok) => { vmsg.textContent = t; vmsg.className = "form-msg" + (ok ? " ok" : ""); };
+    f.phone.addEventListener("input", () => {
+      if (vf.token && digits(f.phone.value) !== vf.phone) { vf.token = ""; send.hidden = false; say("번호가 바뀌어 다시 인증해 주세요."); }
+    });
+    send.addEventListener("click", async () => {
+      if (!validPhone(f.phone.value)) { say("휴대폰 번호를 먼저 정확히 입력해 주세요."); f.phone.focus(); return; }
+      send.disabled = true; say("인증번호를 보내는 중…", true);
+      try {
+        await API.call({ action: "sms", phone: fmtPhone(f.phone.value) });
+        vf.phone = digits(f.phone.value); vf.token = "";
+        $("#qCodeRow").hidden = false; send.textContent = "인증번호 다시 받기";
+        say("카카오톡으로 인증번호를 보냈습니다. 10분 안에 입력해 주세요.", true); $("#qCode").focus();
+      } catch (err) { say(err.message && err.message !== "fail" ? err.message : `문자를 보내지 못했습니다. ${CFG.PHONE}로 전화 주세요.`); }
+      finally { send.disabled = false; }
+    });
+    $("#qCodeCheck").addEventListener("click", async () => {
+      const code = $("#qCode").value.trim();
+      if (!/^\d{6}$/.test(code)) { say("인증번호 6자리를 입력해 주세요."); $("#qCode").focus(); return; }
+      try {
+        const r = await API.call({ action: "verify", phone: fmtPhone(f.phone.value), code });
+        vf.token = r.token; vf.phone = digits(f.phone.value);
+        $("#qCodeRow").hidden = true; send.hidden = true; say("✓ 휴대폰 인증이 완료되었습니다.", true);
+      } catch (err) { say(err.message && err.message !== "fail" ? err.message : "인증하지 못했습니다. 다시 시도해 주세요."); }
+    });
+  }
+
   $("#quoteForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target, msg = $("#quoteMsg");
@@ -605,6 +637,7 @@
     if (f.website.value) return; // 자동 등록 차단
     if (!f.name.value.trim()) { msg.textContent = "이름을 입력해 주세요."; f.name.focus(); return; }
     if (!validPhone(f.phone.value)) { msg.textContent = "전화번호를 정확히 입력해 주세요. 전화번호가 있어야 견적이 접수됩니다."; f.phone.focus(); return; }
+    if (VERIFY && !(vf.token && vf.phone === digits(f.phone.value))) { msg.textContent = "휴대폰 인증을 먼저 해 주세요. 인증하셔야 견적 금액을 보실 수 있습니다."; $("#qSmsSend").focus(); return; }
     if (!f.address.value.trim()) { msg.textContent = "주소를 입력해 주세요."; f.address.focus(); return; }
     if (!f.agree.checked) { msg.textContent = "개인정보 수집·이용에 동의해 주셔야 접수됩니다."; f.agree.focus(); return; }
     const btn = $("#qSubmit"), label = btn.textContent;
@@ -624,7 +657,8 @@
       estNoVat: r ? r.est : "",
       pyeong: r ? r.tot : "",
       windows: state.wins ? winText(winsUsed()) : "",
-      edits: editsOf()
+      edits: editsOf(),
+      verifyToken: VERIFY ? vf.token : ""
     };
     try {
       const res = await API.create(item);

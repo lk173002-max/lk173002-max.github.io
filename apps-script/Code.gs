@@ -28,6 +28,8 @@ function doGet() { return out_({ ok: true, service: "공간창호 견적문의" 
 function doPost(e) {
   try {
     const p = JSON.parse(e.postData.contents);
+    if (p.action === "sms") return out_(smsSend_(p.phone));
+    if (p.action === "verify") return out_(smsVerify_(p.phone, p.code));
     if (p.action === "create") return out_(create_(p.item || {}));
     if (p.action === "list") return out_(list_(Number(p.page) || 1, Math.min(Number(p.size) || 10, 30)));
     if (p.action === "check") return out_(check_(p.name, p.phone));
@@ -44,6 +46,7 @@ function doPost(e) {
 function create_(it) {
   if (!/^01[016789]\d{7,8}$/.test(digits_(it.phone))) return { ok: false, error: "전화번호가 필요합니다" };
   if (!String(it.name || "").trim()) return { ok: false, error: "이름이 필요합니다" };
+  if (prop_("VERIFY_ON") === "1" && !tokenOk_(it.phone, it.verifyToken)) return { ok: false, error: "휴대폰 인증이 필요합니다" };
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     const sh = sheet_();
@@ -200,4 +203,75 @@ function admin_(pass, page) {
     const o = {}; HEAD.forEach((h, i) => { o[h] = r[i]; }); return o;
   });
   return { ok: true, total: all.length, page, size, items };
+}
+
+
+// ---------- 휴대폰 인증 (솔라피: 카카오 알림톡, 또는 문자) ----------
+// [프로젝트 설정 > 스크립트 속성]에 넣는 값 (코드나 홈페이지에는 적지 않습니다)
+//   SOLAPI_KEY, SOLAPI_SECRET : 솔라피에서 받은 API 키와 비밀 키
+//   KAKAO_PFID                : 솔라피에 연결한 카카오 채널 ID (넣으면 알림톡으로 보냄)
+//   KAKAO_TEMPLATE_ID         : 심사 통과한 인증번호 템플릿 ID (문구 안에 #{인증번호})
+//   SMS_FROM                  : (문자로 보낼 때만) 솔라피에 등록한 보내는 번호
+//   ※ 솔라피 문자 키는 고정 IP가 필요해서 구글 스크립트로는 못 보냅니다. 알림톡 키를 쓰세요.
+//   SMS_DAILY_MAX             : 하루 최대 발송 건수 (비우면 500건, 요금 폭탄 방지)
+// 규칙: 같은 번호는 하루 1번만 인증번호를 받습니다. 인증번호를 5번 틀리면 그날 1번만 더 받을 수 있습니다.
+//       인증번호는 10분 동안 유효합니다.
+//   VERIFY_ON                 : "1" 로 하면 인증 없는 견적 접수를 막습니다 (홈페이지 쪽 인증을 켠 뒤에 넣으세요)
+const prop_ = (k) => PropertiesService.getScriptProperties().getProperty(k);
+const today_ = () => Utilities.formatDate(new Date(), "Asia/Seoul", "yyyyMMdd");
+
+function smsSend_(phone) {
+  const d = digits_(phone);
+  if (!/^01[016789]\d{7,8}$/.test(d)) return { ok: false, error: "휴대폰 번호를 정확히 입력해 주세요" };
+  const key = prop_("SOLAPI_KEY"), secret = prop_("SOLAPI_SECRET"), from = digits_(prop_("SMS_FROM") || "");
+  const pfId = prop_("KAKAO_PFID"), tplId = prop_("KAKAO_TEMPLATE_ID");
+  if (!key || !secret || !((pfId && tplId) || from)) return { ok: false, error: "문자 인증이 아직 준비되지 않았습니다" };
+  const cache = CacheService.getScriptCache();
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties(), day = today_(), dayKey = "smsDay_" + day, phoneKey = "smsP_" + day + "_" + d;
+    if (!props.getProperty(dayKey)) props.getKeys().forEach((k) => { if (/^sms(Day|P)_/.test(k) && k.indexOf(day) < 0) props.deleteProperty(k); }); // 지난 날 기록 정리
+    const perPhone = Number(props.getProperty(phoneKey) || 0);
+    if (perPhone >= 2 || (perPhone === 1 && props.getProperty(phoneKey + "_lock") !== "1"))
+      return { ok: false, error: perPhone === 1 && cache.get("otp_" + d) ? "이미 보낸 인증번호를 입력해 주세요 (10분 동안 유효)" : "오늘은 이 번호로 인증번호를 더 받을 수 없습니다. 전화로 문의해 주세요" };
+    const sent = Number(props.getProperty(dayKey) || 0), max = Number(prop_("SMS_DAILY_MAX") || 500);
+    if (sent >= max) return { ok: false, error: "지금은 인증번호를 보낼 수 없습니다. 전화로 문의해 주세요" };
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const date = new Date().toISOString(), salt = Utilities.getUuid().replace(/-/g, "");
+    const sig = Utilities.computeHmacSha256Signature(date + salt, secret).map((b) => ("0" + (b & 255).toString(16)).slice(-2)).join("");
+    const res = UrlFetchApp.fetch("https://api.solapi.com/messages/v4/send", {
+      method: "post", contentType: "application/json", muteHttpExceptions: true,
+      headers: { Authorization: `HMAC-SHA256 apiKey=${key}, date=${date}, salt=${salt}, signature=${sig}` },
+      payload: JSON.stringify({ message: pfId && tplId
+        ? { to: d, kakaoOptions: { pfId, templateId: tplId, variables: { "#{인증번호}": code }, disableSms: true } }
+        : { to: d, from, text: `[공간창호] 인증번호 ${code} (10분 안에 입력해 주세요)` } })
+    });
+    if (res.getResponseCode() >= 300) { console.error("인증번호 발송 실패", res.getResponseCode(), res.getContentText()); return { ok: false, error: "인증번호를 보내지 못했습니다. 잠시 후 다시 시도하거나 전화로 문의해 주세요" }; }
+    props.setProperty(dayKey, String(sent + 1)); props.setProperty(phoneKey, String(perPhone + 1)); props.deleteProperty(phoneKey + "_lock");
+    cache.put("otp_" + d, code, 600); cache.remove("otpFail_" + d);
+    return { ok: true, last: perPhone + 1 >= 2 };
+  } finally { lock.releaseLock(); }
+}
+
+function smsVerify_(phone, code) {
+  const d = digits_(phone), cache = CacheService.getScriptCache();
+  const props = PropertiesService.getScriptProperties(), phoneKey = "smsP_" + today_() + "_" + d;
+  const again = () => Number(props.getProperty(phoneKey) || 0) < 2 ? "인증번호를 5번 틀렸습니다. 인증번호를 1번 더 받을 수 있습니다" : "인증번호를 여러 번 틀렸습니다. 오늘은 더 받을 수 없으니 전화로 문의해 주세요";
+  const want = cache.get("otp_" + d);
+  if (!want) return { ok: false, error: Number(props.getProperty(phoneKey) || 0) ? "인증 시간이 지났습니다. 전화로 문의해 주세요" : "인증번호를 먼저 받아 주세요" };
+  if (String(code || "").trim() !== want) {
+    const fails = Number(cache.get("otpFail_" + d) || 0) + 1;
+    if (fails >= 5) { cache.remove("otp_" + d); cache.remove("otpFail_" + d); props.setProperty(phoneKey + "_lock", "1"); return { ok: false, error: again(), resend: Number(props.getProperty(phoneKey) || 0) < 2 }; }
+    cache.put("otpFail_" + d, String(fails), 600);
+    return { ok: false, error: `인증번호가 맞지 않습니다 (${5 - fails}번 남음)` };
+  }
+  cache.remove("otp_" + d);
+  const token = Utilities.getUuid();
+  cache.put("tok_" + d, token, 1800);
+  return { ok: true, token };
+}
+
+function tokenOk_(phone, token) {
+  const t = CacheService.getScriptCache().get("tok_" + digits_(phone));
+  return !!t && t === String(token || "");
 }

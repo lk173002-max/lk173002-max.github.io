@@ -313,3 +313,9 @@ input:not([type=checkbox]):focus,textarea:focus{outline:none;border-color:var(--
 .no-data strong{display:block;font-size:24px;line-height:1.35;margin-bottom:6px;color:#c0392b}
 .no-data[hidden]{display:none}
 #qResEdit #qNoData{display:none}
+
+/* 휴대폰 문자 인증 */
+.verify{display:grid;gap:10px}
+.verify-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.verify-row .btn{min-height:48px;padding:0 22px}
+.verify [hidden],.verify[hidden]{display:none!important}
