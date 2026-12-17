@@ -7,12 +7,13 @@
 // data/apts.json 의 단지를 찾고, 전용면적(반올림)으로 평형을 맞춥니다. 이미 있는 다른 단지 자료는 그대로 둡니다.
 const fs = require("fs");
 const path = require("path");
+const { price, totalOf } = require("./price");
 
 const root = path.join(__dirname, "..");
 const apts = JSON.parse(fs.readFileSync(path.join(root, "data", "apts.json"), "utf8")).list;
 const outFile = path.join(root, "data", "estimates.json");
 const out = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, "utf8"))
-  : { unit: 14000, extra: [[500, 3000000], [null, 3500000]], div: 90000, vat: 0.1, apts: {} };
+  : { unit: 14000, extra: [[500, 3000000], [null, 3500000]], div: 90000, vat: 0.1, tiers: [[200, 26000], [400, 24000], [600, 23000], [null, 22000]], tierFrom: 300, apts: {} };
 
 const norm = (s) => String(s || "").replace(/\s/g, "").replace(/아파트$/, "");
 function parseCsv(text) {
@@ -54,12 +55,7 @@ for (const a of Object.values(out.apts)) for (const t of Object.values(a)) { del
 fs.writeFileSync(outFile, JSON.stringify(out, null, 1));
 
 // 검산
-const calc = (ws) => {
-  const tot = Math.round(ws.reduce((s, w) => s + (w.w * w.h) / out.div, 0) * 10) / 10;
-  const prod = tot * out.unit, add = tot >= out.extra[0][0] ? out.extra[1][1] : out.extra[0][1];
-  const est = Math.round(prod + add);
-  return { tot, est, vat: Math.round(est * (1 + out.vat)) };
-};
+const calc = (ws) => price(totalOf(ws, out), out);
 for (const [name, types] of Object.entries(out.apts))
   for (const [m2, t] of Object.entries(types)) {
     const r = calc(t.windows);

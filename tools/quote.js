@@ -6,16 +6,15 @@
 const E = require("../data/estimates.json");
 const LIST = require("../data/apts.json").list;
 const V = require("../data/verified.json");
+const { price, totalOf } = require("./price");
 const KCC_LESS = 300000; // js/app.js 와 같게 유지
 const up = (v) => Math.ceil(v / 10000) * 10000;
 const won = (n) => n.toLocaleString("ko-KR") + "원";
 const toPy = (m2) => Math.round(m2 * 0.4023);
 
 function calc(wins) {
-  const tot = Math.round(wins.reduce((s, w) => s + (w.w * w.h) / E.div, 0) * 10) / 10;
-  const add = tot >= E.extra[0][0] ? E.extra[1][1] : E.extra[0][1];
-  const est = Math.round(tot * E.unit + add);
-  return { tot, vat: up(Math.round(est * (1 + E.vat))), est: up(est) };
+  const { tot, est, vat } = price(totalOf(wins, E), E);
+  return { tot, vat: up(vat), est: up(est) };
 }
 const line = (r) => `샷시 ${r.tot}평(자) → LX하우시스 ${won(r.vat)} / KCC창호 ${won(Math.max(0, r.vat - KCC_LESS))} (부가세 포함, 미포함 ${won(r.est)})`;
 

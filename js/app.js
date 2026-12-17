@@ -384,8 +384,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261217a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261217a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261217b").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261217b").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -491,11 +491,22 @@
     if (own) return own.length ? { ...calcEst(own), own: true } : null;
     return state.wins ? calcEst(state.wins) : null;
   }
+  // 자평 300(tierFrom) 까지는 자 × 단가 + 부대비, 그보다 크면 구간 단가(tiers). tools/price.js 와 같은 식.
+  // 구간이 바뀌어도 앞 구간의 최고 금액보다 싸지지 않게 합니다.
+  function tierPrice(tot) {
+    let floor = 0;
+    for (const [max, rate] of EST.tiers) {
+      if (max === null || tot <= max) return Math.max(tot * rate, floor);
+      floor = Math.max(floor, max * rate);
+    }
+  }
   function calcEst(wins) {
     const tot = Math.round(wins.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
-    const add = tot >= EST.extra[0][0] ? EST.extra[1][1] : EST.extra[0][1];
-    const est = Math.round(tot * EST.unit + add);
-    return { tot, prod: Math.round(tot * EST.unit), add, est, vat: Math.round(est * (1 + EST.vat)) };
+    const big = !!EST.tiers && tot > EST.tierFrom;
+    const add = big ? 0 : tot >= EST.extra[0][0] ? EST.extra[1][1] : EST.extra[0][1];
+    const prod = Math.round(big ? tierPrice(tot) : tot * EST.unit);
+    const est = prod + add;
+    return { tot, prod, add, est, vat: Math.round(est * (1 + EST.vat)) };
   }
 
   $("#qToScope").addEventListener("click", async () => {
@@ -742,7 +753,7 @@
     const row = (k, v) => v === "" || v == null ? "" : `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     return `<dl class="admin-detail">
       ${row("샷시 자평", r.tot)}
-      ${r.base ? row("단지 기준가", won(r.base) + "원") + row("치수 수정 반영", (r.adj >= 0 ? "+" : "") + won(r.adj) + "원") : row("제품 금액", won(r.prod) + "원") + row("부대 비용", won(r.add) + "원")}
+      ${r.base ? row("단지 기준가", won(r.base) + "원") + row("치수 수정 반영", (r.adj >= 0 ? "+" : "") + won(r.adj) + "원") : row("제품 금액", won(r.prod) + "원") + row("부대 비용", r.add ? won(r.add) + "원" : "없음 (구간 단가)")}
       ${row("부가세 제외", won(r.est) + "원")}
       ${row("부가세 포함", won(r.vat) + "원")}
       ${row("치수 출처", state.est ? (state.est.src === "표준" ? "표준 추정치" : "실측·확인 치수") : state.base ? "단지 기준가" : "직접 입력")}
