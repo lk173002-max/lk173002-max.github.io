@@ -147,6 +147,9 @@
 .sns-ig{background:linear-gradient(120deg,#6a2fb0,#b7286a)}
 .sns-yt{background:#b3161c}
 .sns-nb{background:#067a3a}
+.sns-fb{background:#1558b8}
+.sns-tt{background:#15171c}
+.sns-th{background:#3d424b}
 @media (min-width:700px){.sns{grid-template-columns:repeat(3,1fr);gap:18px}}
 @media (prefers-reduced-motion:reduce){.sns-card{transition:none}.sns-card:hover{transform:none}}
 
