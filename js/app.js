@@ -401,8 +401,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261218a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261218a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261218c").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261218c").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -957,6 +957,31 @@
     }
   });
 
+  // ---------- 견적문의 옆 "직접 시공한 단지" (blog_cases.json 의 실제 시공사례만) ----------
+  function doneFeed(cases) {
+    const seen = new Set(), list = $("#doneList"), box = $("#doneBox"), btn = $("#donePause");
+    const rows = cases.filter((c) => {
+      const k = (c.region + c.complex).replace(/\s/g, "");
+      return c.complex && !seen.has(k) && seen.add(k);
+    }).slice(0, 30);
+    if (rows.length < 6) return;
+    list.innerHTML = rows.map((c) => `<li><a href="case.html?id=${esc(c.id)}"><img src="photos/blog/${esc(c.id)}/01.jpg" alt="" loading="lazy" width="48" height="48"><span><b>${esc(c.complex)}</b><small>${esc(c.region)}${c.brand ? ` · ${esc(c.brand)}` : ""}</small></span><i>시공 완료</i></a></li>`).join("");
+    box.hidden = false;
+    let paused = matchMedia("(prefers-reduced-motion: reduce)").matches, hold = false, seenNow = false;
+    const label = () => { btn.textContent = paused ? "움직이기" : "멈춤"; btn.setAttribute("aria-pressed", String(paused)); };
+    label();
+    btn.addEventListener("click", () => { paused = !paused; label(); });
+    ["pointerenter", "focusin"].forEach((e) => list.addEventListener(e, () => { hold = true; }));
+    ["pointerleave", "focusout"].forEach((e) => list.addEventListener(e, () => { hold = false; }));
+    new IntersectionObserver((es) => { seenNow = es[0].isIntersecting; }).observe(box);
+    setInterval(() => {
+      if (paused || hold || !seenNow || document.hidden) return;
+      const h = list.firstElementChild.offsetHeight;
+      list.style.transition = "transform .6s ease"; list.style.transform = `translateY(-${h}px)`;
+      setTimeout(() => { list.style.transition = "none"; list.append(list.firstElementChild); list.style.transform = "none"; }, 640);
+    }, 2800);
+  }
+
   // ---------- 시공사례 ----------
   fetch("data/blog_cases.json").then((r) => r.json()).then((cases) => {
     const box = $("#caseList");
@@ -967,5 +992,6 @@
         <b>${esc(c.title)}</b><span>${esc(c.region)} · 사진 ${c.n}장</span>
       </a>`).join("");
     $("#caseAll").textContent = `시공사례 전체 보기 (${cases.length}곳)`;
+    doneFeed(cases);
   }).catch(() => {});
 })();
