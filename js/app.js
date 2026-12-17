@@ -80,7 +80,7 @@
 
   // ---------- 견적 단계 화면 ----------
   const dlg = $("#quote");
-  const state = { step: 1, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null };
+  const state = { step: 2, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null };
   const history = [];
 
   function showStep(n, push = true) {
@@ -88,19 +88,21 @@
     state.step = n;
     $$(".step", dlg).forEach((s) => { s.hidden = Number(s.dataset.step) !== n; });
     $("#qBar").style.width = (n / 6) * 100 + "%";
-    $("#qBack").hidden = n === 1 || n === 6;
+    $("#qBack").hidden = n === 6;
     dlg.scrollTop = 0;
-    const focusEl = { 1: "#qSearch", 5: '#quoteForm input[name="name"]', 6: "#qResult" }[n];
+    const focusEl = { 5: '#quoteForm input[name="name"]', 6: "#qResult" }[n];
     // 화면 읽기 사용자가 위치를 잃지 않게: 정해진 칸이 없으면 새 단계의 제목으로 초점을 옮깁니다.
     const head = () => { const h = $$(`.step[data-step="${n}"] h3`, dlg).find((x) => x.offsetParent !== null); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
     setTimeout(() => (focusEl ? $(focusEl, dlg)?.focus() : head()), 60);
-    const no = { 1: 1, 2: 2, 4: 3, 5: 4, 6: 5 }[n];
+    const no = { 2: 2, 4: 3, 5: 4, 6: 5 }[n];
     if (no) $("#qStepSr").textContent = `전체 5단계 중 ${no}단계`;
   }
-  $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) showStep(p, false); });
+  // 평형 화면에서 '이전'을 누르면 창을 닫고 첫 화면 검색 목록으로 돌아갑니다.
+  $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) return showStep(p, false); dlg.close(); goSearch(); });
 
-  function openQuote(query = "") {
-    Object.assign(state, { admin: false, dimUnsure: false, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
+  // 첫 화면에서 단지를 고르면 여기서 견적 창이 열립니다. apt 가 없으면 주택·빌라·상가로 시작합니다.
+  function openQuote(apt) {
+    Object.assign(state, { step: 2, admin: false, dimUnsure: false, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
     history.length = 0;
     $$(".choices [aria-checked]", dlg).forEach((b) => b.setAttribute("aria-checked", "false"));
     $("#qToScope").disabled = true; $("#qToContact").disabled = true;
@@ -108,13 +110,10 @@
     $("#qPyeong").value = "";
     $("#qDimUnsure").checked = false;
     homeWinBox();
-    $("#qSearch").value = query;
-    renderResults(query);
-    showStep(1, false);
+    if (apt) pickApt(apt); else pickNoApt();
     if (!dlg.open) dlg.showModal();
   }
-  $$("[data-open-quote]").forEach((b) => b.addEventListener("click", () => openQuote()));
-  $("#heroSearch").addEventListener("submit", (e) => { e.preventDefault(); openQuote($("#heroQ").value.trim()); });
+  $$("[data-open-quote]").forEach((b) => b.addEventListener("click", () => goSearch()));
 
   $$("dialog").forEach((d) => {
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
@@ -157,55 +156,73 @@
   })();
   $$("[data-open-privacy]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $("#privacy").showModal(); }));
 
-  // 1단계: 검색
-  let searchTimer;
-  $("#qSearch").addEventListener("input", (e) => { clearTimeout(searchTimer); searchTimer = setTimeout(() => renderResults(e.target.value), 120); });
-  async function renderResults(q) {
-    const ul = $("#qResults");
-    if (norm(q).length < 2) { ul.innerHTML = ""; $("#qResultsSr").textContent = ""; return; }
-    await loadApts();
-    const list = searchApts(q);
-    if (!list.length) {
-      ul.innerHTML = `<li class="none">“${esc(q)}”으로 찾은 단지가 없습니다. 글자를 줄이거나 동 이름으로 찾아보세요. 없으면 아래 버튼으로 직접 입력할 수 있습니다.</li>`;
-      $("#qResultsSr").textContent = "찾은 단지가 없습니다.";
-      return;
-    }
-    ul.innerHTML = list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년 사용승인` : ""}${a.hh ? ` · ${a.hh.toLocaleString("ko-KR")}세대` : ""}</span></button></li>`).join("");
-    $$("button", ul).forEach((b) => b.addEventListener("click", () => pickApt(list[Number(b.dataset.i)])));
-    $("#qResultsSr").textContent = `단지 ${list.length}곳을 찾았습니다.`;
-    if (searchApts.total > list.length) ul.insertAdjacentHTML("beforeend", `<li class="none">같은 이름의 단지가 ${searchApts.total.toLocaleString("ko-KR")}곳 있어 ${list.length}곳만 보여 드립니다. 지역을 함께 적으면 더 좁혀집니다 (예: 고양 주공, 노원 상계주공).</li>`);
-  }
-
-  // 첫 화면 검색창: 글자를 치는 동안 단지 목록을 바로 보여 주고, 누르면 그 단지로 견적을 시작합니다.
-  (() => {
-    const inp = $("#heroQ"), box = $("#heroSuggest");
+  // 1단계: 단지 검색. 새 창을 띄우지 않고 첫 화면 검색창 바로 밑에 연관 단지를 보여 주고, 누르면 그 단지로 견적을 시작합니다.
+  const goSearch = (() => {
+    const find = $("#heroFind"), form = $("#heroSearch"), inp = $("#heroQ"), box = $("#heroSuggest"), sr = $("#heroSuggestSr"), hero = find.closest(".hero2");
+    const vv = window.visualViewport;
     let t, list = [];
-    const hide = () => { box.hidden = true; inp.setAttribute("aria-expanded", "false"); };
-    const show = async () => {
+    const NO_APT = `<li class="more"><button type="button" data-noapt>찾는 아파트가 없어요 (주택·빌라·상가)</button></li>`;
+    const note = (text) => `<li class="note">${text}</li>`;
+    const hide = () => { clearTimeout(t); box.hidden = true; hero.classList.remove("is-finding"); };
+    // 검색창을 화면 위쪽으로 올리고, 목록은 휴대폰 키보드나 아래 버튼에 가려지지 않는 높이까지만 보여 줍니다.
+    function place() {
+      const top = $(".top").offsetHeight + 10, seen = vv ? vv.height : innerHeight;
+      const bottom = seen - (innerHeight - seen > 120 ? 0 : $(".dock").offsetHeight) - 12;
+      let y = form.getBoundingClientRect().bottom + 8;
+      if (bottom - y < 300 || y < top) {
+        window.scrollBy({ top: form.getBoundingClientRect().top - top, behavior: "instant" });
+        y = form.getBoundingClientRect().bottom + 8;
+      }
+      box.style.maxHeight = Math.max(170, Math.min(440, bottom - y)) + "px";
+    }
+    function open(html, say) {
+      box.innerHTML = html; box.hidden = false; box.scrollTop = 0; sr.textContent = say;
+      hero.classList.add("is-finding"); place();
+    }
+    async function show(asked) {
+      clearTimeout(t);
       const q = inp.value;
-      if (norm(q).length < 2) return hide();
+      if (norm(q).length < 2) {
+        const say = "아파트 이름을 두 글자 이상 적어 주세요.";
+        return asked ? open(note(say) + NO_APT, say) : hide();
+      }
+      if (!APTS.length) open(note("단지를 찾는 중입니다…"), "단지를 찾는 중입니다.");
       await loadApts();
       if (inp.value !== q) return;
-      list = searchApts(q).slice(0, 6);
-      if (!list.length) return hide();
-      box.innerHTML = list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.addr)}</span></button></li>`).join("")
-        + (searchApts.total > list.length ? `<li class="more"><button type="button" data-all>${searchApts.total.toLocaleString("ko-KR")}곳 모두 보기</button></li>` : "");
-      box.hidden = false; inp.setAttribute("aria-expanded", "true");
-    };
+      list = searchApts(q);
+      const total = searchApts.total, n = total.toLocaleString("ko-KR");
+      if (!list.length) return open(note(`“${esc(q.trim())}”으로 찾은 단지가 없습니다. 글자를 줄이거나 동 이름으로 찾아보세요.`) + NO_APT, "찾은 단지가 없습니다.");
+      open(note(`<b>${n}곳</b>을 찾았습니다. 우리 아파트를 눌러 주세요.`)
+        + list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년` : ""}${a.hh ? ` · ${a.hh.toLocaleString("ko-KR")}세대` : ""}</span></button></li>`).join("")
+        + (total > list.length ? note(`${list.length}곳만 보여 드렸습니다. 지역을 함께 적으면 더 좁혀집니다 (예: 고양 주공).`) : "")
+        + NO_APT, `단지 ${n}곳을 찾았습니다.`);
+    }
     inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(show, 120); });
-    inp.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
-    box.addEventListener("mousedown", (e) => e.preventDefault());
+    inp.addEventListener("click", () => { if (box.hidden) show(); });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      // 휴대폰 키보드를 내려 목록을 넓게 보여 줍니다.
+      if (matchMedia("(pointer: coarse)").matches && norm(inp.value).length >= 2) inp.blur();
+      show(true);
+    });
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      const q = inp.value.trim();
       hide();
-      if (b.dataset.all != null) return openQuote(q);
-      const a = list[Number(b.dataset.i)];
-      openQuote(q);
-      pickApt(a);
+      openQuote(b.dataset.i ? list[Number(b.dataset.i)] : null);
     });
-    inp.addEventListener("blur", () => setTimeout(hide, 150));
+    // 방향키로 목록 이동, Esc 로 닫기, 바깥을 누르거나 다른 칸으로 넘어가면 닫기
+    find.addEventListener("keydown", (e) => {
+      if (e.isComposing || box.hidden) return;
+      if (e.key === "Escape") { hide(); inp.focus(); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const items = [inp, ...$$("button", box)], i = items.indexOf(document.activeElement);
+      const next = items[i + (e.key === "ArrowDown" ? 1 : -1)];
+      if (i >= 0 && next) { e.preventDefault(); next.focus(); }
+    });
+    ["pointerdown", "focusin"].forEach((ev) => document.addEventListener(ev, (e) => { if (!box.hidden && !find.contains(e.target)) hide(); }));
+    if (vv) vv.addEventListener("resize", () => { if (!box.hidden) place(); });
+    return () => { inp.focus({ preventScroll: true }); show(true); };
   })();
 
   // 2단계: 단지 확인 + 평형
@@ -384,8 +401,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261217b").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261217b").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261217c").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261217c").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -552,13 +569,13 @@
     } catch (e) { msg.textContent = e.message || "확인하지 못했습니다"; }
     finally { btn.disabled = false; }
   });
-  $("#qNoApt").addEventListener("click", () => {
+  function pickNoApt() {
     state.apt = null; state.noApt = true; state.size = null;
     $("#qAptCard").innerHTML = `<p class="nm">주택·빌라·상가 또는 목록에 없는 아파트</p><p class="age">주소를 적어 주시면 현장 확인 후 견적을 드립니다.</p>`;
     renderSizes(0);
     homeWinBox(); state.wins = null; state.est = null; state.base = null;
     showStep(2);
-  });
+  }
 
   // 3단계: 창 치수 확인·수정
   function renderWins() {
