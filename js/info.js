@@ -3,7 +3,7 @@
   var box = document.getElementById("infoList");
   if (!box) return;
   var more = document.getElementById("infoMore");
-  var PAGE = 4, items = [], shown = 0;
+  var PAGE = 6, items = [], shown = 0;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -33,22 +33,44 @@
     return btn;
   }
 
+  // 영상이 없는 글에 쓰는 작은 사진(직접 시공한 현장)
+  var PHOTOS = [[/라벨|유리|등급/, "224511467611/05"], [/결로|확장|발코니/, "224507725855/03"], [/시공해요|순서|철거/, "224510136768/05"], [/관리|AS/, "224507725855/02"]];
+  function photo(t) {
+    var m = PHOTOS.filter(function (x) { return x[0].test(t); })[0];
+    return "photos/blog/" + (m ? m[1] : "224501439841/03") + ".jpg";
+  }
+
+  // 블로그 목록처럼 작은 사진 + 제목 한 줄, 누르면 그 자리에서 열립니다.
   function card(it) {
-    var a = el("article", "info-card" + (it.yt ? "" : " text-only"));
-    if (it.yt) a.append(video(it, a));
-    var head = el("div", "info-head");
-    head.append(el("h3", "", it.title), el("p", "", it.intro));
-    var d = el("details", "info-more");
-    d.append(el("summary", "", "글로 보기"));
-    var ul = el("ul");
-    it.list.forEach(function (t) { ul.append(el("li", "", t)); });
-    d.append(ul);
-    it.sec.forEach(function (s) {
-      d.append(el("h4", "", s[0]));
-      s[1].forEach(function (t) { d.append(el("p", "", t)); });
+    var d = el("details", "info-item");
+    var s = el("summary");
+    var th = el("span", "info-thumb" + (it.yt ? " yt" : ""));
+    var img = el("img");
+    img.src = it.yt ? "https://i.ytimg.com/vi/" + it.yt + "/hqdefault.jpg" : photo(it.title);
+    img.alt = "";
+    img.loading = "lazy";
+    th.append(img);
+    if (it.yt) th.append(el("span", "info-tag", "영상"));
+    var tx = el("span", "info-tx");
+    tx.append(el("b", "", it.title.split(" | ")[0]), el("small", "", it.intro));
+    s.append(th, tx);
+    d.append(s);
+    d.addEventListener("toggle", function () {
+      if (!d.open || d.dataset.ready) return;
+      d.dataset.ready = "1";
+      var body = el("div", "info-body");
+      if (it.yt) body.append(video(it, body));
+      var t = el("div", "info-text"), ul = el("ul");
+      it.list.forEach(function (x) { ul.append(el("li", "", x)); });
+      t.append(ul);
+      it.sec.forEach(function (x) {
+        t.append(el("h4", "", x[0]));
+        x[1].forEach(function (y) { t.append(el("p", "", y)); });
+      });
+      body.append(t);
+      d.append(body);
     });
-    a.append(head, d);
-    return a;
+    return d;
   }
 
   function next() {

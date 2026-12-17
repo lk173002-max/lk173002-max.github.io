@@ -3,6 +3,7 @@
 // 치수를 생략하면 그 단지·평형의 실측 치수를 씁니다(없으면 오류).
 const fs = require("fs"), path = require("path");
 const E = require("../data/estimates.json"), LIST = require("../data/apts.json").list;
+const { price, totalOf } = require("./price");
 const PHONE = (fs.readFileSync(path.join(__dirname, "../js/config.js"), "utf8").match(/PHONE:\s*"([^"]+)"/) || [])[1];
 const KCC_LESS = 300000;
 const [out, ...rest] = process.argv.slice(2);
@@ -20,9 +21,7 @@ else {
   wins = sizes[k].windows;
 }
 if (wins.some((w) => !(w.w > 0 && w.h > 0))) { console.error("치수 형식: 2700x2300,1200x1200"); process.exit(1); }
-const tot = Math.round(wins.reduce((s, w) => s + (w.w * w.h) / E.div, 0) * 10) / 10;
-const add = tot >= E.extra[0][0] ? E.extra[1][1] : E.extra[0][1];
-const est = Math.round(tot * E.unit + add), vat = up(Math.round(est * (1 + E.vat)));
+const { tot, est, vat: rawVat } = price(totalOf(wins, E), E), vat = up(rawVat);
 const d = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, ".");
 const html = `<!doctype html><html lang="ko"><meta charset="utf-8"><style>
 body{font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#12212b;margin:48px;word-break:keep-all}

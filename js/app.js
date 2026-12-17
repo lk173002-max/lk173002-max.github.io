@@ -3,6 +3,11 @@
   const CFG = window.SITE_CONFIG || {};
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  // 관리자 메뉴는 손님에게 숨기고, 주소 끝에 #admin 을 붙여 열었을 때만 보입니다 (예: 공간창호.kr/#admin).
+  try {
+    if (location.hash === "#admin") { sessionStorage.setItem("gg_admin_show", "1"); window.history.replaceState(null, "", location.pathname + location.search); }
+    if (sessionStorage.getItem("gg_admin_show") || sessionStorage.getItem("gg_admin_ok")) document.documentElement.classList.add("is-admin");
+  } catch {}
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // ---------- 평형 구분 (K-apt 전용면적별 세대 구분 기준) ----------
@@ -69,12 +74,13 @@
       if (score >= 0) out.push([score, a]);
     }
     out.sort((x, y) => y[0] - x[0] || y[1].hh - x[1].hh);
+    searchApts.total = out.length;
     return out.slice(0, 30).map((x) => x[1]);
   }
 
   // ---------- 견적 단계 화면 ----------
   const dlg = $("#quote");
-  const state = { step: 1, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null };
+  const state = { step: 2, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null };
   const history = [];
 
   function showStep(n, push = true) {
@@ -82,32 +88,32 @@
     state.step = n;
     $$(".step", dlg).forEach((s) => { s.hidden = Number(s.dataset.step) !== n; });
     $("#qBar").style.width = (n / 6) * 100 + "%";
-    $("#qBack").hidden = n === 1 || n === 6;
+    $("#qBack").hidden = n === 6;
     dlg.scrollTop = 0;
-    const focusEl = { 1: "#qSearch", 5: '#quoteForm input[name="name"]', 6: "#qResult" }[n];
+    const focusEl = { 5: '#quoteForm input[name="name"]', 6: "#qResult" }[n];
     // 화면 읽기 사용자가 위치를 잃지 않게: 정해진 칸이 없으면 새 단계의 제목으로 초점을 옮깁니다.
     const head = () => { const h = $$(`.step[data-step="${n}"] h3`, dlg).find((x) => x.offsetParent !== null); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
     setTimeout(() => (focusEl ? $(focusEl, dlg)?.focus() : head()), 60);
-    const no = { 1: 1, 2: 2, 4: 3, 5: 4, 6: 5 }[n];
+    const no = { 2: 2, 4: 3, 5: 4, 6: 5 }[n];
     if (no) $("#qStepSr").textContent = `전체 5단계 중 ${no}단계`;
   }
-  $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) showStep(p, false); });
+  // 평형 화면에서 '이전'을 누르면 창을 닫고 첫 화면 검색 목록으로 돌아갑니다.
+  $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) return showStep(p, false); dlg.close(); goSearch(); });
 
-  function openQuote(query = "") {
-    Object.assign(state, { admin: false, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
+  // 첫 화면에서 단지를 고르면 여기서 견적 창이 열립니다. apt 가 없으면 주택·빌라·상가로 시작합니다.
+  function openQuote(apt) {
+    Object.assign(state, { step: 2, admin: false, dimUnsure: false, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
     history.length = 0;
     $$(".choices [aria-checked]", dlg).forEach((b) => b.setAttribute("aria-checked", "false"));
     $("#qToScope").disabled = true; $("#qToContact").disabled = true;
     $("#quoteForm").reset(); $("#quoteMsg").textContent = "";
     $("#qPyeong").value = "";
+    $("#qDimUnsure").checked = false;
     homeWinBox();
-    $("#qSearch").value = query;
-    renderResults(query);
-    showStep(1, false);
+    if (apt) pickApt(apt); else pickNoApt();
     if (!dlg.open) dlg.showModal();
   }
-  $$("[data-open-quote]").forEach((b) => b.addEventListener("click", () => openQuote()));
-  $("#heroSearch").addEventListener("submit", (e) => { e.preventDefault(); openQuote($("#heroQ").value.trim()); });
+  $$("[data-open-quote]").forEach((b) => b.addEventListener("click", () => goSearch()));
 
   $$("dialog").forEach((d) => {
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
@@ -150,23 +156,74 @@
   })();
   $$("[data-open-privacy]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); $("#privacy").showModal(); }));
 
-  // 1단계: 검색
-  let searchTimer;
-  $("#qSearch").addEventListener("input", (e) => { clearTimeout(searchTimer); searchTimer = setTimeout(() => renderResults(e.target.value), 120); });
-  async function renderResults(q) {
-    const ul = $("#qResults");
-    if (norm(q).length < 2) { ul.innerHTML = ""; $("#qResultsSr").textContent = ""; return; }
-    await loadApts();
-    const list = searchApts(q);
-    if (!list.length) {
-      ul.innerHTML = `<li class="none">“${esc(q)}”으로 찾은 단지가 없습니다. 글자를 줄이거나 동 이름으로 찾아보세요. 없으면 아래 버튼으로 직접 입력할 수 있습니다.</li>`;
-      $("#qResultsSr").textContent = "찾은 단지가 없습니다.";
-      return;
+  // 1단계: 단지 검색. 새 창을 띄우지 않고 첫 화면 검색창 바로 밑에 연관 단지를 보여 주고, 누르면 그 단지로 견적을 시작합니다.
+  const goSearch = (() => {
+    const find = $("#heroFind"), form = $("#heroSearch"), inp = $("#heroQ"), box = $("#heroSuggest"), sr = $("#heroSuggestSr"), hero = find.closest(".hero2");
+    const vv = window.visualViewport;
+    let t, list = [];
+    const NO_APT = `<li class="more"><button type="button" data-noapt>찾는 아파트가 없어요 (주택·빌라·상가)</button></li>`;
+    const note = (text) => `<li class="note">${text}</li>`;
+    const hide = () => { clearTimeout(t); box.hidden = true; hero.classList.remove("is-finding"); };
+    // 검색창을 화면 위쪽으로 올리고, 목록은 휴대폰 키보드나 아래 버튼에 가려지지 않는 높이까지만 보여 줍니다.
+    function place() {
+      const top = $(".top").offsetHeight + 10, seen = vv ? vv.height : innerHeight;
+      const bottom = seen - (innerHeight - seen > 120 ? 0 : $(".dock").offsetHeight) - 12;
+      let y = form.getBoundingClientRect().bottom + 8;
+      if (bottom - y < 300 || y < top) {
+        window.scrollBy({ top: form.getBoundingClientRect().top - top, behavior: "instant" });
+        y = form.getBoundingClientRect().bottom + 8;
+      }
+      box.style.maxHeight = Math.max(170, Math.min(440, bottom - y)) + "px";
     }
-    ul.innerHTML = list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년 사용승인` : ""}${a.hh ? ` · ${a.hh.toLocaleString("ko-KR")}세대` : ""}</span></button></li>`).join("");
-    $$("button", ul).forEach((b) => b.addEventListener("click", () => pickApt(list[Number(b.dataset.i)])));
-    $("#qResultsSr").textContent = `단지 ${list.length}곳을 찾았습니다.`;
-  }
+    function open(html, say) {
+      box.innerHTML = html; box.hidden = false; box.scrollTop = 0; sr.textContent = say;
+      hero.classList.add("is-finding"); place();
+    }
+    async function show(asked) {
+      clearTimeout(t);
+      const q = inp.value;
+      if (norm(q).length < 2) {
+        const say = "아파트 이름을 두 글자 이상 적어 주세요.";
+        return asked ? open(note(say) + NO_APT, say) : hide();
+      }
+      if (!APTS.length) open(note("단지를 찾는 중입니다…"), "단지를 찾는 중입니다.");
+      await loadApts();
+      if (inp.value !== q) return;
+      list = searchApts(q);
+      const total = searchApts.total, n = total.toLocaleString("ko-KR");
+      if (!list.length) return open(note(`“${esc(q.trim())}”으로 찾은 단지가 없습니다. 글자를 줄이거나 동 이름으로 찾아보세요.`) + NO_APT, "찾은 단지가 없습니다.");
+      open(note(`<b>${n}곳</b>을 찾았습니다. 우리 아파트를 눌러 주세요.`)
+        + list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년` : ""}${a.hh ? ` · ${a.hh.toLocaleString("ko-KR")}세대` : ""}</span></button></li>`).join("")
+        + (total > list.length ? note(`${list.length}곳만 보여 드렸습니다. 지역을 함께 적으면 더 좁혀집니다 (예: 고양 주공).`) : "")
+        + NO_APT, `단지 ${n}곳을 찾았습니다.`);
+    }
+    inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(show, 120); });
+    inp.addEventListener("click", () => { if (box.hidden) show(); });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      // 휴대폰 키보드를 내려 목록을 넓게 보여 줍니다.
+      if (matchMedia("(pointer: coarse)").matches && norm(inp.value).length >= 2) inp.blur();
+      show(true);
+    });
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      hide();
+      openQuote(b.dataset.i ? list[Number(b.dataset.i)] : null);
+    });
+    // 방향키로 목록 이동, Esc 로 닫기, 바깥을 누르거나 다른 칸으로 넘어가면 닫기
+    find.addEventListener("keydown", (e) => {
+      if (e.isComposing || box.hidden) return;
+      if (e.key === "Escape") { hide(); inp.focus(); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const items = [inp, ...$$("button", box)], i = items.indexOf(document.activeElement);
+      const next = items[i + (e.key === "ArrowDown" ? 1 : -1)];
+      if (i >= 0 && next) { e.preventDefault(); next.focus(); }
+    });
+    ["pointerdown", "focusin"].forEach((ev) => document.addEventListener(ev, (e) => { if (!box.hidden && !find.contains(e.target)) hide(); }));
+    if (vv) vv.addEventListener("resize", () => { if (!box.hidden) place(); });
+    return () => { inp.focus({ preventScroll: true }); show(true); };
+  })();
 
   // 2단계: 단지 확인 + 평형
   function ageText(year) {
@@ -344,8 +401,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261216a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261216a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261218c").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261218c").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -451,16 +508,27 @@
     if (own) return own.length ? { ...calcEst(own), own: true } : null;
     return state.wins ? calcEst(state.wins) : null;
   }
+  // 자평 300(tierFrom) 까지는 자 × 단가 + 부대비, 그보다 크면 구간 단가(tiers). tools/price.js 와 같은 식.
+  // 구간이 바뀌어도 앞 구간의 최고 금액보다 싸지지 않게 합니다.
+  function tierPrice(tot) {
+    let floor = 0;
+    for (const [max, rate] of EST.tiers) {
+      if (max === null || tot <= max) return Math.max(tot * rate, floor);
+      floor = Math.max(floor, max * rate);
+    }
+  }
   function calcEst(wins) {
     const tot = Math.round(wins.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
-    const add = tot >= EST.extra[0][0] ? EST.extra[1][1] : EST.extra[0][1];
-    const est = Math.round(tot * EST.unit + add);
-    return { tot, prod: Math.round(tot * EST.unit), add, est, vat: Math.round(est * (1 + EST.vat)) };
+    const big = !!EST.tiers && tot > EST.tierFrom;
+    const add = big ? 0 : tot >= EST.extra[0][0] ? EST.extra[1][1] : EST.extra[0][1];
+    const prod = Math.round(big ? tierPrice(tot) : tot * EST.unit);
+    const est = prod + add;
+    return { tot, prod, add, est, vat: Math.round(est * (1 + EST.vat)) };
   }
 
   $("#qToScope").addEventListener("click", async () => {
     await estReady;
-    if (state.wins && !checkWins($("#qWinMsg"))) return;
+    if (state.wins && !state.dimUnsure && !checkWins($("#qWinMsg"))) return;
     prepareWhen(!!(winsUsed().length || state.base));
     showStep(4);
   });
@@ -501,13 +569,13 @@
     } catch (e) { msg.textContent = e.message || "확인하지 못했습니다"; }
     finally { btn.disabled = false; }
   });
-  $("#qNoApt").addEventListener("click", () => {
+  function pickNoApt() {
     state.apt = null; state.noApt = true; state.size = null;
     $("#qAptCard").innerHTML = `<p class="nm">주택·빌라·상가 또는 목록에 없는 아파트</p><p class="age">주소를 적어 주시면 현장 확인 후 견적을 드립니다.</p>`;
     renderSizes(0);
     homeWinBox(); state.wins = null; state.est = null; state.base = null;
     showStep(2);
-  });
+  }
 
   // 3단계: 창 치수 확인·수정
   function renderWins() {
@@ -532,7 +600,8 @@
     const list = state.est ? state.wins : filled().filter((w) => w.w > 0 && w.h > 0);
     const n = list.length;
     const tot = Math.round(list.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
-    $("#qWinTotal").textContent = n ? `바깥 창 ${n}개 · 샷시 ${tot}평` : "";
+    // 손님에게는 창 개수만 보여 드립니다 (샷시 자평 합계는 관리자 화면에만).
+    $("#qWinTotal").textContent = n ? `바깥 창 ${n}개${state.admin ? ` · 샷시 ${tot}자` : ""}` : "";
     if (state.step === 6 && n) { renderPrice(); $("#qResSave").disabled = false; $("#qResSaveMsg").textContent = ""; }
   }
   $("#qWins").addEventListener("input", (e) => {
@@ -574,8 +643,14 @@
     sync();
   });
   const scopeReady = () => { $("#qToContact").disabled = !(state.scope && state.when); };
-  radioGroup($("#qScope"), (v) => { state.scope = v; scopeReady(); });
-  radioGroup($("#qWhen"), (v) => { state.when = v; scopeReady(); });
+  // 고를 것을 다 고르면 잠깐 뒤 다음 단계로 넘어갑니다 (다음 버튼도 그대로 둡니다).
+  const autoNext = () => setTimeout(() => { if (state.step === 4 && !$("#qToContact").disabled) $("#qToContact").click(); }, 350);
+  radioGroup($("#qScope"), (v) => { state.scope = v; scopeReady(); autoNext(); });
+  radioGroup($("#qWhen"), (v) => { state.when = v; scopeReady(); autoNext(); });
+  $("#qDimUnsure").addEventListener("change", (e) => {
+    state.dimUnsure = e.target.checked;
+    if (state.dimUnsure) { $("#qWinMore").open = false; $("#qWinMsg").textContent = ""; }
+  });
   $("#qToContact").addEventListener("click", () => {
     const sizeLine = state.size + ($("#qPyeong").value.trim() ? ` (${$("#qPyeong").value.trim()})` : "");
     $("#qSummary").innerHTML = `<b>${esc(state.apt ? state.apt.name : "단지 직접 입력")}</b>
@@ -652,7 +727,7 @@
       size: state.size + ($("#qPyeong").value.trim() ? ` (${$("#qPyeong").value.trim()})` : ""),
       scope: state.scope,
       when: state.when,
-      memo: f.memo.value.trim(),
+      memo: [state.dimUnsure ? "창 치수는 실측 때 확인 희망" : "", f.memo.value.trim()].filter(Boolean).join(" / "),
       estVat: r ? r.vat : "",
       estNoVat: r ? r.est : "",
       pyeong: r ? r.tot : "",
@@ -679,8 +754,8 @@
   const kccOf = (vat) => Math.max(0, vat - KCC_LESS);
   function priceHtml(r) {
     return `
-        <div class="res-brand"><span>LX하우시스 뷰프레임</span><p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p></div>
-        <div class="res-brand"><span>KCC창호</span><p class="res-big">${won(kccOf(r.vat))}원<small>부가세 포함</small></p></div>`;
+        <div class="res-brand"><span>LX하우시스 · 대리점 제작창</span><p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p></div>
+        <div class="res-brand"><span>KCC창호 · 대리점 제작창</span><p class="res-big">${won(kccOf(r.vat))}원<small>부가세 포함</small></p></div>`;
   }
   function renderPrice() {
     const r = quote();
@@ -695,7 +770,7 @@
     const row = (k, v) => v === "" || v == null ? "" : `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     return `<dl class="admin-detail">
       ${row("샷시 자평", r.tot)}
-      ${r.base ? row("단지 기준가", won(r.base) + "원") + row("치수 수정 반영", (r.adj >= 0 ? "+" : "") + won(r.adj) + "원") : row("제품 금액", won(r.prod) + "원") + row("부대 비용", won(r.add) + "원")}
+      ${r.base ? row("단지 기준가", won(r.base) + "원") + row("치수 수정 반영", (r.adj >= 0 ? "+" : "") + won(r.adj) + "원") : row("제품 금액", won(r.prod) + "원") + row("부대 비용", r.add ? won(r.add) + "원" : "없음 (구간 단가)")}
       ${row("부가세 제외", won(r.est) + "원")}
       ${row("부가세 포함", won(r.vat) + "원")}
       ${row("치수 출처", state.est ? (state.est.src === "표준" ? "표준 추정치" : "실측·확인 치수") : state.base ? "단지 기준가" : "직접 입력")}
@@ -725,6 +800,7 @@
     // 창 치수가 있으면 결과 화면 아래로 옮겨 와서 계속 고칠 수 있게 합니다.
     if (state.wins) {
       $("#qResEditSlot").append($("#qWinBox"));
+      $("#qWinMore").open = true;
       $("#qWinBox").hidden = false;
       $("#qResEdit").hidden = false;
       $("#qResSave").disabled = true;
@@ -845,7 +921,8 @@
     </div>`;
   async function loadBoard(page = 1) {
     const box = $("#boardList"), pager = $("#boardPager");
-    box.innerHTML = `<div class="b-empty">문의 목록을 불러오는 중입니다.</div>`;
+    // 불러오는 동안 글 대신 빈 줄 모양만 보여 줍니다.
+    if (!box.children.length || box.querySelector(".b-empty")) box.innerHTML = `<div class="b-skel" aria-label="문의 목록을 불러오는 중"><i></i><i></i><i></i></div>`;
     try {
       const j = await API.list(page);
       if (!j.items.length) {
@@ -880,6 +957,31 @@
     }
   });
 
+  // ---------- 견적문의 옆 "직접 시공한 단지" (blog_cases.json 의 실제 시공사례만) ----------
+  function doneFeed(cases) {
+    const seen = new Set(), list = $("#doneList"), box = $("#doneBox"), btn = $("#donePause");
+    const rows = cases.filter((c) => {
+      const k = (c.region + c.complex).replace(/\s/g, "");
+      return c.complex && !seen.has(k) && seen.add(k);
+    }).slice(0, 30);
+    if (rows.length < 6) return;
+    list.innerHTML = rows.map((c) => `<li><a href="case.html?id=${esc(c.id)}"><img src="photos/blog/${esc(c.id)}/01.jpg" alt="" loading="lazy" width="48" height="48"><span><b>${esc(c.complex)}</b><small>${esc(c.region)}${c.brand ? ` · ${esc(c.brand)}` : ""}</small></span><i>시공 완료</i></a></li>`).join("");
+    box.hidden = false;
+    let paused = matchMedia("(prefers-reduced-motion: reduce)").matches, hold = false, seenNow = false;
+    const label = () => { btn.textContent = paused ? "움직이기" : "멈춤"; btn.setAttribute("aria-pressed", String(paused)); };
+    label();
+    btn.addEventListener("click", () => { paused = !paused; label(); });
+    ["pointerenter", "focusin"].forEach((e) => list.addEventListener(e, () => { hold = true; }));
+    ["pointerleave", "focusout"].forEach((e) => list.addEventListener(e, () => { hold = false; }));
+    new IntersectionObserver((es) => { seenNow = es[0].isIntersecting; }).observe(box);
+    setInterval(() => {
+      if (paused || hold || !seenNow || document.hidden) return;
+      const h = list.firstElementChild.offsetHeight;
+      list.style.transition = "transform .6s ease"; list.style.transform = `translateY(-${h}px)`;
+      setTimeout(() => { list.style.transition = "none"; list.append(list.firstElementChild); list.style.transform = "none"; }, 640);
+    }, 2800);
+  }
+
   // ---------- 시공사례 ----------
   fetch("data/blog_cases.json").then((r) => r.json()).then((cases) => {
     const box = $("#caseList");
@@ -890,5 +992,6 @@
         <b>${esc(c.title)}</b><span>${esc(c.region)} · 사진 ${c.n}장</span>
       </a>`).join("");
     $("#caseAll").textContent = `시공사례 전체 보기 (${cases.length}곳)`;
+    doneFeed(cases);
   }).catch(() => {});
 })();
