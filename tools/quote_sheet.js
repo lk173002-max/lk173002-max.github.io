@@ -5,7 +5,6 @@ const fs = require("fs"), path = require("path");
 const E = require("../data/estimates.json"), LIST = require("../data/apts.json").list;
 const { price, totalOf } = require("./price");
 const PHONE = (fs.readFileSync(path.join(__dirname, "../js/config.js"), "utf8").match(/PHONE:\s*"([^"]+)"/) || [])[1];
-const KCC_LESS = 300000;
 const [out, ...rest] = process.argv.slice(2);
 const opt = {}; for (let i = 0; i < rest.length; i += 2) opt[rest[i].replace(/^--/, "")] = rest[i + 1];
 if (!out || !out.endsWith(".pdf") || !opt.apt) { console.error('사용: node tools/quote_sheet.js 견적서.pdf --apt "단지명" --py 34 [--wins 2700x2300,...] [--name 이름] [--memo 메모]'); process.exit(1); }
@@ -32,8 +31,7 @@ td.n{text-align:right}.big{display:flex;gap:16px}.box{flex:1;border:2px solid #0
 </style><h1>샷시 교체 견적서</h1><p class="sub">${esc(opt.apt)} ${esc(opt.py ? opt.py + "평" : "")}${opt.name ? " · " + esc(opt.name) + " 고객님" : ""} · ${d}</p>
 <table><tr><th>위치</th><th>가로(mm)</th><th>세로(mm)</th></tr>${wins.map((w) => `<tr><td>${esc(w.pos || "")}${w.kind ? " (" + esc(w.kind) + ")" : ""}</td><td>${w.w}</td><td>${w.h}</td></tr>`).join("")}
 <tr><td><b>합계</b></td><td colspan="2"><b>샷시 ${tot}평(자)</b></td></tr></table>
-<div class="big"><div class="box">LX하우시스 뷰프레임<b>${won(vat)}</b>부가세 포함 (미포함 ${won(up(est))})</div>
-<div class="box">KCC창호<b>${won(Math.max(0, vat - KCC_LESS))}</b>부가세 포함</div></div>
+<div class="big"><div class="box">LX하우시스 뷰프레임<b>${won(vat)}</b>부가세 포함 (미포함 ${won(up(est))})</div></div>
 <p class="note">${opt.memo ? esc(opt.memo) + "<br>" : ""}· 위 금액은 치수 기준 견적이며, 무료 실측 후 확정됩니다.<br>· 장비, 확장, 15층 이상 및 최상층 등 현장 상황에 따라 견적은 변동될 수 있습니다. 참고만 해 주세요.<br>· 시공은 하루에 끝나며(원데이 시공), AS는 2년입니다.</p>
 <footer>공간창호 · ${PHONE} · 공간창호.kr</footer></html>`;
 (async () => {
@@ -41,5 +39,5 @@ td.n{text-align:right}.big{display:flex;gap:16px}.box{flex:1;border:2px solid #0
   const b = await chromium.launch(), p = await b.newPage();
   await p.setContent(html); await p.pdf({ path: out, format: "A4", printBackground: true });
   await b.close();
-  console.log(`${out} 저장 — LX ${won(vat)} / KCC ${won(Math.max(0, vat - KCC_LESS))} (부가세 포함), 샷시 ${tot}평(자)`);
+  console.log(`${out} 저장 — LX하우시스 ${won(vat)} (부가세 포함), 샷시 ${tot}평(자)`);
 })();
