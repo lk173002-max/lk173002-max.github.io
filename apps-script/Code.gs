@@ -86,6 +86,9 @@ function check_(name, phone) {
   return { ok: true, items };
 }
 
+// 외부 서비스(솔라피) 연결 권한을 허용할 때 한 번 실행합니다.
+function authorize() { UrlFetchApp.fetch("https://api.solapi.com", { muteHttpExceptions: true }); }
+
 // 처음 한 번 실행해서 권한을 허용하고 '견적문의' 시트를 만듭니다.
 function setup() {
   sheet_();
