@@ -401,8 +401,8 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261218l").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261218l").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261218m").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261218m").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -749,13 +749,10 @@
   });
 
   // 6단계: 견적 결과 + 창 치수 수정(금액 바로 다시 계산) + 전화 상담 희망
-  // 손님에게는 계산 내역 없이 두 브랜드 가격만 보여 줍니다. KCC창호는 LX보다 30만원 낮게 안내합니다.
-  const KCC_LESS = 300000;
-  const kccOf = (vat) => Math.max(0, vat - KCC_LESS);
+  // 손님에게는 계산 내역 없이 LX하우시스 가격만 보여 줍니다.
   function priceHtml(r) {
     return `
-        <div class="res-brand"><span>LX하우시스 · 대리점 제작창</span><p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p></div>
-        <div class="res-brand"><span>KCC창호 · 대리점 제작창</span><p class="res-big">${won(kccOf(r.vat))}원<small>부가세 포함</small></p></div>`;
+        <div class="res-brand"><span>LX하우시스 · 대리점 제작창</span><p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p></div>`;
   }
   function renderPrice() {
     const r = quote();
@@ -853,7 +850,7 @@
     try {
       await API.update(state.no, state.phone, { estVat: r.vat, estNoVat: r.est, pyeong: r.tot, windows: winText(winsUsed()), edits: editsOf(), scope: `바깥 창 ${winsUsed().length}개 (${state.est ? (state.est.src === "표준" ? "표준 추정치" : "치수 확인") : "직접 입력"})` });
       msg.className = "form-msg ok";
-      msg.textContent = `고친 치수로 저장했습니다. LX하우시스 ${won(r.vat)}원 · KCC창호 ${won(kccOf(r.vat))}원 (부가세 포함)`;
+      msg.textContent = `고친 치수로 저장했습니다. LX하우시스 ${won(r.vat)}원 (부가세 포함)`;
     } catch {
       msg.textContent = `저장하지 못했습니다. ${CFG.PHONE}로 연락 주셔도 됩니다.`;
       btn.disabled = false;
