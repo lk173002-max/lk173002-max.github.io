@@ -29,3 +29,7 @@
 - 전화번호·링크·가격은 댓글·신청 문구에 넣지 않는다. 손님 개인정보는 어디에도 쓰지 않는다.
 - 크롬(노트북)이 꺼져 있으면 그 시간은 건너뛴다. 밀린 것을 한꺼번에 몰아서 하지 않는다.
 - naver_engagement_limited 등 멈춤 신호가 나오면 그 자리에서 멈춘다.
+
+## 이미 서로이웃 신청한 블로그 (2026-12-18까지, 다시 신청 금지)
+yjp3551, moonchail82, artdirectoreden, roa0975, bbdd85, bawo3395, griye, gogu1105, daenji_1(결과 모름), home_hq(차단), k2tile, dnfladl91, nmonths, skhsmy, mizyun, kyungw1010, jubu4dan, haezzi825, zipsurimento, kimnak77, ckhomerepair, mcleanhome80, tuk_tak_2, howlin_xo, dbswkdrms89, jjaadooooo, jungpihome, pigworld00, zulnun_js, yn1003-, bubuallcare, ksilksil, goldenhandswallpaper, kjmjy0724, nemo_tile, sjl9429, topinterior__(시간초과·결과 모름), aidaddy50(시간초과·결과 모름)
+※ 블로그관리 세션은 SNS 관리 세션으로 합쳐 예약(10:13/14:13/20:13)을 껐습니다. 이어서 할 때 위 목록은 건너뜁니다.
