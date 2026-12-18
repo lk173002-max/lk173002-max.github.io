@@ -21,7 +21,7 @@ const next = (() => {
 })();
 
 let changed = 0;
-for (const f of ["index.html", "js/app.js"]) {
+for (const f of ["index.html", "js/app.js", ...fs.readdirSync(ROOT).filter((n) => n.endsWith(".html") && n !== "index.html")]) {
   const s = rd(f), t = s.split("?v=" + cur).join("?v=" + next);
   changed += s.split("?v=" + cur).length - 1;
   if (s !== t) wr(f, t);
