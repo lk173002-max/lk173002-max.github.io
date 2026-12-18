@@ -211,3 +211,12 @@
 .built li i{font-style:normal;font-size:13px;font-weight:700;color:var(--teal-d)}
 .built-all{display:block;padding:14px 16px;border-top:1px solid var(--line);text-align:center;font-weight:700;color:var(--teal-d);text-decoration:none}
 @media (min-width:900px){.board-cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.board-cols .b-row{grid-template-columns:1fr auto}.built-view{height:476px}}
+
+/* 자주 묻는 질문 */
+.faq{display:grid;gap:10px;margin-top:22px}
+.faq details{background:#fff;border:1px solid var(--line,#e3e8eb);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:800;font-size:17px;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--ink-2,#55666e);border-bottom:2px solid var(--ink-2,#55666e);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.faq details p{margin:0 0 18px;color:var(--ink-2,#55666e);font-size:16px;line-height:1.7}
