@@ -28,10 +28,10 @@
 <meta property="og:title" content="아파트 샷시 견적·창호 교체 비용 바로 확인 | 공간창호">
 <meta property="og:description" content="우리 아파트 이름만 입력하면 견적 상담을 받을 수 있습니다. 전국 시공 · 원데이 시공 · AS 2년">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261219a">
-<link rel="stylesheet" href="css/pro.css?v=20261219a">
-<link rel="stylesheet" href="css/cases.css?v=20261219a">
-<link rel="stylesheet" href="css/bright.css?v=20261219a">
+<link rel="stylesheet" href="css/style.css?v=20261219b">
+<link rel="stylesheet" href="css/pro.css?v=20261219b">
+<link rel="stylesheet" href="css/cases.css?v=20261219b">
+<link rel="stylesheet" href="css/bright.css?v=20261219b">
 </head>
 <body>
 
@@ -386,6 +386,19 @@
         <label class="unsure"><input type="checkbox" id="qDimUnsure"> 창 치수는 잘 모르겠어요 (실측 때 확인할게요)</label>
         <p class="form-msg" id="qWinMsg" role="alert"></p>
       </div>
+      <div class="range-box" id="qRange" hidden>
+        <h3 class="mt">어디까지 바꾸실 건가요?</h3>
+        <div class="choices range-pick" id="qRangePick" role="radiogroup" aria-label="교체 범위">
+          <button type="button" role="radio" aria-checked="true" data-r="out">외부창만<small>발코니 바깥 창</small></button>
+          <button type="button" role="radio" aria-checked="false" data-r="all">전체<small>외부창 + 내부창</small></button>
+          <button type="button" role="radio" aria-checked="false" data-r="part">부분만<small>바꿀 창만 고르기</small></button>
+        </div>
+        <div class="inner-list" id="qInner" hidden>
+          <p class="step-sub" id="qInnerSub"></p>
+          <label class="inner-row inner-out"><input type="checkbox" id="qOuterOn" checked> <span>외부창 (발코니 바깥 창)</span></label>
+          <div id="qInnerRows"></div>
+        </div>
+      </div>
       <label class="inline-field">정확한 평수를 아시면 적어 주세요 (선택)
         <input id="qPyeong" inputmode="decimal" placeholder="예) 34">
       </label>
@@ -504,9 +517,9 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=20261219a"></script>
-<script src="js/app.js?v=20261219a"></script>
-<script src="js/info.js?v=20261219a"></script>
+<script src="js/config.js?v=20261219b"></script>
+<script src="js/app.js?v=20261219b"></script>
+<script src="js/info.js?v=20261219b"></script>
 <script>
 (function(){var els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});

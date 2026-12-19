@@ -245,3 +245,19 @@
 .lx-name b{font-weight:800}
 .lx-text{margin:0;flex:1 1 320px;font-size:16px;line-height:1.55;color:#3a4a55;word-break:keep-all}
 @media (max-width:600px){.lx-strip-in{padding-top:16px;padding-bottom:16px}.lx-name{font-size:18px}.lx-text{font-size:15px}}
+
+/* 교체 범위 (외부창만 / 전체 / 부분) */
+.range-pick{grid-template-columns:repeat(3,1fr)}
+.range-pick button{min-height:64px}
+.inner-list{margin-top:12px;border:1px solid var(--line,#d8e0e4);border-radius:10px;padding:12px 14px;background:#fff}
+.inner-list .step-sub{margin:0 0 8px}
+.inner-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid var(--line,#d8e0e4);font-size:16px;color:var(--ink,#12212b);word-break:keep-all}
+.inner-row:first-child,.inner-out+div .inner-row:first-child{border-top:0}
+.inner-out{justify-content:flex-start;font-weight:600}
+.inner-out input{width:22px;height:22px;accent-color:var(--edge,#0b6b63)}
+.stepper{display:inline-flex;align-items:center;gap:6px;flex:none}
+.stepper button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line,#d8e0e4);background:var(--bg-tint,#f2f6f7);font-size:22px;line-height:1;color:var(--ink,#12212b);cursor:pointer}
+.stepper button:active{transform:translateY(1px)}
+.stepper b{min-width:40px;text-align:center;font-size:16px}
+@media (max-width:420px){.range-pick button{font-size:15px;padding-left:6px;padding-right:6px}}
+.inner-out[hidden],.inner-list[hidden],.range-box[hidden]{display:none}
