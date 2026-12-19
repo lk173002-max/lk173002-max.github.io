@@ -1,6 +1,6 @@
 // 평면도로 센 내부창(data/inner.json)으로 "평형 표준" 개수를 만듭니다 → data/inner_std.json
 // 평면도가 없거나 확신이 낮은 집은 견적 화면이 이 표준을 씁니다 (2026-12-19 사장님 지시).
-// 묶는 기준: 복도 형태(계단식/복도식) + 공급 평형 구간. 방마다 그 구간 집들의 가운데값(중앙값)을 씁니다.
+// 묶는 기준: 복도 형태(계단식/복도식) + 공급 평형 구간. 그 구간에서 실제로 가장 흔한 창 구성을 씁니다.
 // 사용: node tools/build_inner_std.js
 const fs = require("fs");
 const K = ["거실", "안방", "전면방", "뒤방", "주방"];
@@ -24,7 +24,12 @@ const out = {};
 for (const [g, list] of Object.entries(groups)) {
   if (list.length < 3) continue; // 3집 미만은 표준으로 쓰지 않음
   const rows = list.map((s) => s.split(",").map(Number));
-  const nums = K.map((_, i) => { const c = rows.map((r) => r[i]).sort((x, y) => x - y); return c[Math.floor(c.length / 2)]; });
+  // 방마다 따로 가운데값을 내면 실제로 드문 구성이 나와서(286집 중 26집), 실제로 가장 흔한 구성을 그대로 씁니다.
+  const freq = {};
+  list.forEach((s) => (freq[s] = (freq[s] || 0) + 1));
+  const nums = Object.entries(freq).sort((x, y) => y[1] - x[1])[0][0].split(",").map(Number);
+  const tot = rows.map((r) => r.reduce((s, x) => s + x, 0)).sort((x, y) => x - y);
+  console.log(g.padEnd(8), "합계 가운데값", tot[Math.floor(tot.length / 2)], "/ 표준 합계", nums.reduce((s, x) => s + x, 0));
   const same = rows.filter((r) => r.join() === nums.join()).length;
   out[g] = { ...Object.fromEntries(K.map((k, i) => [k, nums[i]])), n: list.length, same };
 }

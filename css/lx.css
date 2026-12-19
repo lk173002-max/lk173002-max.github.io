@@ -1,0 +1,54 @@
+/* LX하우시스 색 테마 (2026-12-19 사장님 지시): 청록·노랑을 LX 로고의 빨강 #aa2d29 · 회갈색 #746661 로 바꿉니다.
+   이 파일을 빼면 예전 밝은 청록 화면으로 돌아갑니다. 로고: photos/lx-hausys-logo.png (lxhausys.co.kr 공식 파일) */
+:root{--edge:#aa2d29;--edge-d:#86201d;--teal:#aa2d29;--teal-d:#9c2723;--gold:#f3cfc4;--tape:#f3cfc4;--ink:#2a2422;--ink-2:#5c504b;
+  --glass:#f5efec;--glass-2:#e0d6d1;--navy:#2b2523;--navy-2:#4a403c;
+  --bg-tint:#f8f5f3;--sky:#f6f0ed;--cream:#faf6f3;--sun:#9c2723;--line:#e2dbd7}
+
+/* 첫 화면 */
+.hero2{background:radial-gradient(900px 520px at 88% -8%,rgba(170,45,41,.10) 0,transparent 62%),linear-gradient(180deg,var(--sky) 0,#fdfbfa 70%,#fff 100%)}
+.hero2 h1{color:var(--ink)}
+.find-title b{color:#aa2d29}
+.hero2 h1 em{background:none;color:#aa2d29}
+.hero2 .lead{color:#544a46}
+.hero2 .hint{color:#6b5f5a}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:#fff;border-color:#e0d6d1;color:#5c504b}
+.eyebrow img{display:block;height:20px;width:auto}
+.hero2 .apt-search button,.hero2 .apt-search button:hover,.flow .btn,.flow-list li::before{background:#aa2d29;color:#fff}
+.hero2 .apt-search button:hover,.flow .btn:hover{background:#86201d}
+.hero2 .apt-search,.hero2-badges li{border-color:#e0d6d1}
+.hero2 .apt-search{box-shadow:0 18px 40px -18px rgba(70,40,35,.35),0 0 0 1px #e0d6d1}
+.hero2-badges li{box-shadow:0 6px 16px -12px rgba(70,40,35,.4)}
+.shot,.float{box-shadow:0 22px 44px -20px rgba(70,40,35,.42)}
+
+/* 로고 띠 */
+.lx-name{display:flex;align-items:center;gap:12px}
+.lx-name img{display:block;height:30px;width:auto}
+
+/* 나머지 */
+.team{background:linear-gradient(180deg,#fff,var(--bg-tint))}
+.flow{background:linear-gradient(180deg,var(--cream) 0,#fff 100%)}
+.flow-list li{border-color:#e6dcd7;box-shadow:0 12px 28px -20px rgba(70,40,35,.4)}
+.vs-us{background:#9c2723;box-shadow:0 24px 44px -26px rgba(120,30,27,.7)}
+.cta,.cs-cta{background:#aa2d29}
+.cta p{color:#fdeeec}
+.pane-main{background:var(--glass)}
+.case-empty .case-img{background:#fbf8f6;color:#85756e}
+.admin-state{background:#f7ecea;color:#9c2723}
+input:not([type=checkbox]):focus,textarea:focus{box-shadow:0 0 0 3px rgba(170,45,41,.18)}
+@media (max-width:600px){.eyebrow img{height:17px}.lx-name img{height:26px}}
+/* 짙은 바탕 글씨, 비교 카드: 남의 구조는 회색, 공간창호는 LX 빨강 */
+.why-card::after{background:#aa2d29}
+.team-quote{border-left-color:#aa2d29}
+.team-num span{color:#ddd2cd}
+.vs-other{background:#f6f3f1;border-color:#cfc4be;box-shadow:none}
+.vs-warn,.vs-other .node-q,.vs-other h3 em,.vs-other li::before{background:#746661}
+.vs-warn span{color:#746661}
+.vs-other .node{border-color:#cfc4be;color:#4a403c}
+.vs-other .node-q{border-color:#746661;color:#fff}
+.vs-other .vs-flow{color:#746661}
+.vs-other h3,.vs-other li{color:#3c3330}
+.vs-ask{background:#e9e1dd;color:#4a403c}
+.vs-ask b{color:#2a2422}
+:focus-visible,.apt-search:focus-within{outline-color:#aa2d29}
+.cta :focus-visible,.foot :focus-visible,.vs-us :focus-visible{outline-color:#fff}.team-num::after{display:none}
+.cta .btn:not(.btn-ghost):not(.btn-line),.cs-cta .btn:not(.btn-ghost):not(.btn-line){background:#fff;color:#9c2723}
