@@ -402,12 +402,14 @@
     return true;
   }
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
-  let EST = null, VERIFIED = {}, INNER = {};
+  let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261219d").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261219e").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
-  fetch("data/inner.json?v=20261219d").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261219d").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
+  fetch("data/inner_std.json?v=20261219e").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261219e").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261219e").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -538,13 +540,23 @@
     const k = Object.keys(sizes).find((m) => Number(m) >= Number(b.dataset.min) - 1 && Number(m) <= Number(b.dataset.max) + 1);
     return k ? sizes[k] : null;
   }
+  function innerStd(py) {
+    const a = state.apt;
+    const hall = a && (a.corridor === "복도식" || (a.corridor === "혼합식" && py <= 22)) ? "복도식" : "계단식";
+    const b = [50, 40, 35, 30, 25, 20, 15, 0].find((x) => py >= x);
+    const s = INNER_STD[hall + "|" + b] || INNER_STD["|" + b];
+    return s && s.n >= 5 ? s : null;
+  }
   function setupRange() {
     const box = $("#qRange"), py = curPy();
     box.hidden = !py;
     if (!py) { state.range = null; return; }
     const plan = innerPlanOf();
-    state.innerSrc = plan ? "평면도" : "기본";
-    state.inner = Object.fromEntries(INNER_KINDS.map(([k]) => [k, plan ? plan[k] || 0 : innerDefault(py)[k]]));
+    // 평면도가 없거나 확신이 낮은 평형은 "평형 표준"(같은 구조·평형대에서 평면도로 센 집들의 가운데값)을 씁니다.
+    const std = plan ? null : innerStd(py);
+    state.innerSrc = plan ? "평면도" : std ? "표준" : "기본";
+    const base = plan || std || innerDefault(py);
+    state.inner = Object.fromEntries(INNER_KINDS.map(([k]) => [k, base[k] || 0]));
     state.range = "out"; state.outerOn = true;
     $("#qOuterOn").checked = true;
     $$("button", $("#qRangePick")).forEach((x) => x.setAttribute("aria-checked", String(x.dataset.r === "out")));
@@ -557,6 +569,7 @@
     if (!on) return;
     $("#qInnerSub").textContent = state.innerSrc === "평면도"
       ? "평면도로 확인한 내부창 개수입니다. 우리 집과 다르면 고쳐 주세요."
+      : state.innerSrc === "표준" ? "비슷한 평형·구조 집들의 평면도로 정한 표준 개수입니다. 우리 집과 다르면 고쳐 주세요 (발코니 확장한 방은 0)."
       : "평형 기준으로 넣은 내부창 개수입니다. 우리 집과 다르면 고쳐 주세요 (발코니 확장한 방은 0).";
     $("#qInnerRows").innerHTML = INNER_KINDS.map(([k, label]) => `
       <div class="inner-row"><span>${esc(label)}</span>
@@ -567,7 +580,7 @@
     const n = winsUsed().length, inn = innerSum();
     const out = outerOn() ? (n ? `바깥 창 ${n}개` : "외부창 전체") : "";
     const head = { out: "외부창만", all: "전체", part: "부분" }[state.range] || "";
-    return `${head}: ${[out, inn.n ? `내부창 ${inn.n}개 (${inn.list.join(", ")}, ${state.innerSrc === "평면도" ? "평면도 확인" : "평형 기준"})` : ""].filter(Boolean).join(" + ")}`;
+    return `${head}: ${[out, inn.n ? `내부창 ${inn.n}개 (${inn.list.join(", ")}, ${{ 평면도: "평면도 확인", 표준: "평형 표준" }[state.innerSrc] || "평형 기준"})` : ""].filter(Boolean).join(" + ")}`;
   }
   const rangeChanged = () => {
     renderInner();
