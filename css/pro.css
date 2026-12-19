@@ -238,3 +238,10 @@
 .gd-date{margin-top:30px;font-size:14px;color:var(--ink-2,#55666e)}
 .faq-guides{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
 .faq-guides a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line,#e3e8eb);background:#fff;font-weight:700;font-size:15px;color:var(--ink,#12212b);text-decoration:none}
+/* LX하우시스 제품 띠 (첫 화면 바로 아래) */
+.lx-strip{background:#fff;border-bottom:1px solid var(--line,#d8e0e4)}
+.lx-strip-in{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.lx-name{margin:0;font-size:20px;font-weight:700;color:var(--ink,#12212b);white-space:nowrap}
+.lx-name b{font-weight:800}
+.lx-text{margin:0;flex:1 1 320px;font-size:16px;line-height:1.55;color:#3a4a55;word-break:keep-all}
+@media (max-width:600px){.lx-strip-in{padding-top:16px;padding-bottom:16px}.lx-name{font-size:18px}.lx-text{font-size:15px}}
