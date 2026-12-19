@@ -34,3 +34,7 @@
 
 /* 시공사례 페이지 상담 띠 */
 .cs-cta{background:radial-gradient(700px 300px at 90% 0,rgba(255,214,140,.35) 0,transparent 60%),linear-gradient(120deg,#13a89a,#0e8fa3)}
+
+/* 전화번호 두 개(1577-2728 · 010-8988-9723)는 한 줄에 하나씩 */
+.cta-tel,.foot-tel{display:table;margin-left:auto;margin-right:auto}
+.foot-tel+.foot-tel{margin-top:6px}

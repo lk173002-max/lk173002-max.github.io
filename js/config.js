@@ -6,5 +6,5 @@ window.SITE_CONFIG = {
   PHONE: "010-8988-9723",
   PAGE_SIZE: 10,
   // 견적 금액을 보기 전에 휴대폰 문자 인증을 받습니다. 구글 스크립트에 문자 서비스 키를 넣은 뒤 true 로 바꿉니다.
-  PHONE_VERIFY: false
+  PHONE_VERIFY: true
 };

@@ -90,18 +90,35 @@
 .team-num span{display:block;margin-top:6px;color:#c5d6dc;font-size:14px;font-weight:600}
 .vs{display:grid;gap:14px}
 .vs-col{border-radius:18px;padding:24px 22px}
-.vs-other{background:#fff;border:1px dashed #b6c3c9}
+.vs-other{background:#fff7f5;border:2px solid #e4573f;box-shadow:0 22px 40px -30px rgba(200,50,30,.7)}
+.vs-warn{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px 7px 8px;border-radius:999px;background:#d63a24;color:#fff;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.vs-warn span{width:22px;height:22px;border-radius:50%;background:#fff;color:#d63a24;display:grid;place-items:center;font-weight:900;font-size:15px;line-height:1}
+.vs-ask{margin:20px 0 0;padding:14px 16px;border-radius:12px;background:#fde4de;color:#8f2414;font-size:15.5px;font-weight:600;line-height:1.5}
+.vs-ask b{color:#b3261e}
 .vs-us{background:linear-gradient(160deg,var(--teal-d),#0c4a56);color:#fff;box-shadow:0 24px 44px -26px rgba(11,107,99,.8)}
-.vs-col h3{margin:0 0 14px;font-size:18px;font-weight:800}
-.vs-other h3{color:var(--ink-2)}
+.vs-col h3{margin:0 0 18px;font-size:24px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
+.vs-col h3 em{font-style:normal}
+.vs-other h3 em{color:#fff;background:#d63a24;padding:0 6px;border-radius:6px}
+.vs-us h3 em{color:var(--gold)}
+.vs-flow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:stretch;gap:4px;margin:0 0 20px}
+.vs-flow .node{display:flex;flex-direction:column;justify-content:center;border-radius:14px;padding:14px 4px;text-align:center;font-size:16px;font-weight:800;line-height:1.3;word-break:keep-all}
+.vs-flow .node small{display:block;margin-top:3px;font-size:12.5px;font-weight:600;opacity:.8}
+.vs-other .node{background:#fff;color:#5a3a34;border:1.5px dashed #e3a497}
+.vs-other .node-q{background:#d63a24;border:1.5px solid #d63a24;color:#fff}
+.vs-us .node{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.28)}
+.vs-us .node-ok{background:var(--gold);color:#1a1100;border-color:var(--gold)}
+.vs-flow .arr{height:2px;align-self:center;background:currentColor;opacity:.45;position:relative}
+.vs-flow .arr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
+.vs-other .vs-flow{color:#d63a24}.vs-us .vs-flow{color:#fff}
+.vs-other h3{color:#3a1d18}
 .vs-col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.vs-col li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.55}
-.vs-other li{color:var(--ink-2)}
-.vs-other li::before{content:"×";flex:none;width:22px;height:22px;border-radius:50%;background:#e8eef0;color:#7a8b94;font-weight:900;display:grid;place-items:center;font-size:14px;line-height:1}
+.vs-col li{display:flex;gap:10px;align-items:flex-start;font-size:16.5px;line-height:1.55}
+.vs-other li{color:#4a2a24}
+.vs-other li::before{content:"×";flex:none;width:22px;height:22px;border-radius:50%;background:#d63a24;color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px;line-height:1}
 .vs-us li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1100;font-weight:900;display:grid;place-items:center;font-size:13px;line-height:1}
 .vs-us li b{color:#fff}
 .team-quote{margin:26px 0 0;padding:22px 24px;border-left:5px solid var(--gold);background:#fff;border-radius:0 14px 14px 0;font-size:17px;font-weight:700;line-height:1.7;letter-spacing:-.02em;box-shadow:0 14px 30px -24px rgba(12,26,36,.4)}
-@media (min-width:900px){.team-nums{grid-template-columns:repeat(4,1fr);gap:18px}.vs{grid-template-columns:1fr 1.1fr;gap:20px}.vs-col{padding:32px 30px}.team-quote{font-size:20px}}
+@media (min-width:900px){.team-nums{grid-template-columns:repeat(4,1fr);gap:18px}.vs{grid-template-columns:1fr 1.1fr;gap:20px}.vs-col{padding:36px 34px}.vs-col h3{font-size:30px}.vs-flow .node{font-size:18px;padding:18px 6px}.vs-flow .node small{font-size:13.5px}.vs-col li{font-size:17.5px}.team-quote{font-size:20px}}
 
 /* 관리자 */
 .foot-admin{color:inherit;opacity:.55;text-decoration:none}
@@ -194,3 +211,53 @@
 .built li i{font-style:normal;font-size:13px;font-weight:700;color:var(--teal-d)}
 .built-all{display:block;padding:14px 16px;border-top:1px solid var(--line);text-align:center;font-weight:700;color:var(--teal-d);text-decoration:none}
 @media (min-width:900px){.board-cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.board-cols .b-row{grid-template-columns:1fr auto}.built-view{height:476px}}
+
+/* 자주 묻는 질문 */
+.faq{display:grid;gap:10px;margin-top:22px}
+.faq details{background:#fff;border:1px solid var(--line,#e3e8eb);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:800;font-size:17px;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--ink-2,#55666e);border-bottom:2px solid var(--ink-2,#55666e);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.faq details p{margin:0 0 18px;color:var(--ink-2,#55666e);font-size:16px;line-height:1.7}
+/* 샷시 안내 페이지 */
+.gd{padding-top:28px;padding-bottom:40px;max-width:820px}
+.gd-crumb{font-size:14px;color:var(--ink-2,#55666e);margin-bottom:14px}
+.gd-crumb a{color:inherit}
+.gd-answer{font-size:18px;line-height:1.75;background:#fff;border:1px solid var(--line,#e3e8eb);border-left:4px solid var(--teal,#0e6b62);border-radius:14px;padding:18px 20px;margin:18px 0}
+.gd-cta{margin:0 0 28px}
+.gd-sec{margin-top:34px}
+.gd-sec h2{font-size:22px;margin:0 0 12px}
+.gd-sec p{font-size:17px;line-height:1.75;margin:0 0 12px}
+.gd-list{padding-left:22px;margin:0 0 12px;display:grid;gap:10px;font-size:17px;line-height:1.7}
+.gd-table{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:12px;background:#fff}
+.gd-table th,.gd-table td{border:1px solid var(--line,#e3e8eb);padding:12px;text-align:left}
+.gd-table thead th{background:var(--bg-tint,#f3f6f7)}
+.gd-more ul{padding-left:20px;display:grid;gap:10px;font-size:17px}
+.gd-more a,.gd-sec p a{color:var(--teal-d,#0b5750);font-weight:700}
+.gd-date{margin-top:30px;font-size:14px;color:var(--ink-2,#55666e)}
+.faq-guides{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.faq-guides a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line,#e3e8eb);background:#fff;font-weight:700;font-size:15px;color:var(--ink,#12212b);text-decoration:none}
+/* LX하우시스 제품 띠 (첫 화면 바로 아래) */
+.lx-strip{background:#fff;border-bottom:1px solid var(--line,#d8e0e4)}
+.lx-strip-in{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.lx-name{margin:0;font-size:20px;font-weight:700;color:var(--ink,#12212b);white-space:nowrap}
+.lx-name b{font-weight:800}
+.lx-text{margin:0;flex:1 1 320px;font-size:16px;line-height:1.55;color:#3a4a55;word-break:keep-all}
+@media (max-width:600px){.lx-strip-in{padding-top:16px;padding-bottom:16px}.lx-name{font-size:18px}.lx-text{font-size:15px}}
+
+/* 교체 범위 (외부창만 / 전체 / 부분) */
+.range-pick{grid-template-columns:repeat(3,1fr)}
+.range-pick button{min-height:64px}
+.inner-list{margin-top:12px;border:1px solid var(--line,#d8e0e4);border-radius:10px;padding:12px 14px;background:#fff}
+.inner-list .step-sub{margin:0 0 8px}
+.inner-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid var(--line,#d8e0e4);font-size:16px;color:var(--ink,#12212b);word-break:keep-all}
+.inner-row:first-child,.inner-out+div .inner-row:first-child{border-top:0}
+.inner-out{justify-content:flex-start;font-weight:600}
+.inner-out input{width:22px;height:22px;accent-color:var(--edge,#0b6b63)}
+.stepper{display:inline-flex;align-items:center;gap:6px;flex:none}
+.stepper button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line,#d8e0e4);background:var(--bg-tint,#f2f6f7);font-size:22px;line-height:1;color:var(--ink,#12212b);cursor:pointer}
+.stepper button:active{transform:translateY(1px)}
+.stepper b{min-width:40px;text-align:center;font-size:16px}
+@media (max-width:420px){.range-pick button{font-size:15px;padding-left:6px;padding-right:6px}}
+.inner-out[hidden],.inner-list[hidden],.range-box[hidden]{display:none}
