@@ -47,3 +47,8 @@
 .factory-steps span{line-height:1.5}
 .factory-steps strong{display:block}
 .cases-all{display:flex;margin:26px auto 0;width:max-content}
+.cs-all{margin:36px 0 0;border-top:1px solid var(--line);padding-top:18px}
+.cs-all summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.cs-all h3{margin:18px 0 6px;font-size:16px}
+.cs-all ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.cs-all a{display:block;padding:9px 0;color:var(--ink-2);font-size:15px;text-decoration:underline;text-underline-offset:3px}

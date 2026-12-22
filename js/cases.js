@@ -5,7 +5,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pic = (id, i) => `photos/blog/${id}/${String(i).padStart(2, "0")}.jpg`;
   const area = (r) => (r || "").split(" ")[0] || "기타";
-  const card = (c) => `<a class="case cs-card" href="case.html?id=${esc(c.id)}">
+  const card = (c) => `<a class="case cs-card" href="cases/${esc(c.id)}.html">
       <div class="case-img"><img src="${pic(c.id, 1)}" alt="${esc(c.title)}" loading="lazy" width="900" height="675"></div>
       <b>${esc(c.title)}</b><small>${esc(c.region)} · 사진 ${c.n}장</small></a>`;
 
@@ -37,6 +37,7 @@
     if ($("#csPost")) {
       const id = new URLSearchParams(location.search).get("id");
       const c = all.find((x) => x.id === id);
+      if (c) { location.replace(`cases/${c.id}.html`); return; } // 예전 주소는 글마다 따로 된 새 주소로 보냅니다
       if (!c) { $("#csPost").innerHTML = `<a class="cs-back" href="cases.html">← 시공사례 목록</a><p class="sec-lead">찾는 시공사례가 없습니다.</p>`; return; }
       document.title = `${c.title} | 공간창호 시공사례`;
       const md = document.querySelector('meta[name="description"]');

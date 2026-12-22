@@ -44,7 +44,7 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261222e").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261222g").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
   const doneOf = (a) => (a && DONE[a.name + "|" + a.addr]) || null;
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
@@ -268,7 +268,7 @@
       if (state.apt !== a || !posts) return;
       dbox.innerHTML = `<button type="button" class="done-head" id="qDoneGo"><b>공간창호가 실제 시공한 단지입니다</b><span>아래 시공 글을 확인해 보세요 ↓</span></button>`;
       pbox.innerHTML = `<p class="done-sub">이 단지에서 실제 시공한 모습</p>
-        <ul>${posts.slice(0, 2).map((p) => `<li><a href="case.html?id=${esc(p.id)}" data-case><img src="photos/blog/${esc(p.id)}/01.jpg" alt="" loading="lazy" width="64" height="64"><span><b>${esc(p.title)}</b><small>${esc((p.date || "").replace(/-/g, "."))} 시공 글 보기</small></span></a></li>`).join("")}</ul>`;
+        <ul>${posts.slice(0, 2).map((p) => `<li><a href="cases/${esc(p.id)}.html" data-case><img src="photos/blog/${esc(p.id)}/01.jpg" alt="" loading="lazy" width="64" height="64"><span><b>${esc(p.title)}</b><small>${esc((p.date || "").replace(/-/g, "."))} 시공 글 보기</small></span></a></li>`).join("")}</ul>`;
       dbox.hidden = false; pbox.hidden = false;
     });
     renderSizes(a.types);
@@ -448,12 +448,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261222e").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261222g").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261222e").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261222e").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261222e").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261222g").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261222g").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261222g").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -1215,7 +1215,7 @@
       return c.complex && !seen.has(k) && seen.add(k);
     }).slice(0, 30);
     if (rows.length < 6) return;
-    list.innerHTML = rows.map((c) => `<li><a href="case.html?id=${esc(c.id)}"><img src="photos/blog/${esc(c.id)}/01.jpg" alt="" loading="lazy" width="48" height="48"><span><b>${esc(c.complex)}</b><small>${esc(c.region)}${c.brand ? ` · ${esc(c.brand)}` : ""}</small></span><i>시공 완료</i></a></li>`).join("");
+    list.innerHTML = rows.map((c) => `<li><a href="cases/${esc(c.id)}.html"><img src="photos/blog/${esc(c.id)}/01.jpg" alt="" loading="lazy" width="48" height="48"><span><b>${esc(c.complex)}</b><small>${esc(c.region)}${c.brand ? ` · ${esc(c.brand)}` : ""}</small></span><i>시공 완료</i></a></li>`).join("");
     box.hidden = false;
     let paused = matchMedia("(prefers-reduced-motion: reduce)").matches, hold = false, seenNow = false;
     const label = () => { btn.textContent = paused ? "움직이기" : "멈춤"; btn.setAttribute("aria-pressed", String(paused)); };
@@ -1237,7 +1237,7 @@
     const box = $("#caseList");
     if (!cases.length) return;
     box.innerHTML = cases.slice(0, 8).map((c) => `
-      <a class="case cs-card" href="case.html?id=${esc(c.id)}">
+      <a class="case cs-card" href="cases/${esc(c.id)}.html">
         <div class="case-img"><img src="photos/blog/${esc(c.id)}/01.jpg" alt="${esc(c.title)} 시공 사진" loading="lazy" width="900" height="675"></div>
         <b>${esc(c.title)}</b><span>${esc(c.region)} · 사진 ${c.n}장</span>
       </a>`).join("");
