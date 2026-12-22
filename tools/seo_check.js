@@ -38,7 +38,7 @@ else {
   for (const k of ["name", "telephone", "address", "url", "image"]) if (!biz[k]) bad(`JSON-LD 에 ${k} 없음`);
   for (const [k, why] of [["openingHoursSpecification", "영업시간"], ["geo", "지도 좌표"], ["priceRange", "가격대"], ["logo", "로고"]]) if (!biz[k]) soso(`JSON-LD 에 ${k}(${why}) 없음 — 알려 주시면 추가`);
   const phone = (rd("js/config.js").match(/PHONE:\s*"([^"]+)"/) || [])[1];
-  if (phone && biz.telephone !== phone) bad(`전화번호 불일치: JSON-LD ${biz.telephone} / config.js ${phone}`);
+  if (phone && ![].concat(biz.telephone).includes(phone)) bad(`전화번호 불일치: JSON-LD ${biz.telephone} / config.js ${phone}`);
   if (phone && !html.includes(phone)) soso("본문 HTML 에 전화번호 글자가 없음(자바스크립트로만 표시되면 검색로봇이 못 볼 수 있음)");
 }
 if (!ld.some((x) => x["@type"] === "FAQPage")) soso("자주 묻는 질문(FAQPage) 구조화 데이터 없음 — 질문/답이 있으면 추가 권장");

@@ -5,9 +5,22 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pic = (id, i) => `photos/blog/${id}/${String(i).padStart(2, "0")}.jpg`;
   const area = (r) => (r || "").split(" ")[0] || "기타";
-  const card = (c) => `<a class="case cs-card" href="case.html?id=${esc(c.id)}">
+  const card = (c) => `<a class="case cs-card" href="cases/${esc(c.id)}.html">
       <div class="case-img"><img src="${pic(c.id, 1)}" alt="${esc(c.title)}" loading="lazy" width="900" height="675"></div>
       <b>${esc(c.title)}</b><small>${esc(c.region)} · 사진 ${c.n}장</small></a>`;
+
+  // 시공 영상: data/case_videos.json 에서 공개 시각(at)이 지난 것만 최신순으로 보여 줍니다.
+  if ($("#csVideos")) {
+    fetch("data/case_videos.json", { cache: "no-cache" }).then((r) => r.json()).then((list) => {
+      const now = Date.now();
+      const open = list.filter((v) => Date.parse(v.at) <= now).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+      if (!open.length) return;
+      $("#csVideoList").innerHTML = open.map((v) => `<figure class="cs-vcard">
+        <video src="${esc(v.mp4)}" poster="${esc(v.poster)}" controls playsinline preload="none" aria-label="${esc(v.title)}"></video>
+        <figcaption><b>${esc(v.title)}</b><span>${esc(v.text)}</span><small>${esc(v.note)}</small></figcaption></figure>`).join("");
+      $("#csVideos").hidden = false;
+    }).catch(() => {});
+  }
 
   fetch("data/blog_cases.json").then((r) => r.json()).then((all) => {
     // 목록
@@ -37,6 +50,7 @@
     if ($("#csPost")) {
       const id = new URLSearchParams(location.search).get("id");
       const c = all.find((x) => x.id === id);
+      if (c) { location.replace(`cases/${c.id}.html`); return; } // 예전 주소는 글마다 따로 된 새 주소로 보냅니다
       if (!c) { $("#csPost").innerHTML = `<a class="cs-back" href="cases.html">← 시공사례 목록</a><p class="sec-lead">찾는 시공사례가 없습니다.</p>`; return; }
       document.title = `${c.title} | 공간창호 시공사례`;
       const md = document.querySelector('meta[name="description"]');

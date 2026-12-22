@@ -55,7 +55,7 @@ for (const g of guides) {
       <a href="./#faq">자주 묻는 질문</a>
       <a href="./#board">견적문의</a>
     </nav>
-    <a class="top-call" href="tel:01089889723">010-8988-9723</a>
+    <a class="top-call" href="tel:15772728">1577-2728</a>
   </div>
 </header>
 <main class="wrap gd">
@@ -83,7 +83,7 @@ ${g.faq.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${a}</p><
 <section class="cs-cta">
   <div class="wrap">
     <p class="cs-cta-t">우리 아파트 이름만 검색하면 예상 견적이 바로 나옵니다</p>
-    <div class="cs-cta-b"><a class="btn" href="./#top">우리 아파트 견적 보기</a><a class="btn btn-line" href="tel:01089889723">전화 상담 010-8988-9723</a><a class="btn btn-line" href="tel:15772728">대표번호 1577-2728</a></div>
+    <div class="cs-cta-b"><a class="btn" href="./#top">우리 아파트 견적 보기</a><a class="btn btn-line" href="tel:15772728">전화 상담 1577-2728</a><a class="btn btn-line" href="tel:01089889723">휴대폰 010-8988-9723</a></div>
   </div>
 </section>
 <footer class="foot">

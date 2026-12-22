@@ -52,3 +52,73 @@ input:not([type=checkbox]):focus,textarea:focus{box-shadow:0 0 0 3px rgba(170,45
 :focus-visible,.apt-search:focus-within{outline-color:#aa2d29}
 .cta :focus-visible,.foot :focus-visible,.vs-us :focus-visible{outline-color:#fff}.team-num::after{display:none}
 .cta .btn:not(.btn-ghost):not(.btn-line),.cs-cta .btn:not(.btn-ghost):not(.btn-line){background:#fff;color:#9c2723}
+/* 연락처 없이 먼저 보는 예상 금액 범위 */
+.band{margin:18px 0 20px;padding:18px 18px 16px;border:2px solid var(--teal);border-radius:14px;background:#fff;text-align:center}
+.band[hidden]{display:none}
+.band-label{margin:0;font-size:15px;font-weight:700;color:var(--ink-2)}
+.band-big{margin:6px 0 8px;font-size:clamp(26px,7.4vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.2;color:var(--teal);font-variant-numeric:tabular-nums;word-break:keep-all}
+.band-sub{margin:0;font-size:14px;font-weight:600;color:var(--ink);word-break:keep-all}
+.band-note{margin:8px 0 0;font-size:14px;color:var(--ink-2);word-break:keep-all}
+.hero-free{margin:10px 0 0;font-size:16px;font-weight:700;color:var(--teal);word-break:keep-all}
+.calm{margin:0 0 18px;padding:12px 14px;border-radius:10px;background:var(--bg-tint);font-size:15px;line-height:1.55;color:var(--ink);word-break:keep-all}
+.calm b{display:block;color:var(--teal)}
+#qAddrLabel[hidden]{display:none}
+.band-sub b{display:block;margin-bottom:4px;font-size:17px;font-weight:800;color:var(--ink)}
+.band-sub{color:var(--ink-2)}
+
+/* 실제 시공한 단지 표시 */
+.done-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--teal);color:#fff;font-size:12px;font-weight:800;font-style:normal;vertical-align:2px;white-space:nowrap}
+.done-here{margin:12px 0 20px;padding:14px;border:2px solid var(--teal);border-radius:14px;background:#fff}
+.done-here[hidden]{display:none}
+.done-head{margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.done-head b{font-size:17px;color:var(--teal)}
+.done-head b::before{content:"✓ "}
+.done-head span{font-size:14px;color:var(--ink-2);font-weight:600}
+.done-here ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.done-here a{display:flex;align-items:center;gap:12px;min-height:64px;padding:6px;border-radius:10px;background:var(--bg-tint);color:var(--ink);text-decoration:none}
+.done-here img{width:64px;height:64px;flex:none;border-radius:8px;object-fit:cover}
+.done-here a span{display:grid;gap:2px;min-width:0}
+.done-here a b{font-size:15px;line-height:1.35;word-break:keep-all}
+.done-here a small{font-size:13px;color:var(--teal);font-weight:700}
+.range-box{margin-top:18px}
+
+/* 견적 화면을 가볍게: 단지 정보 접기, 숨긴 칸, 시공 글 창 */
+.apt-card{margin-bottom:14px}
+.apt-more{margin-top:10px}
+.apt-more summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700;color:var(--tape);cursor:pointer}
+.apt-more dl{margin-top:4px}
+.form label[hidden],.inline-field[hidden]{display:none}
+.done-here:not(.done-posts){padding:10px 14px;margin:0 0 20px}
+.done-here:not(.done-posts) .done-head{margin:0}
+.done-posts{border-width:1px;border-color:var(--line)}
+.done-sub{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--ink)}
+.band-extra{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2);word-break:keep-all}
+#caseView{overflow:hidden}
+#caseView[open]{display:flex;flex-direction:column}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.case-top p{margin:0;font-weight:800}
+.case-top .btn{min-height:44px;padding:8px 14px;font-size:15px}
+#caseFrame{flex:1;width:100%;min-height:70vh;border:0}
+.step[data-step="5"] #qWhen{margin-bottom:22px}
+
+/* 게시판 견적 문의 글쓰기 */
+.ask .form{display:grid;gap:6px}
+.ask .form label{font-weight:700;font-size:15px}
+.ask .choices{margin-bottom:4px}
+.a-list{list-style:none;margin:4px 0 0;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:260px;overflow:auto}
+.a-list[hidden],.a-picked[hidden]{display:none}
+.a-list button{display:grid;gap:2px;width:100%;min-height:52px;padding:8px 10px;border:0;border-radius:8px;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.a-list button:hover,.a-list button:focus-visible{background:var(--bg-tint)}
+.a-list span{font-size:13px;color:var(--ink-2)}
+.a-picked{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg-tint);font-size:14px;font-weight:700;color:var(--teal);word-break:keep-all}
+.band-incl{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--ink);word-break:keep-all}
+.band-incl b{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--teal);color:#fff;font-size:12px}
+.band-extra{border-top:0;padding-top:0;margin-top:6px}
+button.done-head{display:grid;gap:2px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}
+button.done-head span{font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.done-sub small{font-size:13px;font-weight:600;color:var(--ink-2)}
+
+/* 맨 아래: 검정 상자를 없애고 개인정보처리방침 한 줄만 */
+.foot-lite{padding:18px 20px 110px;text-align:center;font-size:13px;color:var(--ink-2);background:#fff}
+.foot-lite p{margin:0}
+.foot-lite a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 4px}
