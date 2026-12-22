@@ -42,6 +42,10 @@
   // ---------- 아파트 자료 ----------
   let APTS = [];      // [이름, 주소, 사용승인연도, 세대수, 동수, 평형비트]
   let aptsReady = null;
+  // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
+  let DONE = {};
+  const doneReady = fetch("data/done.json?v=20261222d").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneOf = (a) => (a && DONE[a.name + "|" + a.addr]) || null;
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
     if (aptsReady) return aptsReady;
@@ -98,18 +102,20 @@
     if (no) $("#qStepSr").textContent = `전체 5단계 중 ${no}단계`;
   }
   // 평형 화면에서 '이전'을 누르면 창을 닫고 첫 화면 검색 목록으로 돌아갑니다.
-  $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) return showStep(p, false); dlg.close(); goSearch(); });
+  $("#qBack").addEventListener("click", () => { const p = history.pop(); if (p) return showStep(p, false); dlg.close(); if (!state.ask) goSearch(); });
 
   // 첫 화면에서 단지를 고르면 여기서 견적 창이 열립니다. apt 가 없으면 주택·빌라·상가로 시작합니다.
   function openQuote(apt) {
-    Object.assign(state, { step: 2, admin: false, dimUnsure: false, range: null, inner: null, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
+    Object.assign(state, { step: 2, ask: false, admin: false, dimUnsure: false, range: null, inner: null, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
     history.length = 0;
     $$(".choices [aria-checked]", dlg).forEach((b) => b.setAttribute("aria-checked", "false"));
     $("#qToScope").disabled = true; $("#qToContact").disabled = true;
     $("#quoteForm").reset(); $("#quoteMsg").textContent = "";
     $("#qPyeong").value = "";
     $("#qDimUnsure").checked = false;
+    $("#qMemoLabel").hidden = false;
     homeWinBox();
+    renderBand();
     if (apt) pickApt(apt); else pickNoApt();
     if (!dlg.open) dlg.showModal();
   }
@@ -187,13 +193,13 @@
         return asked ? open(note(say) + NO_APT, say) : hide();
       }
       if (!APTS.length) open(note("단지를 찾는 중입니다…"), "단지를 찾는 중입니다.");
-      await loadApts();
+      await loadApts(); await doneReady;
       if (inp.value !== q) return;
       list = searchApts(q);
       const total = searchApts.total, n = total.toLocaleString("ko-KR");
       if (!list.length) return open(note(`“${esc(q.trim())}”으로 찾은 단지가 없습니다. 글자를 줄이거나 동 이름으로 찾아보세요.`) + NO_APT, "찾은 단지가 없습니다.");
       open(note(`<b>${n}곳</b>을 찾았습니다. 우리 아파트를 눌러 주세요.`)
-        + list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년` : ""}${a.hh ? ` · ${a.hh.toLocaleString("ko-KR")}세대` : ""}</span></button></li>`).join("")
+        + list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}${doneOf(a) ? ' <i class="done-tag">실제 시공</i>' : ""}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년` : ""}${a.hh ? ` · ${a.hh.toLocaleString("ko-KR")}세대` : ""}</span></button></li>`).join("")
         + (total > list.length ? note(`${list.length}곳만 보여 드렸습니다. 지역을 함께 적으면 더 좁혀집니다 (예: 고양 주공).`) : "")
         + NO_APT, `단지 ${n}곳을 찾았습니다.`);
     }
@@ -241,6 +247,8 @@
     $("#qAptCard").innerHTML = `
       <p class="addr">${esc(a.addr)}</p>
       <p class="nm">${esc(a.name)}</p>
+      <p class="age">${esc([a.year && a.year + "년 준공", a.hh && a.hh.toLocaleString("ko-KR") + "세대"].filter(Boolean).join(" · "))}</p>
+      <details class="apt-more"><summary>단지 정보 더 보기</summary>
       <dl>
         ${row("사용승인", a.year && a.year + "년")}
         ${row("세대수", a.hh && a.hh.toLocaleString("ko-KR") + "세대")}
@@ -251,7 +259,18 @@
         ${a.office ? `<div class="office"><dt>관리사무소</dt><dd><a href="tel:${esc(a.office.replace(/-/g, ""))}">${esc(a.office)}</a></dd></div>` : ""}
       </dl>
       ${a.corridor ? `<p class="age">${esc(corridorText(a.corridor))}</p>` : ""}
-      <p class="age">${esc(ageText(a.year))}</p>`;
+      <p class="age">${esc(ageText(a.year))}</p></details>`;
+    // 실제 시공한 단지면 표시와 함께 블로그에 올린 시공 글을 바로 밑에 보여 줍니다.
+    const dbox = $("#qDone"), pbox = $("#qDonePosts");
+    dbox.hidden = true; pbox.hidden = true;
+    doneReady.then(() => {
+      const posts = doneOf(a);
+      if (state.apt !== a || !posts) return;
+      dbox.innerHTML = `<button type="button" class="done-head" id="qDoneGo"><b>공간창호가 실제 시공한 단지입니다</b><span>아래 시공 글을 확인해 보세요 ↓</span></button>`;
+      pbox.innerHTML = `<p class="done-sub">이 단지에서 실제 시공한 모습</p>
+        <ul>${posts.slice(0, 2).map((p) => `<li><a href="case.html?id=${esc(p.id)}" data-case><img src="photos/blog/${esc(p.id)}/01.jpg" alt="" loading="lazy" width="64" height="64"><span><b>${esc(p.title)}</b><small>${esc((p.date || "").replace(/-/g, "."))} 시공 글 보기</small></span></a></li>`).join("")}</ul>`;
+      dbox.hidden = false; pbox.hidden = false;
+    });
     renderSizes(a.types);
     estReady.then(() => { if (state.apt === a && !state.size) renderSizes(a.types); });
     showStep(2);
@@ -305,8 +324,31 @@
   }
   radioGroup($("#qSizes"), (v) => {
     state.size = v; $("#qToScope").disabled = false;
-    loadWins();
+    // 평형을 누르면 금액 범위가 화면 가운데 오도록 내려 줍니다 (단지 정보가 길어 아래에 가려지지 않게).
+    loadWins().then(() => { const b = $("#qBand"); if (!b.hidden) b.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   });
+  // 연락처 없이 먼저 보여 주는 예상 금액 범위. 정확한 금액과 창별 내역은 인증 뒤 결과 화면에서만 보입니다.
+  // 범위는 계산 금액의 -7% ~ +7% 를 10만원 단위로 넓혀 잡습니다.
+  const BAND = 0.07, B_UNIT = 100000;
+  const man = (v) => Math.round(v / 10000).toLocaleString("ko-KR");
+  function renderBand() {
+    const box = $("#qBand");
+    if (!box) return;
+    const empty = outerOn() && state.wins && !winsUsed().length && !state.base;
+    const r = EST && state.size && !empty ? quote() : null;
+    const show = !!(r && r.vat > 0) && state.step === 2;
+    box.hidden = !show;
+    $("#qToScope").textContent = r && r.vat > 0 ? "우리 집 상세 견적 보기" : "다음";
+    $("#qPyeong").closest("label").hidden = curPy() > 0;
+    if (!show) return;
+    const lo = Math.floor((r.vat * (1 - BAND)) / B_UNIT) * B_UNIT, hi = Math.ceil((r.vat * (1 + BAND)) / B_UNIT) * B_UNIT;
+    box.innerHTML = `<p class="band-label">${esc(state.apt ? state.apt.name : "")} ${esc(state.size.split(" ")[0])} 예상 금액</p>
+      <p class="band-big">약 ${man(lo)}만 ~ ${man(hi)}만 원</p>
+      <p class="band-sub"><b>LX하우시스 정품 창 · 정품 유리</b>부가세 포함 · ${esc({ out: "외부창만", all: "외부창 + 내부창", part: "고르신 창만" }[state.range] || "외부창")}</p>
+      <p class="band-note">연락처 없이 보는 금액 범위입니다. 상세 견적은 휴대폰 번호 확인 후 바로 보여 드립니다.</p>
+      <p class="band-incl"><b>포함</b> 철거 · 폐기물 처리 · 시공비 · 부자재 · 보양 · 샷시 하부 타일 마감 · 내부 몰딩 마감</p>
+      <p class="band-extra">최상층 · 확장 세대 · 사다리차를 못 쓰는 세대는 추가금이 있을 수 있습니다.</p>`;
+  }
   // 평형을 고르면 그 평형의 창 치수를 바로 보여 줍니다.
   function homeWinBox() {
     const c = $("#qCount");
@@ -314,7 +356,8 @@
     ["#qNoData"].forEach((id) => { if ($(id)) $(id).hidden = true; });
     const box = $("#qWinBox");
     $("#qPlan").after(box);
-    box.after($("#qRange"));
+    // 평형 바로 밑에 교체 범위(외부창·내부창), 그 밑에 금액 범위가 오게 합니다.
+    $("#qBand").before($("#qRange"));
     box.hidden = true;
     $("#qResEdit").hidden = true;
   }
@@ -324,6 +367,7 @@
     state.est = d.est; state.base = d.base;
     homeWinBox();
     setupRange();
+    renderBand();
     state.removed = [];
     $("#qWinMsg").textContent = "";
     if (!state.est) {
@@ -404,12 +448,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261222a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261222d").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261222a").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261222a").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261222a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261222d").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261222d").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261222d").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -584,6 +628,7 @@
   }
   const rangeChanged = () => {
     renderInner();
+    renderBand();
     if (state.step === 4 || state.step === 2) prepareWhenScope();
     if (state.step === 6 && $("#qResPrice")) { renderPrice(); $("#qResSave").disabled = false; $("#qResSaveMsg").textContent = ""; }
   };
@@ -637,9 +682,77 @@
   $("#qToScope").addEventListener("click", async () => {
     await estReady;
     if (state.wins && !state.dimUnsure && outerOn() && !checkWins($("#qWinMsg"))) return;
-    prepareWhen(!!(winsUsed().length || state.base || state.range));
+    const has = !!(winsUsed().length || state.base || state.range);
+    prepareWhen(has);
+    if (has) return toContact();
     showStep(4);
   });
+  // ---------- 게시판 "견적 문의 글쓰기": 금액 없이 아파트·평형·교체 범위·시기·기타사항만 받습니다 ----------
+  const ask = { apt: null, list: [] };
+  function askSizes() {
+    const types = ask.apt && ask.apt.types && ask.apt.types.length ? groupTypes(ask.apt.types) : null;
+    $("#aSizes").innerHTML = (types
+      ? types.map((t) => `<button type="button" role="radio" aria-checked="false" data-v="${t.py}평형 (전용 ${t.min === t.max ? t.min : t.min + "~" + t.max}㎡)">${t.py}평형<small>전용 ${t.min === t.max ? t.min : t.min + "~" + t.max}㎡</small></button>`)
+      : SIZES.map((s) => `<button type="button" role="radio" aria-checked="false" data-v="${esc(s.label)}">${esc(s.label)}<small>${esc(s.sub)}</small></button>`)
+    ).join("") + `<button type="button" role="radio" aria-checked="false" data-v="잘 모르겠어요">잘 모르겠어요<small>상담 때 확인</small></button>`;
+    state.size = null;
+  }
+  function openAsk() {
+    Object.assign(state, { step: 1, ask: true, admin: false, dimUnsure: false, range: null, inner: null, apt: null, size: null, scope: null, when: null, noApt: false, est: null, base: null, wins: null, no: null, phone: null });
+    history.length = 0; ask.apt = null;
+    $$(".choices [aria-checked]", dlg).forEach((b) => b.setAttribute("aria-checked", "false"));
+    $("#quoteForm").reset(); $("#quoteMsg").textContent = ""; $("#aMsg").textContent = "";
+    $("#aQ").value = ""; $("#aMemo").value = ""; $("#aList").hidden = true; $("#aPicked").hidden = true;
+    $("#qToContactHint").before($("#qWhenTitle"), $("#qWhen"));
+    askSizes();
+    showStep(1, false);
+    if (!dlg.open) dlg.showModal();
+  }
+  $("#boardAsk").addEventListener("click", openAsk);
+  let askT;
+  $("#aQ").addEventListener("input", () => {
+    clearTimeout(askT);
+    askT = setTimeout(async () => {
+      const q = $("#aQ").value, box = $("#aList");
+      if (ask.apt && q !== ask.apt.name) { ask.apt = null; $("#aPicked").hidden = true; askSizes(); }
+      if (norm(q).length < 2) { box.hidden = true; return; }
+      await loadApts(); await doneReady;
+      if ($("#aQ").value !== q) return;
+      ask.list = searchApts(q).slice(0, 12);
+      box.innerHTML = ask.list.map((a, i) => `<li><button type="button" data-i="${i}"><b>${esc(a.name)}${doneOf(a) ? ' <i class="done-tag">실제 시공</i>' : ""}</b><span>${esc(a.addr)}${a.year ? ` · ${a.year}년` : ""}</span></button></li>`).join("")
+        + `<li><button type="button" data-i="-1"><b>목록에 없어요</b><span>적은 이름 그대로 문의합니다 (주택·빌라·상가 포함)</span></button></li>`;
+      box.hidden = false;
+    }, 150);
+  });
+  $("#aList").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]");
+    if (!b) return;
+    const a = ask.list[Number(b.dataset.i)] || null;
+    ask.apt = a; $("#aList").hidden = true;
+    if (a) $("#aQ").value = a.name;
+    $("#aPicked").textContent = a ? `${a.addr} · ${a.name}${doneOf(a) ? " (공간창호가 실제 시공한 단지)" : ""}` : "목록에 없는 곳으로 문의합니다. 다음 화면에서 주소를 적어 주세요.";
+    $("#aPicked").hidden = false;
+    askSizes();
+  });
+  radioGroup($("#aSizes"), (v) => { state.size = v; $("#aMsg").textContent = ""; });
+  radioGroup($("#aScope"), (v) => { state.scope = v; $("#aMsg").textContent = ""; });
+  radioGroup($("#aWhen"), (v) => { state.when = v; $("#aMsg").textContent = ""; });
+  $("#aNext").addEventListener("click", () => {
+    const msg = $("#aMsg"), name = $("#aQ").value.trim();
+    if (!ask.apt && name.length < 2) { msg.textContent = "아파트 이름을 적어 주세요."; $("#aQ").focus(); return; }
+    if (!state.size) { msg.textContent = "평형을 골라 주세요. 모르시면 '잘 모르겠어요'를 눌러 주세요."; return; }
+    if (!state.scope) { msg.textContent = "교체 범위를 골라 주세요."; return; }
+    if (!state.when) { msg.textContent = "교체 시기를 골라 주세요."; return; }
+    state.apt = ask.apt; state.noApt = !ask.apt;
+    // 기타사항은 문의 내용 칸에 그대로 넣어 저장합니다 (목록에 없는 곳은 적은 이름도 함께).
+    $('#quoteForm textarea[name="memo"]').value = [ask.apt ? "" : `문의한 곳: ${name}`, $("#aMemo").value.trim()].filter(Boolean).join(" / ");
+    $("#qMemoLabel").hidden = true;
+    $('#quoteForm input[name="address"]').value = "";
+    toContact();
+  });
+  // 문의를 올린 뒤 창을 닫으면 게시판으로 내려가 올라간 글을 보여 줍니다.
+  dlg.addEventListener("close", () => { if (state.ask && state.no) $("#board").scrollIntoView({ block: "start" }); });
+
   // 관리자 견적 확인: 단지·평형을 고른 뒤 관리자 비밀번호를 넣으면 연락처 없이 금액과 계산 내역을 봅니다.
   // 확인되면 이 브라우저에는 "확인됨" 표시만 창을 닫을 때까지 남깁니다.
   const ADM = "gg_admin_ok";
@@ -679,6 +792,7 @@
   });
   function pickNoApt() {
     state.apt = null; state.noApt = true; state.size = null;
+    $("#qDone").hidden = true; $("#qDonePosts").hidden = true;
     $("#qAptCard").innerHTML = `<p class="nm">주택·빌라·상가 또는 목록에 없는 아파트</p><p class="age">주소를 적어 주시면 현장 확인 후 견적을 드립니다.</p>`;
     renderSizes(0);
     homeWinBox(); state.wins = null; state.est = null; state.base = null;
@@ -710,6 +824,7 @@
     const tot = Math.round(list.reduce((s, w) => s + (w.w * w.h) / EST.div, 0) * 10) / 10;
     // 손님에게는 창 개수만 보여 드립니다 (샷시 자평 합계는 관리자 화면에만).
     $("#qWinTotal").textContent = n ? `바깥 창 ${n}개${state.admin ? ` · 샷시 ${tot}자` : ""}` : "";
+    renderBand();
     if (state.step === 6 && n) { renderPrice(); $("#qResSave").disabled = false; $("#qResSaveMsg").textContent = ""; }
   }
   $("#qWins").addEventListener("input", (e) => {
@@ -737,6 +852,8 @@
   });
   // 4단계: 범위, 시기
   function prepareWhen(hasEst) {
+    $("#qToContactHint").before($("#qWhenTitle"), $("#qWhen"));
+    $("#qWhenTitle").textContent = "언제쯤 시공하실 예정인가요?";
     $("#qScopeWrap").hidden = hasEst;
     $("#qWhenTitle").classList.toggle("mt", !hasEst);
     if (hasEst && state.range) state.scope = rangeText();
@@ -755,23 +872,44 @@
   // 고를 것을 다 고르면 잠깐 뒤 다음 단계로 넘어갑니다 (다음 버튼도 그대로 둡니다).
   const autoNext = () => setTimeout(() => { if (state.step === 4 && !$("#qToContact").disabled) $("#qToContact").click(); }, 350);
   radioGroup($("#qScope"), (v) => { state.scope = v; scopeReady(); autoNext(); });
-  radioGroup($("#qWhen"), (v) => { state.when = v; scopeReady(); autoNext(); });
+  radioGroup($("#qWhen"), (v) => { state.when = v; scopeReady(); autoNext(); if (state.step === 5) renderSummary(); });
   $("#qDimUnsure").addEventListener("change", (e) => {
     state.dimUnsure = e.target.checked;
     if (state.dimUnsure) { $("#qWinMore").open = false; $("#qWinMsg").textContent = ""; }
   });
-  $("#qToContact").addEventListener("click", () => {
+  function renderSummary() {
     const sizeLine = state.size + ($("#qPyeong").value.trim() ? ` (${$("#qPyeong").value.trim()})` : "");
     $("#qSummary").innerHTML = `<b>${esc(state.apt ? state.apt.name : "단지 직접 입력")}</b>
       ${state.apt ? `<span>${esc(state.apt.addr)}</span>` : ""}
-      <span>${esc(sizeLine)} / ${esc(state.scope)} / ${esc(state.when)}</span>`;
+      <span>${esc([sizeLine, state.scope, state.when === "미선택" ? "" : state.when].filter(Boolean).join(" / "))}</span>`;
+  }
+  $("#qToContact").addEventListener("click", () => toContact());
+  function toContact() {
+    // 금액이 나온 손님은 시기 화면을 건너뛰고, 시기는 연락처 화면에서 골라도 되고 안 골라도 됩니다.
+    if (state.step === 2) {
+      if (!state.when) state.when = "미선택";
+      $("#quoteForm").before($("#qWhenTitle"), $("#qWhen"));
+      $("#qWhenTitle").textContent = "언제쯤 시공하실 예정인가요? (선택)";
+    }
+    renderSummary();
     $("#qContactSub").textContent = quote()
-      ? "이름, 전화번호, 주소를 적으시면 바로 다음 화면에서 견적 금액을 보여 드립니다."
-      : "이름, 전화번호, 주소를 적으시면 접수됩니다. 이 단지는 방문 실측 후 견적을 드립니다.";
+      ? `이름과 전화번호${state.apt ? "" : ", 주소"}만 적으시면 바로 다음 화면에서 정확한 견적 금액과 창별 내역을 보여 드립니다.`
+      : `이름과 전화번호${state.apt ? "" : ", 주소"}를 적으시면 접수됩니다. 이 단지는 방문 실측 후 견적을 드립니다.`;
     $("#qSubmit").textContent = quote() ? "견적 금액 보기" : "견적 문의 접수";
+    if (state.ask) $("#qContactSub").textContent = `이름과 전화번호${state.apt ? "" : ", 주소"}를 적으시면 견적문의 게시판에 접수됩니다. 확인 후 연락드립니다.`;
     const addr = $('#quoteForm input[name="address"]');
     if (!addr.value) addr.value = state.apt ? state.apt.addr : "";
+    $("#qAddrLabel").hidden = !!(state.apt && addr.value);
     showStep(5);
+  }
+  $("#qDone").addEventListener("click", (e) => { if (e.target.closest("#qDoneGo")) $("#qDonePosts").scrollIntoView({ behavior: "smooth", block: "center" }); });
+  // 시공 글은 견적 화면을 떠나지 않고 작은 창으로 봅니다.
+  $("#qDonePosts").addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-case]");
+    if (!a) return;
+    e.preventDefault();
+    $("#caseFrame").src = a.href;
+    $("#caseView").showModal();
   });
 
   // 5단계: 접수 (이름·전화번호·주소 필수)
@@ -862,7 +1000,7 @@
   // 손님에게는 계산 내역 없이 LX하우시스 가격만 보여 줍니다.
   function priceHtml(r) {
     return `
-        <div class="res-brand"><span>LX하우시스 · 대리점 제작창</span><p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p></div>`;
+        <div class="res-brand"><span>LX하우시스 정품 창 · 정품 유리</span><p class="res-big">${won(r.vat)}원<small>부가세 포함</small></p></div>`;
   }
   function renderPrice() {
     const r = quote();
@@ -905,7 +1043,7 @@
       box.innerHTML = `
         <p class="res-label">${esc(item.name)}님 견적 문의가 접수되었습니다</p>
         <p class="res-apt">${esc(item.apt)}</p>
-        <p class="res-note">이 단지는 아직 창 치수 자료가 없어 방문 실측 후 정확한 견적을 드립니다. ${esc(item.phone)} 번호로 연락드리겠습니다.</p>`;
+        <p class="res-note">${state.ask ? "견적문의 게시판에 올라갔습니다. 확인 후" : "이 단지는 아직 창 치수 자료가 없어 방문 실측 후 정확한 견적을 드립니다."} ${esc(item.phone)} 번호로 연락드리겠습니다.</p>`;
     }
     // 창 치수가 있으면 결과 화면 아래로 옮겨 와서 계속 고칠 수 있게 합니다.
     if (state.range) $("#qResEditSlot").append($("#qRange"));
