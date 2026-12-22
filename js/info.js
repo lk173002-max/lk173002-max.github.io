@@ -46,11 +46,11 @@
     var s = el("summary");
     var th = el("span", "info-thumb" + (it.yt ? " yt" : ""));
     var img = el("img");
-    img.src = it.yt ? "https://i.ytimg.com/vi/" + it.yt + "/hqdefault.jpg" : photo(it.title);
+    img.src = it.yt ? "https://i.ytimg.com/vi/" + it.yt + "/hqdefault.jpg" : it.poster || photo(it.title);
     img.alt = "";
     img.loading = "lazy";
     th.append(img);
-    if (it.yt) th.append(el("span", "info-tag", "영상"));
+    if (it.yt || it.mp4) th.append(el("span", "info-tag", "영상"));
     var tx = el("span", "info-tx");
     tx.append(el("b", "", it.title.split(" | ")[0]), el("small", "", it.intro));
     s.append(th, tx);
@@ -60,6 +60,15 @@
       d.dataset.ready = "1";
       var body = el("div", "info-body");
       if (it.yt) body.append(video(it, body));
+      else if (it.mp4) {
+        var v = el("video", "info-video");
+        v.src = it.mp4;
+        v.poster = it.poster || "";
+        v.controls = true;
+        v.preload = "none";
+        v.playsInline = true;
+        body.append(v);
+      }
       var t = el("div", "info-text"), ul = el("ul");
       it.list.forEach(function (x) { ul.append(el("li", "", x)); });
       t.append(ul);
