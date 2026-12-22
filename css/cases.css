@@ -52,3 +52,11 @@
 .cs-all h3{margin:18px 0 6px;font-size:16px}
 .cs-all ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
 .cs-all a{display:block;padding:9px 0;color:var(--ink-2);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.cs-videos{margin:0 0 28px}
+.cs-videos h2{font-size:20px;margin:0 0 12px}
+.cs-vlist{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.cs-vcard{margin:0;max-width:300px}
+.cs-vcard video{display:block;width:100%;aspect-ratio:9/16;background:var(--navy);border-radius:14px}
+.cs-vcard figcaption{display:grid;gap:4px;margin-top:10px}
+.cs-vcard figcaption span{font-size:15px;line-height:1.6;color:var(--ink-2)}
+.cs-vcard figcaption small{font-size:13px;color:var(--ink-2)}

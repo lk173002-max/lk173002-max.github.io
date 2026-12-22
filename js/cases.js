@@ -9,6 +9,19 @@
       <div class="case-img"><img src="${pic(c.id, 1)}" alt="${esc(c.title)}" loading="lazy" width="900" height="675"></div>
       <b>${esc(c.title)}</b><small>${esc(c.region)} · 사진 ${c.n}장</small></a>`;
 
+  // 시공 영상: data/case_videos.json 에서 공개 시각(at)이 지난 것만 최신순으로 보여 줍니다.
+  if ($("#csVideos")) {
+    fetch("data/case_videos.json", { cache: "no-cache" }).then((r) => r.json()).then((list) => {
+      const now = Date.now();
+      const open = list.filter((v) => Date.parse(v.at) <= now).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+      if (!open.length) return;
+      $("#csVideoList").innerHTML = open.map((v) => `<figure class="cs-vcard">
+        <video src="${esc(v.mp4)}" poster="${esc(v.poster)}" controls playsinline preload="none" aria-label="${esc(v.title)}"></video>
+        <figcaption><b>${esc(v.title)}</b><span>${esc(v.text)}</span><small>${esc(v.note)}</small></figcaption></figure>`).join("");
+      $("#csVideos").hidden = false;
+    }).catch(() => {});
+  }
+
   fetch("data/blog_cases.json").then((r) => r.json()).then((all) => {
     // 목록
     if ($("#csGrid")) {
