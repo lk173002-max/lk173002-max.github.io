@@ -44,7 +44,7 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261222d").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261222e").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
   const doneOf = (a) => (a && DONE[a.name + "|" + a.addr]) || null;
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
@@ -448,12 +448,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261222d").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261222e").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261222d").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261222d").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261222d").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261222e").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261222e").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261222e").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };

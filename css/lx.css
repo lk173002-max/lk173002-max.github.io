@@ -117,3 +117,8 @@ input:not([type=checkbox]):focus,textarea:focus{box-shadow:0 0 0 3px rgba(170,45
 button.done-head{display:grid;gap:2px;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}
 button.done-head span{font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
 .done-sub small{font-size:13px;font-weight:600;color:var(--ink-2)}
+
+/* 맨 아래: 검정 상자를 없애고 개인정보처리방침 한 줄만 */
+.foot-lite{padding:18px 20px 110px;text-align:center;font-size:13px;color:var(--ink-2);background:#fff}
+.foot-lite p{margin:0}
+.foot-lite a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 4px}
