@@ -44,7 +44,7 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261223a").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261223b").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
   const doneOf = (a) => (a && DONE[a.name + "|" + a.addr]) || null;
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
@@ -342,6 +342,7 @@
     $("#qPyeong").closest("label").hidden = curPy() > 0;
     if (!show) return;
     const lo = Math.floor((r.vat * (1 - BAND)) / B_UNIT) * B_UNIT, hi = Math.ceil((r.vat * (1 + BAND)) / B_UNIT) * B_UNIT;
+    logView(state.apt ? state.apt.name : "", state.size.split(" ")[0]);
     box.innerHTML = `<p class="band-label">${esc(state.apt ? state.apt.name : "")} ${esc(state.size.split(" ")[0])} 예상 금액</p>
       <p class="band-big">약 ${man(lo)}만 ~ ${man(hi)}만 원</p>
       <p class="band-sub"><b>LX하우시스 정품 창 · 정품 유리</b>부가세 포함 · ${esc({ out: "외부창만", all: "외부창 + 내부창", part: "고르신 창만" }[state.range] || "외부창")}</p>
@@ -448,12 +449,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261223a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261223b").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261223a").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261223a").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261223a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261223b").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261223b").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261223b").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -1146,7 +1147,9 @@
     check(name, phone) { return this.call({ action: "check", name, phone }); },
     callback(no, phone, value) { return this.call({ action: "callback", no, phone, value }); },
     update(no, phone, fields) { return this.call({ action: "update", no, phone, fields }); },
-    report(no, phone, fields) { return this.call({ action: "report", no, phone, fields }); }
+    report(no, phone, fields) { return this.call({ action: "report", no, phone, fields }); },
+    visit(first) { return this.call({ action: "visit", first }); },
+    view(apt, size) { return this.call({ action: "view", apt, size }); }
   } : {
     all() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } },
     async create(item) { const a = this.all(), no = Date.now(); a.unshift({ ...item, no, date: today(), state: "접수완료" }); localStorage.setItem(LS, JSON.stringify(a)); return { ok: true, no }; },
@@ -1163,6 +1166,25 @@
   };
 
   // ---------- 게시판 목록 ----------
+  // 견적 금액을 확인하면 아래 목록에 "단지·평형 견적 확인" 한 줄이 올라갑니다(이름·전화 없음, 같은 날 같은 단지·평형은 한 번만).
+  function logView(apt, size) {
+    if (!API.view || !apt || !size || document.documentElement.classList.contains("is-admin")) return;
+    const key = "gg_view_" + today() + "_" + apt + "_" + size;
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch { return; }
+    API.view(apt, size).then(() => loadBoard(1)).catch(() => {});
+  }
+  // 오늘 방문자 수(맨 아래 작은 숫자). 같은 날 같은 기기는 한 번만 셉니다.
+  if (API.visit) {
+    let first = false;
+    try { first = localStorage.getItem("gg_visit") !== today(); if (first) localStorage.setItem("gg_visit", today()); } catch {}
+    API.visit(first).then((j) => { const el = $("#tdy"); if (el && j.today) el.textContent = " · " + j.today; }).catch(() => {});
+  }
+  const viewHtml = (x) => `
+    <div class="b-row">
+      <div class="b-title">${esc(x.apt)} ${esc(x.size || "")} 견적 확인</div>
+      <div class="b-meta">${esc(x.date)}</div>
+      <div class="b-state">견적 확인</div>
+    </div>`;
   const rowHtml = (x, full) => `
     <div class="b-row">
       <div class="b-title"><span class="lock" aria-label="비공개 글"></span>${esc(x.apt)} 견적 문의${full && x.scope ? ` · ${esc(x.scope)}` : ""}</div>
@@ -1179,7 +1201,7 @@
         box.innerHTML = `<div class="b-empty">아직 등록된 문의가 없습니다. 첫 견적 문의를 남겨 보세요.</div>`;
         pager.innerHTML = ""; return;
       }
-      box.innerHTML = j.items.map((x) => rowHtml(x, false)).join("");
+      box.innerHTML = j.items.map((x) => (x.view ? viewHtml(x) : rowHtml(x, false))).join("");
       const pages = Math.ceil(j.total / CFG.PAGE_SIZE);
       pager.innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button type="button" ${i + 1 === page ? 'aria-current="page"' : ""} data-p="${i + 1}">${i + 1}</button>`).join("") : "";
       $$("button", pager).forEach((b) => b.addEventListener("click", () => loadBoard(Number(b.dataset.p))));
