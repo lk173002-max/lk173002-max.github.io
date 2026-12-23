@@ -37,6 +37,8 @@ function doPost(e) {
     if (p.action === "update") return out_(update_(p.no, p.phone, p.fields || {}));
     if (p.action === "admin") return out_(admin_(p.pass, Number(p.page) || 1));
     if (p.action === "report") return out_(report_(p.no, p.phone, p.fields || {}));
+    if (p.action === "visit") return out_(visit_(!!p.first));
+    if (p.action === "view") return out_(view_(p.apt, p.size));
     return out_({ ok: false, error: "unknown action" });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -72,10 +74,60 @@ function rows_() {
   return sh.getRange(2, 1, n, HEAD.length).getDisplayValues().reverse();
 }
 
+// 목록에는 견적 문의 글과 "견적을 확인한 단지"(이름·전화 없이 단지·평형만)를 날짜순으로 함께 보여 줍니다.
 function list_(page, size) {
-  const all = rows_();
-  const items = all.slice((page - 1) * size, page * size).map((r) => ({ name: mask_(r[3]), apt: r[5], size: r[8], date: String(r[1]).slice(0, 10), state: r[2] }));
+  const all = rows_().map((r) => ({ t: String(r[1]), name: mask_(r[3]), apt: r[5], size: r[8], state: r[2] }))
+    .concat(views_().map((r) => ({ t: String(r[0]), name: "", apt: r[1], size: r[2], state: "견적 확인", view: true })))
+    .sort((a, b) => (a.t < b.t ? 1 : a.t > b.t ? -1 : 0));
+  const items = all.slice((page - 1) * size, page * size).map((x) => ({ name: x.name, apt: x.apt, size: x.size, date: x.t.slice(0, 10), state: x.state, view: !!x.view }));
   return { ok: true, total: all.length, items };
+}
+
+// ── 오늘 방문자 수: "방문자" 시트에 날짜별로 한 줄씩 쌓입니다.
+function visit_(first) {
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName("방문자");
+    if (!sh) { sh = ss.insertSheet("방문자"); sh.appendRow(["날짜", "방문자"]); sh.setFrozenRows(1); }
+    const day = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd"), last = sh.getLastRow();
+    const cur = last >= 2 ? sh.getRange(last, 1, 1, 2).getDisplayValues()[0] : null;
+    if (cur && cur[0] === day) {
+      const n = (Number(cur[1]) || 0) + (first ? 1 : 0);
+      if (first) sh.getRange(last, 2).setValue(n);
+      return { ok: true, today: n };
+    }
+    if (!first) return { ok: true, today: 0 };
+    sh.appendRow([day, 1]); sh.getRange(sh.getLastRow(), 1).setNumberFormat("@");
+    return { ok: true, today: 1 };
+  } finally { lock.releaseLock(); }
+}
+
+// ── 견적을 확인한 단지·평형 기록: "견적확인" 시트 (이름·전화 없음, 하루 300건까지)
+const VIEW_KEEP = 200;
+function views_() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("견적확인");
+  if (!sh) return [];
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  const from = Math.max(2, n + 2 - VIEW_KEEP);
+  return sh.getRange(from, 1, n + 2 - from, 3).getDisplayValues();
+}
+function view_(apt, size) {
+  apt = clean_(apt, 60).trim(); size = clean_(size, 40).trim();
+  if (!apt || !size) return { ok: false, error: "bad value" };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties(), key = "view_" + today_(), n = Number(props.getProperty(key) || 0);
+    if (n >= 300) return { ok: true, skipped: true };
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName("견적확인");
+    if (!sh) { sh = ss.insertSheet("견적확인"); sh.appendRow(["일시", "단지명", "평형"]); sh.setFrozenRows(1); }
+    sh.appendRow([Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd HH:mm"), apt, size]);
+    sh.getRange(sh.getLastRow(), 1).setNumberFormat("@");
+    props.setProperty(key, String(n + 1));
+    return { ok: true };
+  } finally { lock.releaseLock(); }
 }
 
 function check_(name, phone) {
