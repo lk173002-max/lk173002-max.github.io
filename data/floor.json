@@ -382,5 +382,38 @@
   "85": "photos/floor/kkum-da-85.svg?v=1",
   "102": "photos/floor/kkum-da-102.svg?v=1",
   "135": "photos/floor/kkum-da-135.svg?v=1"
+ },
+ "중동보람마을동남|경기도 부천원미구 중동": {
+  "60": "photos/floor/boram-dn-60.svg?v=1",
+  "85": "photos/floor/boram-dn-85.svg?v=1"
+ },
+ "중동보람마을아주|경기도 부천원미구 중동": {
+  "85": "photos/floor/boram-aj-85.svg?v=1",
+  "126": "photos/floor/boram-aj-126.svg?v=1"
+ },
+ "중동중흥마을극동두산|경기도 부천원미구 중동": {
+  "102": "photos/floor/jungheung-gd-102.svg?v=1",
+  "134": "photos/floor/jungheung-gd-134.svg?v=1"
+ },
+ "중동중흥마을신동아영남|경기도 부천원미구 중동": {
+  "102": "photos/floor/jungheung-sd-102.svg?v=1",
+  "135": "photos/floor/jungheung-sd-135.svg?v=1"
+ },
+ "상동사랑마을청구|경기도 부천원미구 상동": {
+  "102": "photos/floor/sarang-cg-102.svg?v=1",
+  "135": "photos/floor/sarang-cg-135.svg?v=1"
+ },
+ "중동그린타운우성2차|경기도 부천원미구 중동": {
+  "60": "photos/floor/green-ws2-60.svg?v=1",
+  "85": "photos/floor/green-ws2-85.svg?v=1"
+ },
+ "중동그린타운한신|경기도 부천원미구 중동": {
+  "114": "photos/floor/green-hs-114.svg?v=1",
+  "133": "photos/floor/green-hs-133.svg?v=1"
+ },
+ "미리내마을 동성아파트|경기도 부천원미구 중동": {
+  "53": "photos/floor/mirinae-ds-53.svg?v=1",
+  "78": "photos/floor/mirinae-ds-78.svg?v=1",
+  "85": "photos/floor/mirinae-ds-85.svg?v=1"
  }
 }
