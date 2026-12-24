@@ -56,6 +56,46 @@
 </g>
 <g fill="#8fa98a"><circle cx="783" cy="124" r="11"/><circle cx="783" cy="556" r="11"/><circle cx="266" cy="624" r="10"/><circle cx="716" cy="368" r="9"/></g>
 <g fill="#b4c8ae"><circle cx="787" cy="119" r="6"/><circle cx="787" cy="551" r="6"/><circle cx="270" cy="620" r="5"/><circle cx="719" cy="364" r="5"/></g>
+<!-- 세부 -->
+<g stroke="#a69d92" stroke-width="1" filter="url(#soft)">
+<!-- 붙박이장 -->
+<rect x="566" y="236" width="20" height="50" rx="2" fill="#e9dfcd"/>
+<rect x="270" y="100" width="26" height="44" rx="2" fill="#e9dfcd"/>
+<rect x="304" y="556" width="50" height="22" rx="2" fill="#e9dfcd"/>
+<!-- 냉장고 -->
+<rect x="232" y="322" width="30" height="30" rx="3" fill="#f1f1ef"/>
+<!-- 세탁기 · 보일러 -->
+<rect x="202" y="102" width="30" height="30" rx="4" fill="#fff"/><circle cx="217" cy="117" r="9" fill="#e6eef2"/>
+<rect x="238" y="102" width="20" height="14" rx="2" fill="#f1f1ef"/>
+<!-- 실외기 · 수납 -->
+<rect x="790" y="186" width="26" height="18" rx="2" fill="#f1f1ef"/>
+<rect x="244" y="470" width="20" height="46" rx="2" fill="#e9dfcd"/>
+<!-- 협탁 조명 -->
+<circle cx="586" cy="114" r="5" fill="#f6e7b8"/><circle cx="714" cy="114" r="5" fill="#f6e7b8"/>
+<!-- 스탠드 · 사이드 테이블 -->
+<circle cx="560" cy="556" r="9" fill="#fff"/><circle cx="560" cy="556" r="4" fill="#f6e7b8"/>
+</g>
+<g fill="none" stroke="#a69d92" stroke-width=".8">
+<!-- 장 문짝 선 -->
+<path d="M566 261h20M270 122h26M329 556v22M484 532h13M484 556h13"/>
+<!-- 러그 무늬 -->
+<rect x="592" y="400" width="124" height="114" rx="2" stroke="#f6f1e8" stroke-width="1.4"/><rect x="600" y="408" width="108" height="98" rx="2" stroke="#d6cdbd"/>
+<!-- 건조대 -->
+<path d="M762 400h44M762 410h44M762 420h44M762 430h44M762 396v38M806 396v38" stroke="#b9c0bd"/>
+<!-- 식탁 위 -->
+<circle cx="320" cy="370" r="7"/><circle cx="302" cy="360" r="3.500"/><circle cx="338" cy="380" r="3.500"/>
+<!-- 이불 주름 -->
+<path d="M372 158q29 8 58 0M600 164q50 10 100 0M384 518v58"/>
+<!-- 욕실 배수 · 수전 -->
+<circle cx="505" cy="170" r="2.500"/><circle cx="520" cy="270" r="2.500"/><path d="M457 206v8M474 104v6"/>
+<!-- 발코니 배수구 -->
+<circle cx="250" cy="238" r="3"/><circle cx="810" cy="572" r="3"/><circle cx="286" cy="636" r="3"/>
+</g>
+<!-- 문틀 -->
+<g fill="#26221f"><rect x="392" y="281" width="4" height="8"/><rect x="427" y="281" width="4" height="8"/><rect x="497" y="281" width="4" height="8"/><rect x="529" y="281" width="4" height="8"/><rect x="554" y="131" width="8" height="4"/><rect x="554" y="165" width="8" height="4"/><rect x="554" y="294" width="8" height="4"/><rect x="554" y="333" width="8" height="4"/><rect x="477" y="441" width="8" height="4"/><rect x="477" y="478" width="8" height="4"/><rect x="251" y="421" width="4" height="8"/><rect x="290" y="421" width="4" height="8"/></g>
+<!-- 현관 화살표 -->
+<path d="M528 640v-14M523 631l5 -6 5 6" fill="none" stroke="#c8102e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="528" y="656" font-size="11" font-weight="700" fill="#c8102e" letter-spacing="1">입구</text>
 <!-- 문 -->
 <g fill="none" stroke="#9c948a" stroke-width=".9" stroke-dasharray="2 2.500">
 <path d="M428 252a33 33 0 0 0 -33 33"/><path d="M530 255a30 30 0 0 0 -30 30"/><path d="M528 165a30 30 0 0 1 30 -30"/><path d="M593 298a35 35 0 0 1 -35 35"/><path d="M448 478a33 33 0 0 1 33 -33"/><path d="M290 460a35 35 0 0 1 -35 -35"/><path d="M512 616a33 33 0 0 0 33 -33"/></g>
@@ -99,6 +139,10 @@
 <g transform="rotate(-90)"><text x="-190" y="156">3,300</text><text x="-355" y="156">3,000</text><text x="-504" y="156">3,000</text><text x="-615" y="156">1,100</text><text x="-371" y="128" font-weight="800" fill="#26221f">10,400</text>
 <text x="-217" y="876">4,500</text><text x="-461" y="876">4,500</text></g>
 </g>
+<!-- 축척 -->
+<g stroke="#26221f" stroke-width="1" fill="none"><path d="M760 700h107M760 695v10M813.500 697v6M867 695v10"/></g>
+<rect x="760" y="698" width="53.500" height="4" fill="#26221f"/>
+<g font-size="10" font-weight="600" fill="#5f574f"><text x="760" y="718">0</text><text x="813.500" y="718">1m</text><text x="867" y="718">2m</text></g>
 <!-- 아래 설명 -->
 <path d="M130 738H890" stroke="#d8d2c8" stroke-width="1"/>
 <rect x="130" y="750" width="36" height="11" fill="#fff" stroke="#26221f" stroke-width="1"/><path d="M134 755.500h28" stroke="#c8102e" stroke-width="2.400" stroke-linecap="round"/>
