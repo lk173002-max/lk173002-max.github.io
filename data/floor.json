@@ -251,5 +251,25 @@
  "신원당8단지삼보아파트|경기도 고양덕양구 성사동": {
   "85": "photos/floor/sinwondang8-85.svg?v=1",
   "114": "photos/floor/sinwondang8-114.svg?v=1"
+ },
+ "행신소만9단지부영|경기도 고양덕양구 행신동": {
+  "44": "photos/floor/soman9-44.svg?v=1"
+ },
+ "행신소만8단지풍림|경기도 고양덕양구 행신동": {
+  "45": "photos/floor/soman8-45.svg?v=1",
+  "73": "photos/floor/soman8-73.svg?v=1"
+ },
+ "소만5단지행신삼신|경기도 고양덕양구 행신동": {
+  "51": "photos/floor/soman5-51.svg?v=1",
+  "60": "photos/floor/soman5-60.svg?v=1",
+  "80": "photos/floor/soman5-80.svg?v=1"
+ },
+ "소만성원6단지아파트|경기도 고양덕양구 행신동": {
+  "50": "photos/floor/soman6-50.svg?v=1",
+  "59": "photos/floor/soman6-59.svg?v=1"
+ },
+ "행신동성아파트입주자대표회의|경기도 고양덕양구 행신동": {
+  "59": "photos/floor/dongseong-59.svg?v=1",
+  "85": "photos/floor/dongseong-85.svg?v=1"
  }
 }
