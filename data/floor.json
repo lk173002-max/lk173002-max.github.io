@@ -450,5 +450,33 @@
  },
  "상동진달래마을신동아아파트|경기도 부천원미구 상동": {
   "85": "photos/floor/jindallae-sd-85.svg?v=1"
+ },
+ "소사삼익세라믹1차2차|경기도 부천소사구 괴안동": {
+  "43": "photos/floor/samik-43.svg?v=1",
+  "57": "photos/floor/samik-57.svg?v=1",
+  "70": "photos/floor/samik-70.svg?v=1",
+  "76": "photos/floor/samik-76.svg?v=1",
+  "85": "photos/floor/samik-85.svg?v=1",
+  "109": "photos/floor/samik-109.svg?v=1"
+ },
+ "괴안동삼익3차아파트|경기도 부천소사구 괴안동": {
+  "57": "photos/floor/samik-57.svg?v=1",
+  "70": "photos/floor/samik3-70.svg?v=1",
+  "85": "photos/floor/samik-85.svg?v=1",
+  "109": "photos/floor/samik3-109.svg?v=1"
+ },
+ "우성송내|경기도 부천소사구 송내동": {
+  "72": "photos/floor/woosung-sn-72.svg?v=1",
+  "85": "photos/floor/woosung-sn-85.svg?v=1"
+ },
+ "부천한신|경기도 부천소사구 소사본동": {
+  "41": "photos/floor/bucheon-hs-41.svg?v=1",
+  "64": "photos/floor/bucheon-hs-64.svg?v=1",
+  "84": "photos/floor/bucheon-hs-84.svg?v=1"
+ },
+ "뉴서울송내동|경기도 부천소사구 송내동": {
+  "60": "photos/floor/newseoul-sn-60.svg?v=1",
+  "85": "photos/floor/newseoul-sn-85.svg?v=1",
+  "124": "photos/floor/newseoul-sn-124.svg?v=1"
  }
 }
