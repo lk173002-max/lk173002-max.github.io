@@ -1,65 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" text-anchor="middle">
 <defs>
-<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f1f3f5"/><path d="M0 0v7" stroke="#e1e5e9" stroke-width="1.2"/></pattern>
-<filter id="sh" x="-5%" y="-5%" width="110%" height="112%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#1f2329" flood-opacity=".10"/></filter>
+<pattern id="wood" width="64" height="24" patternUnits="userSpaceOnUse"><rect width="64" height="24" fill="#ecd9ba"/><rect width="64" height="12" fill="#efddc0"/><path d="M0 12h64M0 24h64M22 0v12M54 12v12" stroke="#dcc49d" stroke-width="1"/></pattern>
+<pattern id="wood2" width="64" height="24" patternUnits="userSpaceOnUse"><rect width="64" height="24" fill="#f1e3c9"/><path d="M0 12h64M0 24h64M30 0v12M8 12v12" stroke="#e3d0ae" stroke-width="1"/></pattern>
+<pattern id="marble" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#f5f6f7"/><path d="M0 0h22v22" fill="none" stroke="#dfe3e7" stroke-width="1"/></pattern>
+<pattern id="tile" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#eceeed"/><path d="M0 0h16v16" fill="none" stroke="#dcdfdd" stroke-width="1"/></pattern>
+<pattern id="stone" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ddd8d0"/><path d="M0 0h14v14" fill="none" stroke="#cbc5bb" stroke-width="1"/></pattern>
+<filter id="house" x="-6%" y="-6%" width="112%" height="116%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3a2f22" flood-opacity=".18"/></filter>
+<filter id="f" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#3a2f22" flood-opacity=".22"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf8f4"/><stop offset="1" stop-color="#f1ede6"/></linearGradient>
 </defs>
-<rect width="640" height="580" rx="18" fill="#f6f4f0"/>
-<!-- 집 바닥 -->
-<path d="M40 50h160v40h200v-40h200v440H40z" fill="#fff" filter="url(#sh)"/>
-<rect x="40" y="50" width="160" height="40" fill="url(#hatch)"/>
-<rect x="400" y="50" width="200" height="40" fill="url(#hatch)"/>
-<rect x="40" y="440" width="560" height="50" fill="url(#hatch)"/>
-<rect x="360" y="240" width="240" height="70" fill="#eaf0f4"/>
-<rect x="40" y="240" width="84" height="64" fill="#ecebe8"/>
-<rect x="200" y="90" width="200" height="150" fill="#faf6ef"/>
-<rect x="40" y="240" width="320" height="200" fill="#faf6ef" opacity=".0"/>
-<!-- 가구 -->
-<g fill="#fff" stroke="#c9ced4" stroke-width="1.3">
-<rect x="150" y="396" width="120" height="30" rx="8"/><rect x="185" y="352" width="50" height="26" rx="4"/>
-<rect x="496" y="332" width="88" height="94" rx="6"/><rect x="504" y="340" width="34" height="20" rx="4"/><rect x="542" y="340" width="34" height="20" rx="4"/>
-<rect x="56" y="106" width="58" height="86" rx="6"/><rect x="64" y="113" width="42" height="18" rx="4"/>
-<rect x="526" y="106" width="58" height="86" rx="6"/><rect x="534" y="113" width="42" height="18" rx="4"/>
-<rect x="258" y="146" width="84" height="38" rx="6"/><rect x="214" y="98" width="130" height="20" rx="3"/>
-<ellipse cx="392" cy="266" rx="10" ry="12"/><rect x="436" y="248" width="32" height="48" rx="14"/>
-<ellipse cx="512" cy="266" rx="10" ry="12"/><rect x="556" y="248" width="32" height="48" rx="14"/>
-</g>
+<rect width="640" height="590" rx="18" fill="url(#bg)"/>
+<!-- 바닥 -->
+<g filter="url(#house)"><path d="M40 50h160v40h200v-40h200v440H40z" fill="#fff"/></g>
+<rect x="40" y="50" width="160" height="40" fill="url(#tile)"/>
+<rect x="400" y="50" width="200" height="40" fill="url(#tile)"/>
+<rect x="40" y="90" width="160" height="150" fill="url(#wood2)"/>
+<rect x="400" y="90" width="200" height="150" fill="url(#wood2)"/>
+<rect x="200" y="90" width="200" height="150" fill="url(#wood)"/>
+<rect x="40" y="240" width="320" height="200" fill="url(#wood)"/>
+<rect x="40" y="240" width="84" height="64" fill="url(#stone)"/>
+<rect x="360" y="240" width="240" height="70" fill="url(#marble)"/>
+<rect x="360" y="310" width="240" height="130" fill="url(#wood2)"/>
+<rect x="40" y="440" width="560" height="50" fill="url(#tile)"/>
+<!-- 거실 -->
+<rect x="104" y="326" width="170" height="96" rx="4" fill="#d9d2c6" opacity=".75"/><rect x="110" y="332" width="158" height="84" rx="3" fill="none" stroke="#f4efe6" stroke-width="1.5"/>
+<g filter="url(#f)"><rect x="50" y="328" width="44" height="100" rx="8" fill="#8f9aa3"/><rect x="50" y="328" width="14" height="100" rx="6" fill="#7b8791"/><rect x="66" y="334" width="26" height="28" rx="5" fill="#a5afb7"/><rect x="66" y="364" width="26" height="28" rx="5" fill="#a5afb7"/><rect x="66" y="394" width="26" height="28" rx="5" fill="#a5afb7"/></g>
+<g filter="url(#f)"><rect x="160" y="352" width="60" height="44" rx="8" fill="#f7f3ec" stroke="#cfc6b6"/></g>
+<g filter="url(#f)"><rect x="340" y="254" width="12" height="86" rx="2" fill="#5c5046"/><rect x="336" y="268" width="4" height="58" rx="1" fill="#23262b"/></g>
+<circle cx="336" cy="424" r="11" fill="#6f9a68"/><circle cx="341" cy="418" r="7" fill="#8bb583"/><circle cx="336" cy="424" r="4" fill="#57804f"/>
+<!-- 현관 -->
+<rect x="46" y="246" width="16" height="52" rx="2" fill="#b9a48a" filter="url(#f)"/>
+<!-- 주방 · 식당 -->
+<g filter="url(#f)"><rect x="208" y="96" width="184" height="24" rx="2" fill="#f3f1ee" stroke="#cfcac2"/><rect x="250" y="100" width="36" height="16" rx="3" fill="#dfe4e8" stroke="#b8c0c7"/><circle cx="268" cy="108" r="2" fill="#8d979f"/>
+<rect x="320" y="99" width="40" height="18" rx="2" fill="#2e3136"/><circle cx="331" cy="108" r="5" fill="none" stroke="#8a8f96"/><circle cx="349" cy="108" r="5" fill="none" stroke="#8a8f96"/>
+<rect x="208" y="122" width="26" height="30" rx="2" fill="#e6e9ec" stroke="#bfc6cc"/></g>
+<g fill="#b59a78"><rect x="266" y="150" width="16" height="10" rx="3"/><rect x="298" y="150" width="16" height="10" rx="3"/><rect x="266" y="204" width="16" height="10" rx="3"/><rect x="298" y="204" width="16" height="10" rx="3"/></g>
+<rect x="254" y="160" width="72" height="44" rx="6" fill="#c9a77d" stroke="#a98a62" filter="url(#f)"/>
+<!-- 방(왼쪽) -->
+<g filter="url(#f)"><rect x="50" y="100" width="62" height="96" rx="5" fill="#fff" stroke="#d6d0c6"/><rect x="50" y="134" width="62" height="62" rx="5" fill="#cdd6dc"/><rect x="57" y="106" width="48" height="20" rx="6" fill="#f3f1ec" stroke="#d6d0c6"/>
+<rect x="166" y="100" width="26" height="66" rx="2" fill="#c9a77d" stroke="#a98a62"/></g><circle cx="152" cy="132" r="9" fill="#8f9aa3"/>
+<!-- 방(오른쪽) -->
+<g filter="url(#f)"><rect x="528" y="100" width="62" height="96" rx="5" fill="#fff" stroke="#d6d0c6"/><rect x="528" y="134" width="62" height="62" rx="5" fill="#d9cfc0"/><rect x="535" y="106" width="48" height="20" rx="6" fill="#f3f1ec" stroke="#d6d0c6"/>
+<rect x="414" y="100" width="70" height="24" rx="2" fill="#c9a77d" stroke="#a98a62"/></g><circle cx="449" cy="138" r="9" fill="#8f9aa3"/>
+<!-- 욕실 -->
+<g fill="#fff" stroke="#b8c0c7" stroke-width="1.2"><rect x="434" y="246" width="40" height="58" rx="14"/><rect x="440" y="252" width="28" height="46" rx="10" fill="#eaf2f6"/>
+<rect x="366" y="246" width="26" height="16" rx="4"/><ellipse cx="379" cy="254" rx="7" ry="4.500" fill="#eaf2f6"/><rect x="400" y="246" width="18" height="8" rx="2"/><ellipse cx="409" cy="264" rx="8" ry="10"/>
+<rect x="554" y="246" width="40" height="58" rx="14"/><rect x="560" y="252" width="28" height="46" rx="10" fill="#eaf2f6"/>
+<rect x="486" y="246" width="26" height="16" rx="4"/><ellipse cx="499" cy="254" rx="7" ry="4.500" fill="#eaf2f6"/><rect x="520" y="246" width="18" height="8" rx="2"/><ellipse cx="529" cy="264" rx="8" ry="10"/></g>
+<!-- 안방 -->
+<g filter="url(#f)"><rect x="486" y="334" width="104" height="98" rx="6" fill="#fff" stroke="#d6d0c6"/><rect x="486" y="334" width="72" height="98" rx="6" fill="#b9c3bd"/><rect x="562" y="342" width="22" height="38" rx="6" fill="#f3f1ec" stroke="#d6d0c6"/><rect x="562" y="386" width="22" height="38" rx="6" fill="#f3f1ec" stroke="#d6d0c6"/>
+<rect x="430" y="318" width="70" height="0" /></g>
+<rect x="368" y="414" width="60" height="20" rx="2" fill="#c9a77d" stroke="#a98a62" filter="url(#f)"/>
+<!-- 발코니 화분 -->
+<g><circle cx="62" cy="465" r="10" fill="#6f9a68"/><circle cx="67" cy="460" r="6" fill="#8bb583"/><circle cx="582" cy="465" r="9" fill="#6f9a68"/><circle cx="578" cy="461" r="5" fill="#8bb583"/><circle cx="580" cy="70" r="8" fill="#6f9a68"/><circle cx="577" cy="67" r="4.500" fill="#8bb583"/></g>
 <!-- 문 -->
-<g fill="none" stroke="#aab1b9" stroke-width="1.1">
-<path d="M100 240a50 50 0 0 1 50 -50M150 240v-50"/>
-<path d="M400 230a50 50 0 0 1 50 -50M400 180h50"/>
-<path d="M360 350a50 50 0 0 1 50 50M360 400h50"/>
-<path d="M400 310a40 40 0 0 1 40 -40M440 310v-40"/>
-<path d="M510 310a40 40 0 0 1 40 -40M550 310v-40"/>
-<path d="M90 304a34 34 0 0 0 34 -34"/>
-</g>
+<g fill="none" stroke="#9a8f82" stroke-width="1.1"><path d="M100 240a50 50 0 0 1 50 -50"/><path d="M400 230a50 50 0 0 1 50 -50"/><path d="M360 350a50 50 0 0 1 50 50"/><path d="M400 310a40 40 0 0 1 40 -40"/><path d="M510 310a40 40 0 0 1 40 -40"/><path d="M90 304a34 34 0 0 0 34 -34"/></g>
+<g stroke="#6e6258" stroke-width="3" stroke-linecap="round"><path d="M150 240v-50M400 180h50M360 400h50M440 310v-40M550 310v-40M124 304v-34"/></g>
 <!-- 안쪽 벽 -->
-<g fill="none" stroke="#1f2329" stroke-width="4.5" stroke-linecap="butt">
+<g fill="none" stroke="#35302b" stroke-width="6">
 <path d="M40 90h160M400 90h200"/>
-<path d="M200 90v150M400 90v90M400 230v10"/>
-<path d="M40 240h60M150 240h50M340 240h20M400 240h200"/>
-<path d="M124 240v64M40 304h50"/>
-<path d="M360 240v110M360 400v40"/>
-<path d="M480 240v70M360 310h40M440 310h70M550 310h50"/>
+<path d="M200 87v153M400 87v93M400 230v13"/>
+<path d="M40 240h60M150 240h50M340 240h20M397 240h203"/>
+<path d="M124 240v30M40 304h50"/>
+<path d="M360 237v113M360 400v43"/>
+<path d="M480 240v73M357 310h43M440 310h70M550 310h50"/>
 <path d="M40 440h130M330 440h60M560 440h40"/>
 </g>
 <!-- 바깥 벽 -->
-<path d="M40 50h160v40h200v-40h200v440H40z" fill="none" stroke="#1f2329" stroke-width="9" stroke-linejoin="miter"/>
+<path d="M40 50h160v40h200v-40h200v440H40z" fill="none" stroke="#35302b" stroke-width="10" stroke-linejoin="miter"/>
 <!-- 바깥 창 -->
-<g stroke="#fff" stroke-width="10"><path d="M62 50h116M242 90h116M422 50h156M72 490h226M352 490h216"/></g>
-<g stroke="#c8102e" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M62 46.500h116M62 53.500h116M242 86.500h116M242 93.500h116M422 46.500h156M422 53.500h156M72 486.500h226M72 493.500h226M352 486.500h216M352 493.500h216"/></g>
-<g stroke="#c8102e" stroke-width="2.4"><path d="M62 44v12M178 44v12M242 84v12M358 84v12M422 44v12M578 44v12M72 484v12M298 484v12M352 484v12M568 484v12"/></g>
+<g fill="#fff" stroke="#35302b" stroke-width="1.2"><rect x="60" y="45" width="120" height="10"/><rect x="240" y="85" width="120" height="10"/><rect x="420" y="45" width="160" height="10"/><rect x="70" y="485" width="230" height="10"/><rect x="350" y="485" width="220" height="10"/></g>
+<g stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"><path d="M64 48.500h60M116 51.500h60M244 88.500h60M296 91.500h60M424 48.500h80M496 51.500h80M74 488.500h116M180 491.500h116M354 488.500h110M456 491.500h110"/></g>
 <!-- 방 이름 -->
-<g fill="#1f2329" font-weight="700" font-size="16" letter-spacing="1.5">
-<text x="140" y="222">방</text><text x="300" y="216">주방 · 식당</text><text x="476" y="222">방</text>
-<text x="230" y="330">거실</text><text x="428" y="384">안방</text>
+<g font-size="15" font-weight="800" letter-spacing="1.5">
+<g fill="#fff" opacity=".86"><rect x="116" y="204" width="44" height="26" rx="13"/><rect x="246" y="118" width="108" height="26" rx="13"/><rect x="474" y="204" width="44" height="26" rx="13"/><rect x="186" y="270" width="64" height="28" rx="14"/><rect x="398" y="362" width="64" height="28" rx="14"/></g>
+<g fill="#2a2622"><text x="138" y="222">방</text><text x="300" y="136">주방 · 식당</text><text x="496" y="222">방</text><text x="218" y="290">거실</text><text x="430" y="382">안방</text></g>
 </g>
-<g fill="#7a828c" font-size="11.5" font-weight="600" letter-spacing="1">
-<text x="82" y="277">현관</text><text x="414" y="301">욕실</text><text x="534" y="301">욕실</text>
-<text x="120" y="74">발코니</text><text x="500" y="74">발코니</text><text x="320" y="469">발코니</text>
+<g fill="#6b635a" font-size="11.5" font-weight="700" letter-spacing="1">
+<text x="92" y="290">현관</text><text x="414" y="296">욕실</text><text x="534" y="296">욕실</text>
+<text x="120" y="76">발코니</text><text x="490" y="76">발코니</text><text x="320" y="470">발코니</text>
 </g>
 <!-- 범례 -->
-<g stroke="#c8102e" stroke-width="2.4" stroke-linecap="round"><path d="M40 529h30M40 536h30"/></g>
-<text x="80" y="537" text-anchor="start" fill="#1f2329" font-weight="700" font-size="13">샷시 교체 위치 (바깥 창)</text>
-<text x="600" y="537" text-anchor="end" fill="#9aa1a9" font-size="11">구조 참고용 · 실제와 조금 다를 수 있습니다</text>
-<text x="600" y="558" text-anchor="end" fill="#b3b9c0" font-size="10.5" letter-spacing="3">공간창호</text>
+<rect x="40" y="524" width="34" height="10" fill="#fff" stroke="#35302b" stroke-width="1.2"/><path d="M44 529h26" stroke="#c8102e" stroke-width="2.6" stroke-linecap="round"/>
+<text x="84" y="534" text-anchor="start" fill="#2a2622" font-weight="800" font-size="13">샷시 교체 위치 (바깥 창)</text>
+<text x="600" y="534" text-anchor="end" fill="#8d857b" font-size="11">구조 참고용 · 실제와 조금 다를 수 있습니다</text>
+<text x="600" y="562" text-anchor="end" fill="#b3aa9d" font-size="11" font-weight="700" letter-spacing="5">공간창호</text>
 </svg>
