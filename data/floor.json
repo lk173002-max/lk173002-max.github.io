@@ -1,0 +1,924 @@
+{
+ "한빛아파트|대전광역시 유성구 어은동": {
+  "72": "photos/floor/hanbit-eoeun-72.svg?v=2",
+  "85": "photos/floor/hanbit-eoeun-85.svg?v=12"
+ },
+ "마두백마마을5단지쌍용한성|경기도 고양일산동구 마두동": {
+  "50": "photos/floor/baekma5-madu-50.svg?v=3",
+  "70": "photos/floor/baekma5-madu-70.svg?v=1",
+  "85": "photos/floor/baekma5-madu-85.svg?v=1",
+  "102": "photos/floor/baekma5-madu-102.svg?v=3",
+  "135": "photos/floor/baekma5-madu-135.svg?v=3"
+ },
+ "마두백마마을3단지금호한양|경기도 고양일산동구 마두동": {
+  "42": "photos/floor/baekma3-madu-42.svg?v=1",
+  "84": "photos/floor/baekma3-madu-84.svg?v=1"
+ },
+ "일산중산마을10단지경남동신|경기도 고양일산동구 중산동": {
+  "74": "photos/floor/jungsan10-74.svg?v=1",
+  "85": "photos/floor/jungsan10-85.svg?v=1"
+ },
+ "마두강촌마을8단지우방|경기도 고양일산동구 마두동": {
+  "85": "photos/floor/gangchon8-85.svg?v=1",
+  "135": "photos/floor/gangchon8-135.svg?v=1",
+  "164": "photos/floor/gangchon8-164.svg?v=1"
+ },
+ "백석백송마을5단지삼호풍림|경기도 고양일산동구 백석동": {
+  "60": "photos/floor/baeksong5-60.svg?v=1",
+  "85": "photos/floor/baeksong5-85.svg?v=1"
+ },
+ "마두백마마을6단지벽산|경기도 고양일산동구 마두동": {
+  "60": "photos/floor/baekma6-60.svg?v=1",
+  "85": "photos/floor/baekma6-85.svg?v=1",
+  "102": "photos/floor/baekma6-102.svg?v=1",
+  "135": "photos/floor/baekma6-135.svg?v=1"
+ },
+ "장항호수마을2단지현대|경기도 고양일산동구 장항동": {
+  "60": "photos/floor/hosu2-60.svg?v=1",
+  "70": "photos/floor/hosu2-70.svg?v=1",
+  "85": "photos/floor/hosu2-85.svg?v=1"
+ },
+ "호수마을4단지롯데럭키|경기도 고양일산동구 장항동": {
+  "100": "photos/floor/hosu4-100.svg?v=1",
+  "135": "photos/floor/hosu4-135.svg?v=1",
+  "162": "photos/floor/hosu4-162.svg?v=1"
+ },
+ "마두강촌마을1단지동아|경기도 고양일산동구 마두동": {
+  "85": "photos/floor/gangchon1-85.svg?v=1",
+  "154": "photos/floor/gangchon1-154.svg?v=1"
+ },
+ "마두강촌마을2단지한신|경기도 고양일산동구 마두동": {
+  "94": "photos/floor/gangchon2-94.svg?v=1",
+  "135": "photos/floor/gangchon2-135.svg?v=1",
+  "174": "photos/floor/gangchon2-174.svg?v=1"
+ },
+ "마두강촌마을7단지선경코오롱|경기도 고양일산동구 마두동": {
+  "102": "photos/floor/gangchon7-102.svg?v=1",
+  "124": "photos/floor/gangchon7-124.svg?v=1",
+  "135": "photos/floor/gangchon7-135.svg?v=1"
+ },
+ "마두백마마을1단지삼성|경기도 고양일산동구 마두동": {
+  "102": "photos/floor/baekma1-102.svg?v=1",
+  "133": "photos/floor/baekma1-133.svg?v=1"
+ },
+ "마두백마마을2단지극동삼환|경기도 고양일산동구 마두동": {
+  "102": "photos/floor/baekma2-102.svg?v=1",
+  "115": "photos/floor/baekma2-115.svg?v=1"
+ },
+ "강촌마을3단지|경기도 고양일산동구 마두동": {
+  "135": "photos/floor/gangchon3-135.svg?v=1",
+  "153": "photos/floor/gangchon3-153.svg?v=1"
+ },
+ "백석백송마을8단지선경코오롱|경기도 고양일산동구 백석동": {
+  "51": "photos/floor/baeksong8-51.svg?v=1",
+  "71": "photos/floor/baeksong8-71.svg?v=1",
+  "85": "photos/floor/baeksong8-85.svg?v=1"
+ },
+ "백석백송마을9단지두산|경기도 고양일산동구 백석동": {
+  "60": "photos/floor/baeksong9-60.svg?v=1",
+  "71": "photos/floor/baeksong9-71.svg?v=1",
+  "85": "photos/floor/baeksong9-85.svg?v=1"
+ },
+ "백송3단지한신아파트|경기도 고양일산동구 백석동": {
+  "38": "photos/floor/hansin3-38.svg?v=1",
+  "50": "photos/floor/hansin3-50.svg?v=1",
+  "53": "photos/floor/hansin3-53.svg?v=1"
+ },
+ "백송3단지 우성아파트|경기도 고양일산동구 백석동": {
+  "50": "photos/floor/woosung3-50.svg?v=1",
+  "53": "photos/floor/woosung3-53.svg?v=1"
+ },
+ "백석백송마을2단지대림|경기도 고양일산동구 백석동": {
+  "59": "photos/floor/baeksong2-59.svg?v=1"
+ },
+ "백석백송마을1단지삼부|경기도 고양일산동구 백석동": {
+  "85": "photos/floor/baeksong1-85.svg?v=1"
+ },
+ "백석흰돌마을3단지국제한진|경기도 고양일산동구 백석동": {
+  "85": "photos/floor/huindol3-85.svg?v=1"
+ },
+ "중산마을8단지대우삼성|경기도 고양일산동구 중산동": {
+  "135": "photos/floor/jungsan8-135.svg?v=1"
+ },
+ "중산마을7단지코오롱|경기도 고양일산동구 중산동": {
+  "102": "photos/floor/jungsan7-102.svg?v=1"
+ },
+ "중산3단지일신건영|경기도 고양일산동구 중산동": {
+  "60": "photos/floor/jungsan3-60.svg?v=1"
+ },
+ "중산마을2단지코오롱아파트|경기도 고양일산동구 중산동": {
+  "50": "photos/floor/jungsan2-50.svg?v=1"
+ },
+ "백석백송마을7단지임광|경기도 고양일산동구 백석동": {
+  "59": "photos/floor/baeksong7-59.svg?v=1",
+  "67": "photos/floor/baeksong7-67.svg?v=1",
+  "84": "photos/floor/baeksong7-84.svg?v=1"
+ },
+ "장항호수5단지청구|경기도 고양일산동구 장항동": {
+  "50": "photos/floor/hosu5-50.svg?v=1",
+  "68": "photos/floor/hosu5-68.svg?v=1",
+  "85": "photos/floor/hosu5-85.svg?v=1"
+ },
+ "중산마을6단지태영|경기도 고양일산동구 중산동": {
+  "84": "photos/floor/jungsan6-84.svg?v=1"
+ },
+ "백마역중앙하이츠빌1|경기도 고양일산동구 풍동": {
+  "85": "photos/floor/heightsville1-85.svg?v=1"
+ },
+ "주엽강선마을3단지한신|경기도 고양일산서구 주엽동": {
+  "53": "photos/floor/gangseon3-53.svg?v=1",
+  "69": "photos/floor/gangseon3-69.svg?v=1",
+  "85": "photos/floor/gangseon3-85.svg?v=1"
+ },
+ "주엽강선마을7단지유원삼환|경기도 고양일산서구 주엽동": {
+  "59": "photos/floor/gangseon7-59.svg?v=1",
+  "71": "photos/floor/gangseon7-71.svg?v=1",
+  "85": "photos/floor/gangseon7-85.svg?v=1"
+ },
+ "주엽강선마을8단지LG롯데|경기도 고양일산서구 주엽동": {
+  "60": "photos/floor/gangseon8-60.svg?v=1",
+  "71": "photos/floor/gangseon8-71.svg?v=1",
+  "85": "photos/floor/gangseon8-85.svg?v=1"
+ },
+ "주엽강선마을9단지화성|경기도 고양일산서구 주엽동": {
+  "57": "photos/floor/gangseon9-57.svg?v=1",
+  "70": "photos/floor/gangseon9-70.svg?v=1",
+  "85": "photos/floor/gangseon9-85.svg?v=1"
+ },
+ "주엽강선마을4단지동신|경기도 고양일산서구 주엽동": {
+  "59": "photos/floor/gangseon4-59.svg?v=1",
+  "74": "photos/floor/gangseon4-74.svg?v=1",
+  "85": "photos/floor/gangseon4-85.svg?v=1"
+ },
+ "주엽강선마을16단지동문|경기도 고양일산서구 주엽동": {
+  "58": "photos/floor/gangseon16-58.svg?v=1",
+  "65": "photos/floor/gangseon16-65.svg?v=1",
+  "84": "photos/floor/gangseon16-84.svg?v=1"
+ },
+ "문촌마을(우성)1|경기도 고양일산서구 주엽동": {
+  "51": "photos/floor/munchon1-51.svg?v=1",
+  "69": "photos/floor/munchon1-69.svg?v=1",
+  "85": "photos/floor/munchon1-85.svg?v=1"
+ },
+ "문촌마을8단지동아|경기도 고양일산서구 주엽동": {
+  "59": "photos/floor/munchon8-59.svg?v=1",
+  "72": "photos/floor/munchon8-72.svg?v=1",
+  "85": "photos/floor/munchon8-85.svg?v=1"
+ },
+ "문촌마을16단지뉴삼익|경기도 고양일산서구 주엽동": {
+  "58": "photos/floor/munchon16-58.svg?v=1",
+  "67": "photos/floor/munchon16-67.svg?v=1",
+  "84": "photos/floor/munchon16-84.svg?v=1"
+ },
+ "문촌마을6단지기산쌍용|경기도 고양일산서구 주엽동": {
+  "60": "photos/floor/munchon6-60.svg?v=1",
+  "70": "photos/floor/munchon6-70.svg?v=1",
+  "85": "photos/floor/munchon6-85.svg?v=1"
+ },
+ "문촌마을14단지세경|경기도 고양일산서구 주엽동": {
+  "50": "photos/floor/munchon14-50.svg?v=1"
+ },
+ "문촌마을15단지부영|경기도 고양일산서구 주엽동": {
+  "50": "photos/floor/munchon15-50.svg?v=1"
+ },
+ "문촌마을19단지신우아파트|경기도 고양일산서구 주엽동": {
+  "60": "photos/floor/munchon19-60.svg?v=1",
+  "73": "photos/floor/munchon19-73.svg?v=1",
+  "85": "photos/floor/munchon19-85.svg?v=1",
+  "100": "photos/floor/munchon19-100.svg?v=1",
+  "127": "photos/floor/munchon19-127.svg?v=1",
+  "151": "photos/floor/munchon19-151.svg?v=1"
+ },
+ "문촌마을17단지신안|경기도 고양일산서구 주엽동": {
+  "102": "photos/floor/munchon17-102.svg?v=1",
+  "118": "photos/floor/munchon17-118.svg?v=1"
+ },
+ "주엽강선마을2단지경남|경기도 고양일산서구 주엽동": {
+  "102": "photos/floor/gangseon2-102.svg?v=1",
+  "129": "photos/floor/gangseon2-129.svg?v=1",
+  "165": "photos/floor/gangseon2-165.svg?v=1"
+ },
+ "일산후곡마을16단지동아코오롱|경기도 고양일산서구 일산동": {
+  "85": "photos/floor/hugok16-85.svg?v=1"
+ },
+ "일산후곡마을18단지현대|경기도 고양일산서구 일산동": {
+  "85": "photos/floor/hugok18-85.svg?v=1"
+ },
+ "주엽강선마을5단지동부건영|경기도 고양일산서구 주엽동": {
+  "100": "photos/floor/gangseon5-100.svg?v=1",
+  "132": "photos/floor/gangseon5-132.svg?v=1",
+  "134": "photos/floor/gangseon5-134.svg?v=1"
+ },
+ "문촌마을2단지라이프|경기도 고양일산서구 주엽동": {
+  "100": "photos/floor/munchon2-100.svg?v=1",
+  "127": "photos/floor/munchon2-127.svg?v=1",
+  "172": "photos/floor/munchon2-172.svg?v=1"
+ },
+ "문촌마을3단지우성|경기도 고양일산서구 주엽동": {
+  "102": "photos/floor/munchon3-102.svg?v=1",
+  "135": "photos/floor/munchon3-135.svg?v=1",
+  "163": "photos/floor/munchon3-163.svg?v=1"
+ },
+ "문촌마을4단지삼익|경기도 고양일산서구 주엽동": {
+  "101": "photos/floor/munchon4-101.svg?v=1",
+  "130": "photos/floor/munchon4-130.svg?v=1",
+  "190": "photos/floor/munchon4-190.svg?v=1"
+ },
+ "문촌마을18단지대원|경기도 고양일산서구 주엽동": {
+  "102": "photos/floor/munchon18-102.svg?v=1",
+  "130": "photos/floor/munchon18-130.svg?v=1",
+  "159": "photos/floor/munchon18-159.svg?v=1"
+ },
+ "성사신원당9단지태영|경기도 고양덕양구 성사동": {
+  "50": "photos/floor/sinwondang9-50.svg?v=1",
+  "59": "photos/floor/sinwondang9-59.svg?v=1"
+ },
+ "성사신원당6단지태영|경기도 고양덕양구 성사동": {
+  "55": "photos/floor/sinwondang6-55.svg?v=1",
+  "85": "photos/floor/sinwondang6-85.svg?v=1"
+ },
+ "신원당2단지태영|경기도 고양덕양구 성사동": {
+  "59": "photos/floor/sinwondang2-59.svg?v=1"
+ },
+ "성사신원당5단지대명|경기도 고양덕양구 성사동": {
+  "59": "photos/floor/sinwondang5-59.svg?v=1",
+  "83": "photos/floor/sinwondang5-83.svg?v=1"
+ },
+ "성사어울림마을1단지동문|경기도 고양덕양구 성사동": {
+  "63": "photos/floor/eoullim1-63.svg?v=1",
+  "84": "photos/floor/eoullim1-84.svg?v=1"
+ },
+ "신원당8단지삼보아파트|경기도 고양덕양구 성사동": {
+  "85": "photos/floor/sinwondang8-85.svg?v=1",
+  "114": "photos/floor/sinwondang8-114.svg?v=1"
+ },
+ "행신소만9단지부영|경기도 고양덕양구 행신동": {
+  "44": "photos/floor/soman9-44.svg?v=1"
+ },
+ "행신소만8단지풍림|경기도 고양덕양구 행신동": {
+  "45": "photos/floor/soman8-45.svg?v=1",
+  "73": "photos/floor/soman8-73.svg?v=1"
+ },
+ "소만5단지행신삼신|경기도 고양덕양구 행신동": {
+  "51": "photos/floor/soman5-51.svg?v=1",
+  "60": "photos/floor/soman5-60.svg?v=1",
+  "80": "photos/floor/soman5-80.svg?v=1"
+ },
+ "소만성원6단지아파트|경기도 고양덕양구 행신동": {
+  "50": "photos/floor/soman6-50.svg?v=1",
+  "59": "photos/floor/soman6-59.svg?v=1"
+ },
+ "행신동성아파트입주자대표회의|경기도 고양덕양구 행신동": {
+  "59": "photos/floor/dongseong-59.svg?v=1",
+  "85": "photos/floor/dongseong-85.svg?v=1"
+ },
+ "행신소만7단지대명|경기도 고양덕양구 행신동": {
+  "59": "photos/floor/soman7-59.svg?v=1"
+ },
+ "행신무원마을6단지두산|경기도 고양덕양구 행신동": {
+  "72": "photos/floor/muwon6-72.svg?v=1",
+  "85": "photos/floor/muwon6-85.svg?v=1"
+ },
+ "행신무원마을7단지신우|경기도 고양덕양구 행신동": {
+  "73": "photos/floor/muwon7-73.svg?v=1",
+  "85": "photos/floor/muwon7-85.svg?v=1"
+ },
+ "행신무원마을1단지부영|경기도 고양덕양구 행신동": {
+  "69": "photos/floor/muwon1-69.svg?v=1"
+ },
+ "행신무원마을2단지삼보|경기도 고양덕양구 행신동": {
+  "85": "photos/floor/muwon2-85.svg?v=1",
+  "110": "photos/floor/muwon2-110.svg?v=1"
+ },
+ "행신무원마을8단지신안|경기도 고양덕양구 행신동": {
+  "102": "photos/floor/muwon8-102.svg?v=1",
+  "118": "photos/floor/muwon8-118.svg?v=1",
+  "135": "photos/floor/muwon8-135.svg?v=1"
+ },
+ "행신무원마을3단지동신아파트|경기도 고양덕양구 행신동": {
+  "102": "photos/floor/muwon3-102.svg?v=1",
+  "135": "photos/floor/muwon3-135.svg?v=1"
+ },
+ "행신무원마을5단지쌍용한진|경기도 고양덕양구 행신동": {
+  "102": "photos/floor/muwon5-102.svg?v=1",
+  "134": "photos/floor/muwon5-134.svg?v=1"
+ },
+ "행신무원마을9단지기산|경기도 고양덕양구 행신동": {
+  "102": "photos/floor/muwon9-102.svg?v=1",
+  "135": "photos/floor/muwon9-135.svg?v=1"
+ },
+ "행신소만2단지신안|경기도 고양덕양구 행신동": {
+  "85": "photos/floor/soman2-85.svg?v=1"
+ },
+ "행신햇빛19단지연금공단|경기도 고양덕양구 행신동": {
+  "85": "photos/floor/haetbit19-85.svg?v=1"
+ },
+ "신원당동신1차|경기도 고양덕양구 성사동": {
+  "102": "photos/floor/sinwondang7-102.svg?v=1",
+  "135": "photos/floor/sinwondang7-135.svg?v=1"
+ },
+ "달빛마을3단지|경기도 고양덕양구 화정동": {
+  "85": "photos/floor/dalbit3-85.svg?v=1"
+ },
+ "중동포도마을삼보|경기도 부천원미구 중동": {
+  "60": "photos/floor/podo-60.svg?v=1",
+  "75": "photos/floor/podo-75.svg?v=1",
+  "85": "photos/floor/podo-85.svg?v=1"
+ },
+ "중동포도마을영남|경기도 부천원미구 중동": {
+  "60": "photos/floor/podo-60.svg?v=1",
+  "75": "photos/floor/podo-75.svg?v=1",
+  "85": "photos/floor/podo-85.svg?v=1"
+ },
+ "중동연화마을건영|경기도 부천원미구 중동": {
+  "54": "photos/floor/yeonhwa-gy-54.svg?v=1",
+  "76": "photos/floor/yeonhwa-gy-76.svg?v=1",
+  "84": "photos/floor/yeonhwa-gy-84.svg?v=1"
+ },
+ "중동연화마을대원|경기도 부천원미구 중동": {
+  "50": "photos/floor/yeonhwa-dw-50.svg?v=1",
+  "85": "photos/floor/yeonhwa-dw-85.svg?v=1",
+  "127": "photos/floor/yeonhwa-dw-127.svg?v=1"
+ },
+ "중동연화마을쌍용|경기도 부천원미구 중동": {
+  "60": "photos/floor/yeonhwa-sy-60.svg?v=1",
+  "85": "photos/floor/yeonhwa-sy-85.svg?v=1",
+  "102": "photos/floor/yeonhwa-sy-102.svg?v=1",
+  "134": "photos/floor/yeonhwa-sy-134.svg?v=1"
+ },
+ "상동한아름한국|경기도 부천원미구 상동": {
+  "48": "photos/floor/hanareum-hk-48.svg?v=1",
+  "59": "photos/floor/hanareum-hk-59.svg?v=1",
+  "72": "photos/floor/hanareum-hk-72.svg?v=1"
+ },
+ "상동한아름동원|경기도 부천원미구 상동": {
+  "59": "photos/floor/hanareum-dw-59.svg?v=1",
+  "85": "photos/floor/hanareum-dw-85.svg?v=1"
+ },
+ "반달마을삼익아파트|경기도 부천원미구 상동": {
+  "59": "photos/floor/bandal-si-59.svg?v=1",
+  "83": "photos/floor/bandal-si-83.svg?v=1"
+ },
+ "상동반달마을건영|경기도 부천원미구 상동": {
+  "40": "photos/floor/bandal-gy-40.svg?v=1",
+  "56": "photos/floor/bandal-gy-56.svg?v=1",
+  "60": "photos/floor/bandal-gy-60.svg?v=1"
+ },
+ "반달마을선경아파트|경기도 부천원미구 상동": {
+  "40": "photos/floor/bandal-sk-40.svg?v=1",
+  "50": "photos/floor/bandal-sk-50.svg?v=1",
+  "59": "photos/floor/bandal-sk-59.svg?v=1"
+ },
+ "반달마을극동아파트|경기도 부천원미구 상동": {
+  "60": "photos/floor/bandal-gd-60.svg?v=1",
+  "85": "photos/floor/bandal-gd-85.svg?v=1"
+ },
+ "반달마을동아아파트|경기도 부천원미구 상동": {
+  "50": "photos/floor/bandal-sk-50.svg?v=1",
+  "59": "photos/floor/bandal-sk-59.svg?v=1"
+ },
+ "중동꿈마을동아|경기도 부천원미구 중동": {
+  "60": "photos/floor/kkum-da-60.svg?v=1",
+  "85": "photos/floor/kkum-da-85.svg?v=1",
+  "102": "photos/floor/kkum-da-102.svg?v=1",
+  "135": "photos/floor/kkum-da-135.svg?v=1"
+ },
+ "중동보람마을동남|경기도 부천원미구 중동": {
+  "60": "photos/floor/boram-dn-60.svg?v=1",
+  "85": "photos/floor/boram-dn-85.svg?v=1"
+ },
+ "중동보람마을아주|경기도 부천원미구 중동": {
+  "85": "photos/floor/boram-aj-85.svg?v=1",
+  "126": "photos/floor/boram-aj-126.svg?v=1"
+ },
+ "중동중흥마을극동두산|경기도 부천원미구 중동": {
+  "102": "photos/floor/jungheung-gd-102.svg?v=1",
+  "134": "photos/floor/jungheung-gd-134.svg?v=1"
+ },
+ "중동중흥마을신동아영남|경기도 부천원미구 중동": {
+  "102": "photos/floor/jungheung-sd-102.svg?v=1",
+  "135": "photos/floor/jungheung-sd-135.svg?v=1"
+ },
+ "상동사랑마을청구|경기도 부천원미구 상동": {
+  "102": "photos/floor/sarang-cg-102.svg?v=1",
+  "135": "photos/floor/sarang-cg-135.svg?v=1"
+ },
+ "중동그린타운우성2차|경기도 부천원미구 중동": {
+  "60": "photos/floor/green-ws2-60.svg?v=1",
+  "85": "photos/floor/green-ws2-85.svg?v=1"
+ },
+ "중동그린타운한신|경기도 부천원미구 중동": {
+  "114": "photos/floor/green-hs-114.svg?v=1",
+  "133": "photos/floor/green-hs-133.svg?v=1"
+ },
+ "미리내마을 동성아파트|경기도 부천원미구 중동": {
+  "53": "photos/floor/mirinae-ds-53.svg?v=1",
+  "78": "photos/floor/mirinae-ds-78.svg?v=1",
+  "85": "photos/floor/mirinae-ds-85.svg?v=1"
+ },
+ "미리내마을 롯데아파트|경기도 부천원미구 중동": {
+  "64": "photos/floor/mirinae-lt-64.svg?v=1",
+  "72": "photos/floor/mirinae-lt-72.svg?v=1",
+  "85": "photos/floor/mirinae-lt-85.svg?v=1"
+ },
+ "중동무지개마을동신|경기도 부천원미구 중동": {
+  "59": "photos/floor/mujigae-ds-59.svg?v=1",
+  "85": "photos/floor/mujigae-ds-85.svg?v=1"
+ },
+ "중동포도마을뉴서울|경기도 부천원미구 중동": {
+  "111": "photos/floor/podo-ns-111.svg?v=1",
+  "132": "photos/floor/podo-ns-132.svg?v=1"
+ },
+ "상동꿈동산신안|경기도 부천원미구 상동": {
+  "135": "photos/floor/kkumdongsan-sa-135.svg?v=1"
+ },
+ "원미두산|경기도 부천원미구 원미동": {
+  "60": "photos/floor/wonmi-ds-60.svg?v=1",
+  "85": "photos/floor/wonmi-ds-85.svg?v=1",
+  "119": "photos/floor/wonmi-ds-119.svg?v=1"
+ },
+ "원미풍림|경기도 부천원미구 원미동": {
+  "60": "photos/floor/wonmi-pl-60.svg?v=1",
+  "85": "photos/floor/wonmi-pl-85.svg?v=1",
+  "114": "photos/floor/wonmi-pl-114.svg?v=1"
+ },
+ "약대현대아파트|경기도 부천원미구 약대동": {
+  "63": "photos/floor/yakdae-hd-63.svg?v=1"
+ },
+ "상동라일락마을신성미소지움|경기도 부천원미구 상동": {
+  "60": "photos/floor/lilac-ss-60.svg?v=1"
+ },
+ "상동진달래마을신동아아파트|경기도 부천원미구 상동": {
+  "85": "photos/floor/jindallae-sd-85.svg?v=1"
+ },
+ "소사삼익세라믹1차2차|경기도 부천소사구 괴안동": {
+  "43": "photos/floor/samik-43.svg?v=1",
+  "57": "photos/floor/samik-57.svg?v=1",
+  "70": "photos/floor/samik-70.svg?v=1",
+  "76": "photos/floor/samik-76.svg?v=1",
+  "85": "photos/floor/samik-85.svg?v=1",
+  "109": "photos/floor/samik-109.svg?v=1"
+ },
+ "괴안동삼익3차아파트|경기도 부천소사구 괴안동": {
+  "57": "photos/floor/samik-57.svg?v=1",
+  "70": "photos/floor/samik3-70.svg?v=1",
+  "85": "photos/floor/samik-85.svg?v=1",
+  "109": "photos/floor/samik3-109.svg?v=1"
+ },
+ "우성송내|경기도 부천소사구 송내동": {
+  "72": "photos/floor/woosung-sn-72.svg?v=1",
+  "85": "photos/floor/woosung-sn-85.svg?v=1"
+ },
+ "부천한신|경기도 부천소사구 소사본동": {
+  "41": "photos/floor/bucheon-hs-41.svg?v=1",
+  "64": "photos/floor/bucheon-hs-64.svg?v=1",
+  "84": "photos/floor/bucheon-hs-84.svg?v=1"
+ },
+ "뉴서울송내동|경기도 부천소사구 송내동": {
+  "60": "photos/floor/newseoul-sn-60.svg?v=1",
+  "85": "photos/floor/newseoul-sn-85.svg?v=1",
+  "124": "photos/floor/newseoul-sn-124.svg?v=1"
+ },
+ "법동그린타운|대전광역시 대덕구 법동": {
+  "59": "photos/floor/dj-greentown-59.svg?v=1",
+  "85": "photos/floor/dj-greentown-85.svg?v=1"
+ },
+ "법동삼호|대전광역시 대덕구 법동": {
+  "77": "photos/floor/dj-samho-77.svg?v=1",
+  "85": "photos/floor/dj-samho-85.svg?v=1"
+ },
+ "법동삼익소월|대전광역시 대덕구 법동": {
+  "60": "photos/floor/dj-samiksowol-60.svg?v=1",
+  "85": "photos/floor/dj-samiksowol-85.svg?v=1"
+ },
+ "법동보람|대전광역시 대덕구 법동": {
+  "59": "photos/floor/dj-boram-59.svg?v=1",
+  "83": "photos/floor/dj-boram-83.svg?v=1",
+  "99": "photos/floor/dj-boram-99.svg?v=1",
+  "125": "photos/floor/dj-boram-125.svg?v=1"
+ },
+ "선비마을1|대전광역시 대덕구 법동": {
+  "52": "photos/floor/dj-seonbi1-52.svg?v=1",
+  "60": "photos/floor/dj-seonbi1-60.svg?v=1",
+  "85": "photos/floor/dj-seonbi1-85.svg?v=1"
+ },
+ "법동영진로얄|대전광역시 대덕구 법동": {
+  "74": "photos/floor/dj-yj-beop-74.svg?v=1",
+  "85": "photos/floor/dj-yj-beop-85.svg?v=1",
+  "125": "photos/floor/dj-yj-beop-125.svg?v=1"
+ },
+ "법동유원|대전광역시 대덕구 법동": {
+  "59": "photos/floor/dj-yuwon-59.svg?v=1",
+  "71": "photos/floor/dj-yuwon-71.svg?v=1",
+  "85": "photos/floor/dj-yuwon-85.svg?v=1",
+  "109": "photos/floor/dj-yuwon-109.svg?v=1"
+ },
+ "비래현대|대전광역시 대덕구 비래동": {
+  "73": "photos/floor/dj-birae-hd-73.svg?v=1",
+  "85": "photos/floor/dj-birae-hd-85.svg?v=1"
+ },
+ "선비마을 2단지 아파트|대전광역시 대덕구 송촌동": {
+  "60": "photos/floor/dj-seonbi2-60.svg?v=1",
+  "84": "photos/floor/dj-seonbi2-84.svg?v=1",
+  "99": "photos/floor/dj-seonbi2-99.svg?v=1"
+ },
+ "선비마을3단지|대전광역시 대덕구 송촌동": {
+  "60": "photos/floor/dj-seonbi3-60.svg?v=1",
+  "73": "photos/floor/dj-seonbi3-73.svg?v=1",
+  "85": "photos/floor/dj-seonbi3-85.svg?v=1",
+  "118": "photos/floor/dj-seonbi3-118.svg?v=1"
+ },
+ "선비마을4단지|대전광역시 대덕구 송촌동": {
+  "60": "photos/floor/dj-seonbi4-60.svg?v=1",
+  "74": "photos/floor/dj-seonbi4-74.svg?v=1",
+  "85": "photos/floor/dj-seonbi4-85.svg?v=1",
+  "137": "photos/floor/dj-seonbi4-137.svg?v=1"
+ },
+ "선비마을5단지|대전광역시 대덕구 송촌동": {
+  "60": "photos/floor/dj-seonbi5-60.svg?v=1",
+  "76": "photos/floor/dj-seonbi5-76.svg?v=1",
+  "85": "photos/floor/dj-seonbi5-85.svg?v=1",
+  "100": "photos/floor/dj-seonbi5-100.svg?v=1",
+  "132": "photos/floor/dj-seonbi5-132.svg?v=1"
+ },
+ "오정동신동아|대전광역시 대덕구 오정동": {
+  "68": "photos/floor/dj-ojeong-sd-68.svg?v=1",
+  "85": "photos/floor/dj-ojeong-sd-85.svg?v=1",
+  "100": "photos/floor/dj-ojeong-sd-100.svg?v=1",
+  "112": "photos/floor/dj-ojeong-sd-112.svg?v=1",
+  "126": "photos/floor/dj-ojeong-sd-126.svg?v=1"
+ },
+ "목상다사랑|대전광역시 대덕구 목상동": {
+  "50": "photos/floor/dj-dasarang-50.svg?v=1"
+ },
+ "유락아파트|대전광역시 대덕구 석봉동": {
+  "60": "photos/floor/dj-yurak-60.svg?v=1",
+  "72": "photos/floor/dj-yurak-72.svg?v=1"
+ },
+ "신탄서우|대전광역시 대덕구 석봉동": {
+  "67": "photos/floor/dj-seowoo-st-67.svg?v=1",
+  "72": "photos/floor/dj-seowoo-st-72.svg?v=1"
+ },
+ "비래금성백조2차|대전광역시 대덕구 비래동": {
+  "80": "photos/floor/dj-birae-gs2-80.svg?v=1"
+ },
+ "용운삼정하이츠|대전광역시 동구 용운동": {
+  "56": "photos/floor/dj-yongun-sj-56.svg?v=1",
+  "72": "photos/floor/dj-yongun-sj-72.svg?v=1"
+ },
+ "새피앙|대전광역시 동구 용전동": {
+  "59": "photos/floor/dj-saepiang-59.svg?v=1"
+ },
+ "용전 한숲|대전광역시 동구 용전동": {
+  "60": "photos/floor/dj-hansup-60.svg?v=1",
+  "85": "photos/floor/dj-hansup-85.svg?v=1",
+  "100": "photos/floor/dj-hansup-100.svg?v=1",
+  "115": "photos/floor/dj-hansup-115.svg?v=1"
+ },
+ "신동아|대전광역시 동구 용전동": {
+  "68": "photos/floor/dj-yongjeon-sd-68.svg?v=1",
+  "85": "photos/floor/dj-yongjeon-sd-85.svg?v=1",
+  "112": "photos/floor/dj-yongjeon-sd-112.svg?v=1"
+ },
+ "인동현대아파트|대전광역시 동구 인동": {
+  "71": "photos/floor/dj-indong-hd-71.svg?v=1"
+ },
+ "대성삼익세라믹|대전광역시 동구 대성동": {
+  "73": "photos/floor/dj-daeseong-si-73.svg?v=1",
+  "85": "photos/floor/dj-daeseong-si-85.svg?v=1"
+ },
+ "빌라맨션|대전광역시 동구 삼성동": {
+  "140": "photos/floor/dj-villa-ms-140.svg?v=1"
+ },
+ "솔랑마을|대전광역시 동구 삼성동": {
+  "85": "photos/floor/dj-sollang-85.svg?v=1"
+ },
+ "괴정동 한신아파트|대전광역시 서구 괴정동": {
+  "69": "photos/floor/dj-goejeong-hs-69.svg?v=1"
+ },
+ "내동롯데아파트|대전광역시 서구 내동": {
+  "72": "photos/floor/dj-naedong-lt-72.svg?v=1",
+  "85": "photos/floor/dj-naedong-lt-85.svg?v=1",
+  "102": "photos/floor/dj-naedong-lt-102.svg?v=1",
+  "134": "photos/floor/dj-naedong-lt-134.svg?v=1"
+ },
+ "내동서우아파트|대전광역시 서구 내동": {
+  "40": "photos/floor/dj-naedong-sw-40.svg?v=1",
+  "50": "photos/floor/dj-naedong-sw-50.svg?v=1",
+  "63": "photos/floor/dj-naedong-sw-63.svg?v=1",
+  "76": "photos/floor/dj-naedong-sw-76.svg?v=1",
+  "79": "photos/floor/dj-naedong-sw-79.svg?v=1"
+ },
+ "내동코오롱|대전광역시 서구 내동": {
+  "70": "photos/floor/dj-naedong-kl-70.svg?v=1",
+  "85": "photos/floor/dj-naedong-kl-85.svg?v=1",
+  "117": "photos/floor/dj-naedong-kl-117.svg?v=1"
+ },
+ "강변들보람아파트|대전광역시 서구 정림동": {
+  "60": "photos/floor/dj-gangbyeon-br-60.svg?v=1",
+  "73": "photos/floor/dj-gangbyeon-br-73.svg?v=1",
+  "85": "photos/floor/dj-gangbyeon-br-85.svg?v=1"
+ },
+ "정림삼정하이츠|대전광역시 서구 정림동": {
+  "57": "photos/floor/dj-jeongnim-sj-57.svg?v=1"
+ },
+ "정림우성|대전광역시 서구 정림동": {
+  "60": "photos/floor/dj-jeongnim-ws-60.svg?v=1",
+  "85": "photos/floor/dj-jeongnim-ws-85.svg?v=1",
+  "102": "photos/floor/dj-jeongnim-ws-102.svg?v=1"
+ },
+ "동산맨션|대전광역시 서구 갈마동": {
+  "64": "photos/floor/dj-dongsan-64.svg?v=1",
+  "85": "photos/floor/dj-dongsan-85.svg?v=1"
+ },
+ "도마동대아|대전광역시 서구 도마동": {
+  "85": "photos/floor/dj-doma-daea-85.svg?v=1"
+ },
+ "효성타운|대전광역시 서구 도마동": {
+  "60": "photos/floor/dj-hyoseong-60.svg?v=1",
+  "73": "photos/floor/dj-hyoseong-73.svg?v=1",
+  "85": "photos/floor/dj-hyoseong-85.svg?v=1",
+  "103": "photos/floor/dj-hyoseong-103.svg?v=1"
+ },
+ "가람아파트|대전광역시 서구 둔산동": {
+  "85": "photos/floor/dj-garam-85.svg?v=1",
+  "123": "photos/floor/dj-garam-123.svg?v=1",
+  "137": "photos/floor/dj-garam-137.svg?v=1"
+ },
+ "둥지아파트|대전광역시 서구 둔산동": {
+  "71": "photos/floor/dj-dungji-71.svg?v=1",
+  "85": "photos/floor/dj-dungji-85.svg?v=1"
+ },
+ "샘머리1단지|대전광역시 서구 둔산동": {
+  "60": "photos/floor/dj-saemmeori1-60.svg?v=1",
+  "85": "photos/floor/dj-saemmeori1-85.svg?v=1"
+ },
+ "샘머리2단지|대전광역시 서구 둔산동": {
+  "85": "photos/floor/dj-saemmeori2-85.svg?v=1"
+ },
+ "수정타운|대전광역시 서구 둔산동": {
+  "72": "photos/floor/dj-sujeong-72.svg?v=1",
+  "85": "photos/floor/dj-sujeong-85.svg?v=1"
+ },
+ "은하수|대전광역시 서구 둔산동": {
+  "60": "photos/floor/dj-eunhasu-60.svg?v=1",
+  "85": "photos/floor/dj-eunhasu-85.svg?v=1"
+ },
+ "둔산청솔아파트|대전광역시 서구 둔산동": {
+  "74": "photos/floor/dj-cheongsol-ds-74.svg?v=1",
+  "85": "photos/floor/dj-cheongsol-ds-85.svg?v=1"
+ },
+ "둔산 크로바|대전광역시 서구 둔산동": {
+  "85": "photos/floor/dj-crova-85.svg?v=1",
+  "102": "photos/floor/dj-crova-102.svg?v=1",
+  "115": "photos/floor/dj-crova-115.svg?v=1",
+  "135": "photos/floor/dj-crova-135.svg?v=1"
+ },
+ "파랑새아파트|대전광역시 서구 둔산동": {
+  "73": "photos/floor/dj-parangsae-73.svg?v=1",
+  "85": "photos/floor/dj-parangsae-85.svg?v=1"
+ },
+ "햇님아파트|대전광역시 서구 둔산동": {
+  "75": "photos/floor/dj-haetnim-75.svg?v=1",
+  "93": "photos/floor/dj-haetnim-93.svg?v=1",
+  "128": "photos/floor/dj-haetnim-128.svg?v=1",
+  "165": "photos/floor/dj-haetnim-165.svg?v=1"
+ },
+ "국화동성아파트|대전광역시 서구 둔산동": {
+  "77": "photos/floor/dj-gukhwa-ds-77.svg?v=1",
+  "134": "photos/floor/dj-gukhwa-ds-134.svg?v=1"
+ },
+ "국화라이프아파트|대전광역시 서구 둔산동": {
+  "77": "photos/floor/dj-gukhwa-life-77.svg?v=1",
+  "114": "photos/floor/dj-gukhwa-life-114.svg?v=1",
+  "150": "photos/floor/dj-gukhwa-life-150.svg?v=1"
+ },
+ "국화신동아아파트|대전광역시 서구 둔산동": {
+  "77": "photos/floor/dj-gukhwa-sd-77.svg?v=1",
+  "84": "photos/floor/dj-gukhwa-sd-84.svg?v=1",
+  "128": "photos/floor/dj-gukhwa-sd-128.svg?v=1"
+ },
+ "국화우성아파트|대전광역시 서구 둔산동": {
+  "74": "photos/floor/dj-gukhwa-ws-74.svg?v=1",
+  "115": "photos/floor/dj-gukhwa-ws-115.svg?v=1",
+  "158": "photos/floor/dj-gukhwa-ws-158.svg?v=1"
+ },
+ "국화한신아파트|대전광역시 서구 둔산동": {
+  "85": "photos/floor/dj-gukhwa-hs-85.svg?v=1",
+  "115": "photos/floor/dj-gukhwa-hs-115.svg?v=1",
+  "166": "photos/floor/dj-gukhwa-hs-166.svg?v=1"
+ },
+ "강변|대전광역시 서구 만년동": {
+  "100": "photos/floor/dj-mannyeon-gb-100.svg?v=1",
+  "128": "photos/floor/dj-mannyeon-gb-128.svg?v=1"
+ },
+ "상아아파트|대전광역시 서구 만년동": {
+  "77": "photos/floor/dj-sanga-77.svg?v=1"
+ },
+ "상록수|대전광역시 서구 만년동": {
+  "43": "photos/floor/dj-sangnoksu-43.svg?v=1",
+  "60": "photos/floor/dj-sangnoksu-60.svg?v=1"
+ },
+ "초원|대전광역시 서구 만년동": {
+  "60": "photos/floor/dj-chowon-60.svg?v=1"
+ },
+ "누리아파트|대전광역시 서구 월평동": {
+  "85": "photos/floor/dj-nuri-85.svg?v=1",
+  "126": "photos/floor/dj-nuri-126.svg?v=1"
+ },
+ "무궁화|대전광역시 서구 월평동": {
+  "102": "photos/floor/dj-mugunghwa-102.svg?v=1"
+ },
+ "백합|대전광역시 서구 월평동": {
+  "71": "photos/floor/dj-baekhap-71.svg?v=1",
+  "85": "photos/floor/dj-baekhap-85.svg?v=1"
+ },
+ "샛별|대전광역시 서구 월평동": {
+  "71": "photos/floor/dj-saetbyeol-71.svg?v=1",
+  "85": "photos/floor/dj-saetbyeol-85.svg?v=1"
+ },
+ "월평타운|대전광역시 서구 월평동": {
+  "60": "photos/floor/dj-wolpyeong-town-60.svg?v=1",
+  "85": "photos/floor/dj-wolpyeong-town-85.svg?v=1"
+ },
+ "진달래아파트|대전광역시 서구 월평동": {
+  "61": "photos/floor/dj-jindallae-61.svg?v=1",
+  "85": "photos/floor/dj-jindallae-85.svg?v=1"
+ },
+ "하나로|대전광역시 서구 월평동": {
+  "51": "photos/floor/dj-hanaro-51.svg?v=1",
+  "60": "photos/floor/dj-hanaro-60.svg?v=1"
+ },
+ "한아름|대전광역시 서구 월평동": {
+  "102": "photos/floor/dj-hanareum-wp-102.svg?v=1",
+  "124": "photos/floor/dj-hanareum-wp-124.svg?v=1",
+  "163": "photos/floor/dj-hanareum-wp-163.svg?v=1"
+ },
+ "황실타운아파트|대전광역시 서구 월평동": {
+  "66": "photos/floor/dj-hwangsil-66.svg?v=1",
+  "85": "photos/floor/dj-hwangsil-85.svg?v=1"
+ },
+ "공작한양아파트|대전광역시 서구 탄방동": {
+  "73": "photos/floor/dj-gongjak-73.svg?v=1",
+  "85": "photos/floor/dj-gongjak-85.svg?v=1"
+ },
+ "개나리|대전광역시 서구 탄방동": {
+  "85": "photos/floor/dj-gaenari-85.svg?v=1"
+ },
+ "한가람|대전광역시 서구 탄방동": {
+  "40": "photos/floor/dj-hangaram-40.svg?v=1",
+  "60": "photos/floor/dj-hangaram-60.svg?v=1",
+  "85": "photos/floor/dj-hangaram-85.svg?v=1"
+ },
+ "강변금성백조아파트|대전광역시 서구 정림동": {
+  "60": "photos/floor/dj-gangbyeon-gs-60.svg?v=1",
+  "85": "photos/floor/dj-gangbyeon-gs-85.svg?v=1"
+ },
+ "가수원 계룡아파트|대전광역시 서구 가수원동": {
+  "59": "photos/floor/dj-gasuwon-gr-59.svg?v=1",
+  "81": "photos/floor/dj-gasuwon-gr-81.svg?v=1"
+ },
+ "은아2단지|대전광역시 서구 가수원동": {
+  "60": "photos/floor/dj-euna2-60.svg?v=1"
+ },
+ "대우꿈나무|대전광역시 서구 둔산동": {
+  "71": "photos/floor/dj-kkumnamu-71.svg?v=1",
+  "85": "photos/floor/dj-kkumnamu-85.svg?v=1"
+ },
+ "복수계룡|대전광역시 서구 복수동": {
+  "63": "photos/floor/dj-boksu-gr-63.svg?v=1",
+  "76": "photos/floor/dj-boksu-gr-76.svg?v=1"
+ },
+ "다모아타운|대전광역시 서구 월평동": {
+  "63": "photos/floor/dj-damoa-63.svg?v=1",
+  "84": "photos/floor/dj-damoa-84.svg?v=1"
+ },
+ "하나|대전광역시 중구 유천동": {
+  "60": "photos/floor/dj-hana-yc-60.svg?v=1",
+  "76": "photos/floor/dj-hana-yc-76.svg?v=1",
+  "85": "photos/floor/dj-hana-yc-85.svg?v=1"
+ },
+ "금호한사랑아파트|대전광역시 중구 목동": {
+  "85": "photos/floor/dj-geumho-hs-85.svg?v=1",
+  "126": "photos/floor/dj-geumho-hs-126.svg?v=1",
+  "141": "photos/floor/dj-geumho-hs-141.svg?v=1"
+ },
+ "산성한밭가든|대전광역시 중구 산성동": {
+  "64": "photos/floor/dj-sanseong-hb-64.svg?v=1",
+  "85": "photos/floor/dj-sanseong-hb-85.svg?v=1"
+ },
+ "선화동현대아파트|대전광역시 중구 선화동": {
+  "85": "photos/floor/dj-seonhwa-hd-85.svg?v=1",
+  "133": "photos/floor/dj-seonhwa-hd-133.svg?v=1"
+ },
+ "삼성아파트|대전광역시 중구 오류동": {
+  "55": "photos/floor/dj-samsung-or-55.svg?v=1",
+  "74": "photos/floor/dj-samsung-or-74.svg?v=1",
+  "84": "photos/floor/dj-samsung-or-84.svg?v=1",
+  "85": "photos/floor/dj-samsung-or-85.svg?v=1",
+  "108": "photos/floor/dj-samsung-or-108.svg?v=1",
+  "109": "photos/floor/dj-samsung-or-109.svg?v=1",
+  "129": "photos/floor/dj-samsung-or-129.svg?v=1"
+ },
+ "중촌금성백조|대전광역시 중구 중촌동": {
+  "68": "photos/floor/dj-jungchon-gs-68.svg?v=1",
+  "79": "photos/floor/dj-jungchon-gs-79.svg?v=1"
+ },
+ "중촌금호|대전광역시 중구 중촌동": {
+  "55": "photos/floor/dj-jungchon-gh-55.svg?v=1",
+  "70": "photos/floor/dj-jungchon-gh-70.svg?v=1",
+  "83": "photos/floor/dj-jungchon-gh-83.svg?v=1"
+ },
+ "중촌현대|대전광역시 중구 중촌동": {
+  "52": "photos/floor/dj-jungchon-hd-52.svg?v=1",
+  "64": "photos/floor/dj-jungchon-hd-64.svg?v=1",
+  "71": "photos/floor/dj-jungchon-hd-71.svg?v=1",
+  "79": "photos/floor/dj-jungchon-hd-79.svg?v=1",
+  "80": "photos/floor/dj-jungchon-hd-80.svg?v=1",
+  "85": "photos/floor/dj-jungchon-hd-85.svg?v=1"
+ },
+ "삼부2단지|대전광역시 중구 태평동": {
+  "61": "photos/floor/dj-sambu2-61.svg?v=1",
+  "81": "photos/floor/dj-sambu2-81.svg?v=1",
+  "127": "photos/floor/dj-sambu2-127.svg?v=1"
+ },
+ "삼부아파트3단지|대전광역시 중구 태평동": {
+  "70": "photos/floor/dj-sambu3-70.svg?v=1",
+  "85": "photos/floor/dj-sambu3-85.svg?v=1",
+  "112": "photos/floor/dj-sambu3-112.svg?v=1",
+  "141": "photos/floor/dj-sambu3-141.svg?v=1"
+ },
+ "태평삼부4단지|대전광역시 중구 태평동": {
+  "85": "photos/floor/dj-sambu4-85.svg?v=1",
+  "107": "photos/floor/dj-sambu4-107.svg?v=1",
+  "121": "photos/floor/dj-sambu4-121.svg?v=1",
+  "134": "photos/floor/dj-sambu4-134.svg?v=1"
+ },
+ "태평삼부5단지|대전광역시 중구 태평동": {
+  "84": "photos/floor/dj-sambu5-84.svg?v=1",
+  "122": "photos/floor/dj-sambu5-122.svg?v=1"
+ },
+ "현대남촌|대전광역시 중구 유천동": {
+  "60": "photos/floor/dj-namchon-60.svg?v=1",
+  "85": "photos/floor/dj-namchon-85.svg?v=1"
+ },
+ "유천1차현대아파트|대전광역시 중구 유천동": {
+  "85": "photos/floor/dj-yucheon1-85.svg?v=1",
+  "107": "photos/floor/dj-yucheon1-107.svg?v=1",
+  "127": "photos/floor/dj-yucheon1-127.svg?v=1",
+  "130": "photos/floor/dj-yucheon1-130.svg?v=1",
+  "165": "photos/floor/dj-yucheon1-165.svg?v=1"
+ },
+ "유천2차현대아파트|대전광역시 중구 유천동": {
+  "85": "photos/floor/dj-yucheon2-85.svg?v=1"
+ },
+ "태평삼부1차|대전광역시 중구 태평동": {
+  "58": "photos/floor/dj-sambu1-58.svg?v=1",
+  "71": "photos/floor/dj-sambu1-71.svg?v=1"
+ },
+ "샘물타운|대전광역시 유성구 원내동": {
+  "60": "photos/floor/dj-saemmul-60.svg?v=1",
+  "75": "photos/floor/dj-saemmul-75.svg?v=1",
+  "85": "photos/floor/dj-saemmul-85.svg?v=1",
+  "99": "photos/floor/dj-saemmul-99.svg?v=1"
+ },
+ "진잠타운|대전광역시 유성구 원내동": {
+  "50": "photos/floor/dj-jinjam-50.svg?v=1",
+  "60": "photos/floor/dj-jinjam-60.svg?v=1"
+ },
+ "한아름|대전광역시 유성구 원내동": {
+  "60": "photos/floor/dj-hanareum-wn-60.svg?v=1",
+  "85": "photos/floor/dj-hanareum-wn-85.svg?v=1",
+  "100": "photos/floor/dj-hanareum-wn-100.svg?v=1"
+ },
+ "송강그린|대전광역시 유성구 송강동": {
+  "60": "photos/floor/dj-songgang-gr-60.svg?v=1",
+  "85": "photos/floor/dj-songgang-gr-85.svg?v=1"
+ },
+ "대림두레|대전광역시 유성구 신성동": {
+  "85": "photos/floor/dj-dure-85.svg?v=1",
+  "109": "photos/floor/dj-dure-109.svg?v=1",
+  "120": "photos/floor/dj-dure-120.svg?v=1"
+ },
+ "럭키하나|대전광역시 유성구 신성동": {
+  "72": "photos/floor/dj-lucky-72.svg?v=1",
+  "84": "photos/floor/dj-lucky-84.svg?v=1",
+  "85": "photos/floor/dj-lucky-85.svg?v=1",
+  "116": "photos/floor/dj-lucky-116.svg?v=1",
+  "151": "photos/floor/dj-lucky-151.svg?v=1"
+ },
+ "청구나래|대전광역시 유성구 전민동": {
+  "53": "photos/floor/dj-narae-53.svg?v=1",
+  "70": "photos/floor/dj-narae-70.svg?v=1",
+  "85": "photos/floor/dj-narae-85.svg?v=1",
+  "100": "photos/floor/dj-narae-100.svg?v=1",
+  "118": "photos/floor/dj-narae-118.svg?v=1"
+ },
+ "삼성한울|대전광역시 유성구 신성동": {
+  "54": "photos/floor/dj-hanul-54.svg?v=1",
+  "72": "photos/floor/dj-hanul-72.svg?v=1",
+  "85": "photos/floor/dj-hanul-85.svg?v=1",
+  "100": "photos/floor/dj-hanul-100.svg?v=1",
+  "117": "photos/floor/dj-hanul-117.svg?v=1"
+ }
+}

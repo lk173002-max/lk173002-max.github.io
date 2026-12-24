@@ -44,7 +44,17 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261223b").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261225za").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  // 평형별 평면도 그림 (data/floor.json). { "단지이름|주소": { "전용㎡": "그림 경로" } }
+  let FLOOR = {};
+  fetch("data/floor.json?v=20261225za").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
+  function floorImg() {
+    const a = state.apt, f = a && FLOOR[a.name + "|" + a.addr];
+    const b = $('#qSizes button[aria-checked="true"]');
+    if (!f || !b || !b.dataset.min) return "";
+    const k = Object.keys(f).find((m) => Number(m) >= Number(b.dataset.min) && Number(m) <= Number(b.dataset.max));
+    return k ? f[k] : "";
+  }
   const doneOf = (a) => (a && DONE[a.name + "|" + a.addr]) || null;
   const norm = (s) => String(s || "").toLowerCase().replace(/[\s·\-()]/g, "").replace(/아파트$/, "");
   function loadApts() {
@@ -311,8 +321,20 @@
     box.innerHTML = html + `<button type="button" role="radio" aria-checked="false" data-v="잘 모르겠어요">잘 모르겠어요<small>상담 때 확인</small></button>`;
     $("#qToScope").disabled = true;
     $("#qPlan").hidden = true;
+    floorLink("");
     homeWinBox(); state.wins = null; state.est = null; state.base = null;
     state.range = null; $("#qRange").hidden = true;
+  }
+  // 평형을 누르면 그 평형 평면도를 바로 볼 수 있는 버튼을 보여 줍니다 (네이버 검색 새 창).
+  function floorLink(v) {
+    const p = $("#qFloor");
+    if (!p) return;
+    const a = state.apt, ok = a && v && v !== "잘 모르겠어요";
+    p.hidden = !ok;
+    if (!ok) { p.innerHTML = ""; return; }
+    const label = v.split(" ")[0], dong = String(a.addr || "").trim().split(" ").pop();
+    const q = encodeURIComponent(`${dong} ${a.name} ${label.replace("형", "")} 평면도`);
+    p.innerHTML = `<a href="https://search.naver.com/search.naver?query=${q}" target="_blank" rel="noopener">${esc(label)} 평면도 보기 ↗</a>`;
   }
   function radioGroup(box, onPick) {
     box.addEventListener("click", (e) => {
@@ -324,6 +346,7 @@
   }
   radioGroup($("#qSizes"), (v) => {
     state.size = v; $("#qToScope").disabled = false;
+    floorLink(v);
     // 평형을 누르면 금액 범위가 화면 가운데 오도록 내려 줍니다 (단지 정보가 길어 아래에 가려지지 않게).
     loadWins().then(() => { const b = $("#qBand"); if (!b.hidden) b.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   });
@@ -349,6 +372,9 @@
       <p class="band-note">연락처 없이 보는 금액 범위입니다. 상세 견적은 휴대폰 번호 확인 후 바로 보여 드립니다.</p>
       <p class="band-incl"><b>포함</b> 철거 · 폐기물 처리 · 시공비 · 부자재 · 보양 · 샷시 하부 타일 마감 · 내부 몰딩 마감</p>
       <p class="band-extra">최상층 · 확장 세대 · 사다리차를 못 쓰는 세대는 추가금이 있을 수 있습니다.</p>`;
+    const fi = floorImg();
+    if (fi) box.innerHTML += `<figure class="band-floor"><figcaption>${esc(state.size.split(" ")[0])} 평면도</figcaption><img src="${esc(fi)}" alt="${esc(state.apt.name)} ${esc(state.size.split(" ")[0])} 평면도" loading="lazy"><small>같은 평형이라도 동·타입에 따라 구조가 조금 다를 수 있습니다.</small></figure>`;
+    const fl = $("#qFloor"); if (fl && fi) fl.hidden = true;
   }
   // 평형을 고르면 그 평형의 창 치수를 바로 보여 줍니다.
   function homeWinBox() {
@@ -449,12 +475,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261223b").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261225za").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261223b").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261223b").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261223b").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261225za").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261225za").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261225za").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
