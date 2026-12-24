@@ -108,5 +108,21 @@
  },
  "중산마을2단지코오롱아파트|경기도 고양일산동구 중산동": {
   "50": "photos/floor/jungsan2-50.svg?v=1"
+ },
+ "백석백송마을7단지임광|경기도 고양일산동구 백석동": {
+  "59": "photos/floor/baeksong7-59.svg?v=1",
+  "67": "photos/floor/baeksong7-67.svg?v=1",
+  "84": "photos/floor/baeksong7-84.svg?v=1"
+ },
+ "장항호수5단지청구|경기도 고양일산동구 장항동": {
+  "50": "photos/floor/hosu5-50.svg?v=1",
+  "68": "photos/floor/hosu5-68.svg?v=1",
+  "85": "photos/floor/hosu5-85.svg?v=1"
+ },
+ "중산마을6단지태영|경기도 고양일산동구 중산동": {
+  "84": "photos/floor/jungsan6-84.svg?v=1"
+ },
+ "백마역중앙하이츠빌1|경기도 고양일산동구 풍동": {
+  "85": "photos/floor/heightsville1-85.svg?v=1"
  }
 }
