@@ -111,7 +111,48 @@ function B(j) {
   };
 }
 
-const T = { A, B };
+//  C: 큰 평형 계단식 (왼쪽 현관 · 위 가운데 주방 · 방4~5) top[침실,주방,침실] bot[침실,(침실),거실,안방] left[발코니,침실,틈,현관,침실,발코니] right[발코니,침실,욕실]
+function C(j) {
+  const [a, b, c] = j.top, L = j.left, R = j.right, bt = j.bot, five = bt.length == 4;
+  const bl = bt[0], bl2 = five ? bt[1] : 0, lv = bt[five ? 2 : 1], ms = bt[five ? 3 : 2];
+  const l0 = L[0], yG = l0 + L[1], yE = yG + L[2], yR = yE + L[3], yBal = yR + L[4], H = yBal + L[5];
+  const r0 = R[0], r1 = r0 + R[1], yM = r1 + R[2];
+  const xB = a + b, W = a + b + c, sb = j.sideBath || 0, bw = sb ? Math.min(2800, c) : 2700, xM = bl + bl2 + lv;
+  const rooms = [
+    ['balcony', 0, 0, a, l0, '발코니'],
+    ['kitchen', a, 0, b, yE, '주방 · 식당', { f: 't' }],
+    ['balcony', xB, 0, c, r0, '발코니'],
+    ['bed', 0, l0, a, L[1], '침실', { f: 'tl' }],
+    ['store', 0, yG, Math.round(a * 0.6), L[2], ''],
+    ['hall', Math.round(a * 0.6), yG, a - Math.round(a * 0.6), L[2], ''],
+    ['bath', a, yE - 1800, 2200, 1800, '욕실'],
+    ['bed', xB, r0, c - sb, R[1], '침실', { f: 'tr', c: '#ddd3c3' }],
+    ...(sb ? [['bath', W - sb, r0, sb, R[1], '욕실']] : []),
+    [sb ? 'store' : 'bath', W - bw, r1, bw, R[2], sb ? '드레스룸' : '욕실'],
+    ['hall', xB, r1, c - bw, R[2], ''],
+    ['entrance', 0, yE, 1800, L[3], '현관'],
+    ['hall', 1800, yE, xB - 1800, L[3], ''],
+    ['bed', 0, yR, bl, L[4], '침실', { f: 'bl' }],
+    ...(five ? [['bed', bl, yR, bl2, L[4], '침실', { f: 'br' }]] : []),
+    ['living', bl + bl2, yR, lv, L[4], '거실', { f: 'l' }],
+    ['master', xM, yM, ms, yBal - yM, '안방', { f: 'br' }],
+    ['balcony', 0, yBal, W, L[5], '발코니', { f: 'l' }],
+  ];
+  if (yM < yR) rooms.splice(rooms.length - 2, 0, ['hall', xB, yE, Math.max(0, xM - xB), 0, '']);
+  const doors = [[a - 100, yG, 'U', 'L', 800], [a + 300, yE, 'U', 'R', 700], [xB + 200, r1, 'U', 'R', 800], [bl - 200, yR, 'D', 'L', 800], [xM + 200, yM, 'D', 'R', 900], [0, yE + 200, 'R', 'D', 900, 1]];
+  if (sb) doors.push([W - sb, r0 + R[1] - 200, 'R', 'U', 700]); else doors.push([W - bw, r1 + 300, 'R', 'D', 700]);
+  if (five) doors.push([bl + bl2 - 200, yR, 'D', 'L', 800]);
+  const xs = five ? [[0, bl], [bl, bl + bl2], [bl + bl2, xM], [xM, W]] : [[0, bl], [bl, xM], [xM, W]];
+  return {
+    W, H, rooms: rooms.filter(r => r[3] > 0 && r[4] > 0), doors,
+    win: [[500, l0, a - 500, l0], [xB + 500, r0, W - sb - 500, r0], ...xs.map(([x0, x1]) => [x0 + 500, yBal, x1 - 500, yBal])],
+    out: [[500, 0, a - 500, 0], [a + 600, 0, xB - 600, 0], [xB + 500, 0, W - 500, 0], ...xs.map(([x0, x1]) => [x0 + 400, H, x1 - 400, H])],
+    entry: [0, yE + Math.round(L[3] / 2), 'R'],
+    dims: { top: j.top, left: L, bottom: bt },
+  };
+}
+
+const T = { A, B, C };
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 for (const j of jobs) {
   let s = T[j.t](j);
