@@ -17,5 +17,20 @@
  "일산중산마을10단지경남동신|경기도 고양일산동구 중산동": {
   "74": "photos/floor/jungsan10-74.svg?v=1",
   "85": "photos/floor/jungsan10-85.svg?v=1"
+ },
+ "마두강촌마을8단지우방|경기도 고양일산동구 마두동": {
+  "85": "photos/floor/gangchon8-85.svg?v=1",
+  "135": "photos/floor/gangchon8-135.svg?v=1",
+  "164": "photos/floor/gangchon8-164.svg?v=1"
+ },
+ "백석백송마을5단지삼호풍림|경기도 고양일산동구 백석동": {
+  "60": "photos/floor/baeksong5-60.svg?v=1",
+  "85": "photos/floor/baeksong5-85.svg?v=1"
+ },
+ "마두백마마을6단지벽산|경기도 고양일산동구 마두동": {
+  "60": "photos/floor/baekma6-60.svg?v=1",
+  "85": "photos/floor/baekma6-85.svg?v=1",
+  "102": "photos/floor/baekma6-102.svg?v=1",
+  "135": "photos/floor/baekma6-135.svg?v=1"
  }
 }
