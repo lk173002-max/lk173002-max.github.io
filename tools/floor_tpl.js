@@ -159,6 +159,7 @@ for (const j of jobs) {
   const W = s.W, H = s.H; delete s.W; delete s.H;
   if (j.flip) s = vflip(s, H);
   if (j.mirror) s = mirror(s, W);
+  if (j.noDims) delete s.dims; else for (const h of j.hide || []) delete s.dims[h];
   const spec = { title: j.title, sub: j.sub, ...s };
   const file = path.join(__dirname, 'floor_specs', j.name + '.json');
   fs.writeFileSync(file, JSON.stringify(spec).replace(/\],\[/g, '],\n[') + '\n');
