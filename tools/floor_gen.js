@@ -123,8 +123,8 @@ function build(sp) {
   o.push((sp.out || []).map((w) => win(w, true)).join(""));
   // 입구
   if (sp.entry) {
-    const [ex, ey, d] = sp.entry, a = D[d], px = X(ex) - a[0] * 96, py = Y(ey) - a[1] * 62;
-    o.push(`<path d="M${r1(px)} ${r1(py)}l${a[0] * 16} ${a[1] * 16}m${-a[0] * 6 - a[1] * 5} ${-a[1] * 6 - a[0] * 5}l${a[0] * 6 + a[1] * 5} ${a[1] * 6 + a[0] * 5}l${-a[0] * 6 + a[1] * 5} ${-a[1] * 6 + a[0] * 5}" fill="none" stroke="#c8102e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="${r1(px - a[0] * 4 + (a[1] ? 0 : 0))}" y="${r1(py - a[1] * 6 + (a[1] ? (a[1] > 0 ? -4 : 14) : -12))}" font-size="11" font-weight="700" fill="#c8102e" letter-spacing="1">입구</text>`);
+    const [ex, ey, d] = sp.entry, a = D[d], px = X(ex) - a[0] * 96, py = Y(ey) - a[1] * 26;
+    o.push(`<path d="M${r1(px)} ${r1(py)}l${a[0] * 16} ${a[1] * 16}m${-a[0] * 6 - a[1] * 5} ${-a[1] * 6 - a[0] * 5}l${a[0] * 6 + a[1] * 5} ${a[1] * 6 + a[0] * 5}l${-a[0] * 6 + a[1] * 5} ${-a[1] * 6 + a[0] * 5}" fill="none" stroke="#c8102e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="${r1(px - a[0] * 4 + (a[1] ? -24 : 0))}" y="${r1(py - a[1] * 6 + (a[1] ? (a[1] > 0 ? 18 : 2) : -12))}" font-size="11" font-weight="700" fill="#c8102e" letter-spacing="1">입구</text>`);
   }
   // 방 이름
   const big = [], small = [];
