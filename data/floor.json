@@ -68,5 +68,24 @@
  "강촌마을3단지|경기도 고양일산동구 마두동": {
   "135": "photos/floor/gangchon3-135.svg?v=1",
   "153": "photos/floor/gangchon3-153.svg?v=1"
+ },
+ "백석백송마을8단지선경코오롱|경기도 고양일산동구 백석동": {
+  "51": "photos/floor/baeksong8-51.svg?v=1",
+  "71": "photos/floor/baeksong8-71.svg?v=1",
+  "85": "photos/floor/baeksong8-85.svg?v=1"
+ },
+ "백석백송마을9단지두산|경기도 고양일산동구 백석동": {
+  "60": "photos/floor/baeksong9-60.svg?v=1",
+  "71": "photos/floor/baeksong9-71.svg?v=1",
+  "85": "photos/floor/baeksong9-85.svg?v=1"
+ },
+ "백송3단지한신아파트|경기도 고양일산동구 백석동": {
+  "38": "photos/floor/hansin3-38.svg?v=1",
+  "50": "photos/floor/hansin3-50.svg?v=1",
+  "53": "photos/floor/hansin3-53.svg?v=1"
+ },
+ "백송3단지 우성아파트|경기도 고양일산동구 백석동": {
+  "50": "photos/floor/woosung3-50.svg?v=1",
+  "53": "photos/floor/woosung3-53.svg?v=1"
  }
 }
