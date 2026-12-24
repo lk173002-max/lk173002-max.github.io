@@ -319,5 +319,40 @@
  },
  "달빛마을3단지|경기도 고양덕양구 화정동": {
   "85": "photos/floor/dalbit3-85.svg?v=1"
+ },
+ "중동포도마을삼보|경기도 부천원미구 중동": {
+  "60": "photos/floor/podo-60.svg?v=1",
+  "75": "photos/floor/podo-75.svg?v=1",
+  "85": "photos/floor/podo-85.svg?v=1"
+ },
+ "중동포도마을영남|경기도 부천원미구 중동": {
+  "60": "photos/floor/podo-60.svg?v=1",
+  "75": "photos/floor/podo-75.svg?v=1",
+  "85": "photos/floor/podo-85.svg?v=1"
+ },
+ "중동연화마을건영|경기도 부천원미구 중동": {
+  "54": "photos/floor/yeonhwa-gy-54.svg?v=1",
+  "76": "photos/floor/yeonhwa-gy-76.svg?v=1",
+  "84": "photos/floor/yeonhwa-gy-84.svg?v=1"
+ },
+ "중동연화마을대원|경기도 부천원미구 중동": {
+  "50": "photos/floor/yeonhwa-dw-50.svg?v=1",
+  "85": "photos/floor/yeonhwa-dw-85.svg?v=1",
+  "127": "photos/floor/yeonhwa-dw-127.svg?v=1"
+ },
+ "중동연화마을쌍용|경기도 부천원미구 중동": {
+  "60": "photos/floor/yeonhwa-sy-60.svg?v=1",
+  "85": "photos/floor/yeonhwa-sy-85.svg?v=1",
+  "102": "photos/floor/yeonhwa-sy-102.svg?v=1",
+  "134": "photos/floor/yeonhwa-sy-134.svg?v=1"
+ },
+ "상동한아름한국|경기도 부천원미구 상동": {
+  "48": "photos/floor/hanareum-hk-48.svg?v=1",
+  "59": "photos/floor/hanareum-hk-59.svg?v=1",
+  "72": "photos/floor/hanareum-hk-72.svg?v=1"
+ },
+ "상동한아름동원|경기도 부천원미구 상동": {
+  "59": "photos/floor/hanareum-dw-59.svg?v=1",
+  "85": "photos/floor/hanareum-dw-85.svg?v=1"
  }
 }
