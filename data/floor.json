@@ -757,5 +757,40 @@
  "황실타운아파트|대전광역시 서구 월평동": {
   "66": "photos/floor/dj-hwangsil-66.svg?v=1",
   "85": "photos/floor/dj-hwangsil-85.svg?v=1"
+ },
+ "공작한양아파트|대전광역시 서구 탄방동": {
+  "73": "photos/floor/dj-gongjak-73.svg?v=1",
+  "85": "photos/floor/dj-gongjak-85.svg?v=1"
+ },
+ "개나리|대전광역시 서구 탄방동": {
+  "85": "photos/floor/dj-gaenari-85.svg?v=1"
+ },
+ "한가람|대전광역시 서구 탄방동": {
+  "40": "photos/floor/dj-hangaram-40.svg?v=1",
+  "60": "photos/floor/dj-hangaram-60.svg?v=1",
+  "85": "photos/floor/dj-hangaram-85.svg?v=1"
+ },
+ "강변금성백조아파트|대전광역시 서구 정림동": {
+  "60": "photos/floor/dj-gangbyeon-gs-60.svg?v=1",
+  "85": "photos/floor/dj-gangbyeon-gs-85.svg?v=1"
+ },
+ "가수원 계룡아파트|대전광역시 서구 가수원동": {
+  "59": "photos/floor/dj-gasuwon-gr-59.svg?v=1",
+  "81": "photos/floor/dj-gasuwon-gr-81.svg?v=1"
+ },
+ "은아2단지|대전광역시 서구 가수원동": {
+  "60": "photos/floor/dj-euna2-60.svg?v=1"
+ },
+ "대우꿈나무|대전광역시 서구 둔산동": {
+  "71": "photos/floor/dj-kkumnamu-71.svg?v=1",
+  "85": "photos/floor/dj-kkumnamu-85.svg?v=1"
+ },
+ "복수계룡|대전광역시 서구 복수동": {
+  "63": "photos/floor/dj-boksu-gr-63.svg?v=1",
+  "76": "photos/floor/dj-boksu-gr-76.svg?v=1"
+ },
+ "다모아타운|대전광역시 서구 월평동": {
+  "63": "photos/floor/dj-damoa-63.svg?v=1",
+  "84": "photos/floor/dj-damoa-84.svg?v=1"
  }
 }
