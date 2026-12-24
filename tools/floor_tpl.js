@@ -48,7 +48,7 @@ function vflip(s, H) {
 function A(j) {
   const [bL, liv, ent, b1, bR] = j.top, [, ms, bw, b3, bR2] = j.bot, [h1, h2] = j.left, [r1, r2] = j.right;
   const H = h1 + h2, entX = bL + liv, b1X = entX + ent, bRx = b1X + b1, bathX = bL + ms, b3X = bathX + bw, bR2x = b3X + b3, yb = r1 + r2;
-  const W = Math.max(bRx + bR, bR2x + bR2), two = j.baths == 2;
+  const W = Math.max(bRx + bR, bR2x + (bR2 < 900 ? 0 : bR2)), two = j.baths == 2;
   const rooms = [
     ['balcony', 0, 0, bL, H, '발코니'],
     ['living', bL, 0, liv + ent, h1, '거실', { f: 'l' }],
@@ -56,7 +56,7 @@ function A(j) {
     ['bed', b1X, 0, b1, r1, '침실', { f: 'tr' }],
     ['balcony', bRx, 0, bR, r1, '발코니'],
     ['kitchen', bathX, r1, bR2x - bathX, r2, two ? '주방 · 식당' : '주방', two ? { f: 't' } : { f: 't', noTable: 1 }],
-    ['balcony', bR2x, r1, bR2, H - r1, '발코니'],
+    ...(bR2 < 900 ? [] : [['balcony', bR2x, r1, bR2, j.b3open ? r2 : H - r1, '발코니']]),
     ['master', bL, h1, ms, h2, '안방', { f: 'bl' }],
   ];
   const shaft = [], doors = [[b1X, r1 - 100, 'R', 'U', 800], [bathX, h1 + 100, 'L', 'D', 800], [bathX + 200, yb, 'D', 'R', 700], [b3X + 200, yb, 'D', 'R', 800], [entX + 300, 0, 'D', 'R', 900, 1]];
@@ -69,11 +69,11 @@ function A(j) {
     shaft.push([bathX, H - 400, bw, 400]);
   }
   rooms.push(['bed', b3X, yb, b3, H - yb, '침실', { f: 'br', c: '#ddd3c3' }]);
-  const xr = bRx + bR, xr2 = bR2x + bR2;
+  const xr = bRx + bR, xr2 = bR2 < 900 ? bR2x : bR2x + bR2, nb = bR2 < 900;
   return {
     W, H, rooms, shaft, doors,
-    win: [[bL, 500, bL, h1 - 500], [bL, h1 + 500, bL, H - 600], [bRx, 400, bRx, r1 - 400], [bR2x, r1 + 500, bR2x, yb - 300], [bR2x, yb + 400, bR2x, H - 500]],
-    out: [[0, 500, 0, h1 - 500], [0, h1 + 500, 0, H - 600], [xr, 400, xr, r1 - 400], [xr2, r1 + 500, xr2, yb - 300], [xr2, yb + 400, xr2, H - 500]],
+    win: [[bL, 500, bL, h1 - 500], [bL, h1 + 500, bL, H - 600], [bRx, 400, bRx, r1 - 400], ...(nb ? [] : [[bR2x, r1 + 500, bR2x, yb - 300], ...(j.b3open ? [] : [[bR2x, yb + 400, bR2x, H - 500]])])],
+    out: [[0, 500, 0, h1 - 500], [0, h1 + 500, 0, H - 600], [xr, 400, xr, r1 - 400], [xr2, r1 + 500, xr2, yb - 300], [j.b3open ? bR2x : xr2, yb + 400, j.b3open ? bR2x : xr2, H - 500]],
     entry: [entX + 750, 0, 'D'],
     dims: { top: j.top, left: j.left, bottom: [bL, ms, bw, b3, bR2] },
   };
@@ -90,19 +90,22 @@ function B(j) {
     ['balcony', xB, 0, c, r0, '발코니'],
     ['bed', 0, l0, a, L[1], '침실', { f: 'tl' }],
     ['bed', xB, r0, c, R[1], '침실', { f: 'tr', c: '#ddd3c3' }],
-    ['bath', xB, r1, b1w, R[2], '욕실'],
-    ['bath', xB + b1w, r1 + 700, c - b1w, R[2] - 700, '욕실'],
+    ...(j.baths == 1 ? [['bath', xB, r1, c - 500, R[2], '욕실', { f: 'r' }]] : [['bath', xB, r1, b1w, R[2], '욕실'],
+    ['bath', xB + b1w, r1 + 700, c - b1w, R[2] - 700, '욕실']]),
     ['entrance', 0, l1, 1500, L[2], '현관'],
     ['hall', 1500, l1, xB - 1500, Math.max(L[2], r2 - l1), ''],
     ['living', 0, l2, lv, L[3], '거실', { f: 'l' }],
     ['master', lv, r2, ms, l3 - r2, '안방', { f: 'br' }],
     ['balcony', 0, l3, W, L[4], '발코니', { f: 'l' }],
   ];
+  const one = j.baths == 1, doors = [[a, l1 - 100, 'L', 'U', 800], [xB, r1 - 100, 'R', 'U', 800], [xB, r2 - 100, 'R', 'U', 700], [lv + 100, r2, 'D', 'R', 800], [0, l1 + 100, 'R', 'D', 900, 1]];
+  if (!one) doors.push([xB + b1w + 300, r2, 'U', 'R', 700]);
+  if (j.noA) rooms.shift();
   return {
-    W, H, rooms, shaft: [[xB + b1w, r1, c - b1w, 700]],
-    doors: [[a, l1 - 100, 'L', 'U', 800], [xB, r1 - 100, 'R', 'U', 800], [xB, r2 - 100, 'R', 'U', 700], [xB + b1w + 300, r2, 'U', 'R', 700], [lv + 100, r2, 'D', 'R', 800], [0, l1 + 100, 'R', 'D', 900, 1]],
-    win: [[600, l0, a - 600, l0], [xB + 600, r0, W - 600, r0], [800, l3, lv - 800, l3], [lv + 800, l3, W - 800, l3]],
-    out: [[400, 0, a - 400, 0], [a + 800, 0, xB - 800, 0], [xB + 400, 0, W - 400, 0], [400, H, W - 400, H]],
+    W, H, rooms, shaft: one ? [[W - 500, r1, 500, R[2]]] : [[xB + b1w, r1, c - b1w, 700]],
+    doors,
+    win: [...(j.noA ? [] : [[600, l0, a - 600, l0]]), [xB + 600, r0, W - 600, r0], [800, l3, lv - 800, l3], [lv + 800, l3, W - 800, l3]],
+    out: [j.noA ? [500, l0, a - 500, l0] : [400, 0, a - 400, 0], [a + 800, 0, xB - 800, 0], [xB + 400, 0, W - 400, 0], [400, H, W - 400, H]],
     entry: [0, l1 + 550, 'R'],
     dims: { top: j.top, left: L, bottom: j.bot },
   };
