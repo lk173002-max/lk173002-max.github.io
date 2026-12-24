@@ -122,3 +122,11 @@ button.done-head span{font-size:14px;font-weight:700;color:var(--ink-2);text-dec
 .foot-lite{padding:18px 20px 110px;text-align:center;font-size:13px;color:var(--ink-2);background:#fff}
 .foot-lite p{margin:0}
 .foot-lite a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 4px}
+
+.floor-link{margin:10px 0 0}
+.floor-link a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #d9dee5;border-radius:10px;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff}
+.floor-link a:hover{background:#f4f6f8}
+.band-floor{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);text-align:center}
+.band-floor figcaption{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.band-floor img{max-width:100%;height:auto;border-radius:8px}
+.band-floor small{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
