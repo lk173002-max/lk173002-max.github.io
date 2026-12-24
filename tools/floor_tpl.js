@@ -152,7 +152,35 @@ function C(j) {
   };
 }
 
-const T = { A, B, C };
+//  D: 복도식 소형 (왼쪽 현관 · 왼쪽 방 2 · 오른쪽 거실+안방) top[침실,주방,거실,발코니] bot[침실,욕실,안방,발코니] left[침실,현관,침실] right[거실,안방]
+function D(j) {
+  const [bW, kW, lW, balW] = j.top, [b2W, baW, mW] = j.bot, [bH, eH, b2H] = j.left, [lH, mH] = j.right;
+  const H = bH + eH + b2H, xL = bW + kW, xM = b2W + baW, xB = Math.max(xL + lW, xM + mW), W = xB + balW, y2 = bH + eH, baH = Math.min(b2H, 2300);
+  const rooms = [
+    ['bed', 0, 0, bW, bH, '침실', { f: 'tl' }],
+    ['kitchen', bW, 0, kW, bH, '주방', { f: 't', noTable: 1 }],
+    ['living', xL, 0, xB - xL, lH, '거실', { f: 't' }],
+    ['entrance', 0, bH, 1300, eH, '현관'],
+    ['hall', 1300, bH, xM - 1300, eH, ''],
+    ['hall', bW, bH, Math.max(0, xL - bW), Math.max(0, lH - bH), ''],
+    ['bed', 0, y2, b2W, b2H, '침실', { f: 'bl', c: '#ddd3c3' }],
+    ['hall', b2W, y2, baW, b2H - baH, ''],
+    ['bath', b2W, H - baH, baW, baH, '욕실', { f: 'b' }],
+    ['master', xM, lH, xB - xM, H - lH, '안방', { f: 'br' }],
+    ['balcony', xB, 0, balW, H - 800, '발코니'],
+    ['store', xB, H - 800, balW, 800, ''],
+  ].filter(r => r[3] > 0 && r[4] > 0);
+  return {
+    W, H, rooms,
+    doors: [[bW - 100, bH, 'U', 'L', 800], [b2W - 100, y2, 'D', 'L', 800], [xM - 200, H - baH, 'D', 'L', 700], [xM, lH + 100, 'R', 'D', 800], [0, bH + 200, 'R', 'D', 900, 1]],
+    win: [[xB, 300, xB, lH - 300], [xB, lH + 400, xB, H - 1200]],
+    out: [[0, 500, 0, bH - 500], [0, y2 + 500, 0, H - 500], [W, 300, W, lH - 300], [W, lH + 400, W, H - 1200]],
+    entry: [0, bH + Math.round(eH / 2) + 100, 'R'],
+    dims: { top: j.top, left: j.left, bottom: j.bot },
+  };
+}
+
+const T = { A, B, C, D };
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 for (const j of jobs) {
   let s = T[j.t](j);
