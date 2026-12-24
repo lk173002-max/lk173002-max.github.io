@@ -103,6 +103,11 @@
 <g fill="#857c72" font-size="11.500" font-weight="700" letter-spacing="1" stroke="#fbf7ee" stroke-width="3" stroke-linejoin="round" paint-order="stroke" stroke-opacity=".85">
 <text x="536" y="566">현관</text><text x="512" y="112">욕실</text><text x="506" y="208">욕실</text><text x="156" y="136">발코니</text><text x="864" y="340">발코니</text><text x="188" y="610">발코니</text><text x="864" y="86" font-size="10">실외기실</text>
 </g>
+<!-- 워터마크 -->
+<g transform="rotate(-28 510 350)" font-weight="900" fill="#c8102e" fill-opacity=".17" stroke="#fff" stroke-opacity=".35" stroke-width="1">
+<text x="510" y="342" font-size="54" letter-spacing="1">시공은 공간창호</text>
+<text x="510" y="408" font-size="58" letter-spacing="3">1577-2728</text>
+</g>
 <!-- 축척 -->
 <g stroke="#26221f" stroke-width="1" fill="none"><path d="M786 716h122M786 711v10M847 713v6M908 711v10"/></g>
 <rect x="786" y="714" width="61" height="4" fill="#26221f"/>

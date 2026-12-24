@@ -1,3 +1,9 @@
 {
-  "한빛아파트|대전광역시 유성구 어은동": { "72": "photos/floor/hanbit-eoeun-72.svg?v=1", "85": "photos/floor/hanbit-eoeun-85.svg?v=11" }
+ "한빛아파트|대전광역시 유성구 어은동": {
+  "72": "photos/floor/hanbit-eoeun-72.svg?v=2",
+  "85": "photos/floor/hanbit-eoeun-85.svg?v=12"
+ },
+ "마두백마마을5단지쌍용한성|경기도 고양일산동구 마두동": {
+  "85": "photos/floor/baekma5-madu-85.svg?v=1"
+ }
 }
