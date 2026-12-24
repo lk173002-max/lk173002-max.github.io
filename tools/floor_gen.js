@@ -12,7 +12,7 @@ function build(sp) {
   const s = 560 / Math.max(W, 8000), ox = 200, oy = 90;
   const X = (v) => r1(ox + v * s), Y = (v) => r1(oy + v * s), L = (v) => r1(v * s);
   const pw = L(W), ph = L(H), x1 = ox + pw, y1 = oy + ph;
-  const vb = [ox - 110, -84, pw + 220, ph + 90 + 84 + 150];
+  const vw = Math.max(pw + 220, 640), vb = [ox - 110 - (vw - pw - 220) / 2, -84, vw, ph + 90 + 84 + 150];
   const right = vb[0] + vb[2] - 36, left = vb[0] + 36;
   let o = [];
   o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(r1).join(" ")}" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" text-anchor="middle">`);
