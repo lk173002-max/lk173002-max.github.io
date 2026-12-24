@@ -875,5 +875,50 @@
  "태평삼부1차|대전광역시 중구 태평동": {
   "58": "photos/floor/dj-sambu1-58.svg?v=1",
   "71": "photos/floor/dj-sambu1-71.svg?v=1"
+ },
+ "샘물타운|대전광역시 유성구 원내동": {
+  "60": "photos/floor/dj-saemmul-60.svg?v=1",
+  "75": "photos/floor/dj-saemmul-75.svg?v=1",
+  "85": "photos/floor/dj-saemmul-85.svg?v=1",
+  "99": "photos/floor/dj-saemmul-99.svg?v=1"
+ },
+ "진잠타운|대전광역시 유성구 원내동": {
+  "50": "photos/floor/dj-jinjam-50.svg?v=1",
+  "60": "photos/floor/dj-jinjam-60.svg?v=1"
+ },
+ "한아름|대전광역시 유성구 원내동": {
+  "60": "photos/floor/dj-hanareum-wn-60.svg?v=1",
+  "85": "photos/floor/dj-hanareum-wn-85.svg?v=1",
+  "100": "photos/floor/dj-hanareum-wn-100.svg?v=1"
+ },
+ "송강그린|대전광역시 유성구 송강동": {
+  "60": "photos/floor/dj-songgang-gr-60.svg?v=1",
+  "85": "photos/floor/dj-songgang-gr-85.svg?v=1"
+ },
+ "대림두레|대전광역시 유성구 신성동": {
+  "85": "photos/floor/dj-dure-85.svg?v=1",
+  "109": "photos/floor/dj-dure-109.svg?v=1",
+  "120": "photos/floor/dj-dure-120.svg?v=1"
+ },
+ "럭키하나|대전광역시 유성구 신성동": {
+  "72": "photos/floor/dj-lucky-72.svg?v=1",
+  "84": "photos/floor/dj-lucky-84.svg?v=1",
+  "85": "photos/floor/dj-lucky-85.svg?v=1",
+  "116": "photos/floor/dj-lucky-116.svg?v=1",
+  "151": "photos/floor/dj-lucky-151.svg?v=1"
+ },
+ "청구나래|대전광역시 유성구 전민동": {
+  "53": "photos/floor/dj-narae-53.svg?v=1",
+  "70": "photos/floor/dj-narae-70.svg?v=1",
+  "85": "photos/floor/dj-narae-85.svg?v=1",
+  "100": "photos/floor/dj-narae-100.svg?v=1",
+  "118": "photos/floor/dj-narae-118.svg?v=1"
+ },
+ "삼성한울|대전광역시 유성구 신성동": {
+  "54": "photos/floor/dj-hanul-54.svg?v=1",
+  "72": "photos/floor/dj-hanul-72.svg?v=1",
+  "85": "photos/floor/dj-hanul-85.svg?v=1",
+  "100": "photos/floor/dj-hanul-100.svg?v=1",
+  "117": "photos/floor/dj-hanul-117.svg?v=1"
  }
 }
