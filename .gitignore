@@ -1,3 +1,7 @@
 node_modules/
 *.xlsx
 .DS_Store
+
+# 비공개 (홈페이지에 올리지 않음)
+.claude/
+CLAUDE.md
