@@ -233,3 +233,7 @@ button.done-head span{font-size:14px;font-weight:700;color:var(--ink-2);text-dec
 .basics-list b{display:block;font-size:17px}
 .basics-list div span{display:block;margin-top:3px;color:#d8ccc6;font-size:14.5px;line-height:1.55;word-break:keep-all}
 @media (min-width:900px){.basics-list{grid-template-columns:repeat(3,1fr);gap:14px}}
+
+/* 시공팀 소개: 현장 이야기 */
+.field-note{margin:16px 0 22px;padding:16px 18px;border-left:4px solid #aa2d29;border-radius:0 14px 14px 0;background:#f7f1ee;color:#3b302c;font-size:15.5px;line-height:1.65;word-break:keep-all}
+.field-note b{display:block;margin-bottom:4px;color:#aa2d29;font-size:14px}
