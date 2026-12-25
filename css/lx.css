@@ -237,3 +237,71 @@ button.done-head span{font-size:14px;font-weight:700;color:var(--ink-2);text-dec
 /* 시공팀 소개: 현장 이야기 */
 .field-note{margin:16px 0 22px;padding:16px 18px;border-left:4px solid #aa2d29;border-radius:0 14px 14px 0;background:#f7f1ee;color:#3b302c;font-size:15.5px;line-height:1.65;word-break:keep-all}
 .field-note b{display:block;margin-bottom:4px;color:#aa2d29;font-size:14px}
+
+/* ===== 디자인 다듬기 (2026-12-25): "실측 도면" 느낌을 한 가지 말투로 씁니다 ===== */
+/* 글자 체계: 큰 제목은 더 크고 촘촘하게, 설명은 가볍게 */
+h2{font-size:clamp(27px,6.6vw,46px);line-height:1.2;letter-spacing:-.045em;text-wrap:balance}
+.sec h2{font-weight:800}
+.sec-lead{font-size:16.5px;line-height:1.7;max-width:32em;text-wrap:pretty}
+.sec{padding:72px 0}
+@media (min-width:900px){.sec{padding:120px 0}}
+
+/* 제목 위 영어 꼬리표 대신 치수선 표시 */
+.kicker{display:block;width:56px;height:9px;margin:0 0 18px;font-size:0;letter-spacing:0;border-left:2px solid #aa2d29;border-right:2px solid #aa2d29;background:linear-gradient(#aa2d29,#aa2d29) center/100% 2px no-repeat}
+.homevids .kicker,.basics .kicker{border-color:#ff9384;background-image:linear-gradient(#ff9384,#ff9384)}
+
+/* 첫 화면 */
+.hero2 h1{font-size:clamp(38px,10.4vw,80px);line-height:1.08;letter-spacing:-.055em;margin-bottom:20px;text-wrap:balance}
+.hero2 h1 em{color:#fff}
+.hero2 .lead{font-size:16.5px;line-height:1.7;max-width:28em;color:#e6dcd7}
+.hero2 .find-title{font-size:15px;font-weight:600;color:#e6dcd7}
+.hero2 .find-title b{color:inherit;font-weight:600}
+.hero2 .apt-search{border-radius:8px;padding:5px;outline:1px solid rgba(255,255,255,.55);outline-offset:5px}
+.hero2 .apt-search button{border-radius:5px}
+.hero2 .hero2-badges{gap:0 18px;margin-top:30px}
+.hero2 .hero2-badges li{background:none;border:0;padding:0;border-radius:0;backdrop-filter:none;font-size:14.5px;font-weight:600;color:#f1e9e5}
+.hero2 .hero2-badges li::before{width:2px;height:13px;border-radius:0;background:#ff9384}
+
+/* 어두운 구역: 아주 옅은 도면 격자 */
+.basics,.homevids{background-color:#1a1210;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px}
+
+/* 기본 시공: 카드 대신 눈금이 이어지는 순서 */
+.basics-list{gap:0;margin-top:34px}
+.basics-list li{display:grid;grid-template-columns:38px 1fr;gap:0;padding:0;background:none;border:0;border-radius:0}
+.basics-no{font-size:14px;font-weight:700;padding-top:4px;letter-spacing:.02em}
+.basics-list li>div{position:relative;padding:0 0 28px 22px;border-left:1px solid rgba(255,255,255,.28)}
+.basics-list li>div::before{content:"";position:absolute;left:-6px;top:13px;width:11px;height:1px;background:#ff9384}
+.basics-list li:last-child>div{padding-bottom:0}
+.basics-list b{font-size:19px;letter-spacing:-.02em}
+.basics-list div span{font-size:15px;line-height:1.6;max-width:30em}
+@media (min-width:900px){.basics-list{grid-template-columns:1fr 1fr;column-gap:64px}}
+
+/* 견적 계산 구역: 상자 대신 가는 선, 구조도는 도면 종이처럼 */
+.calc-list{gap:0;border-bottom:1px solid var(--line)}
+.calc-list li{padding:15px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.calc-fig{border-radius:4px;border-color:#d9cfc9;padding:10px;box-shadow:0 34px 60px -34px rgba(40,20,15,.55)}
+@media (min-width:900px){.calc-fig{transform:rotate(-1.2deg)}}
+
+/* 숫자 칸 */
+.stat b{font-weight:800;letter-spacing:-.05em}
+.stat span{font-size:13.5px;font-weight:500}
+
+/* 사진은 인화지처럼 각지게, 버튼은 조금 더 단단하게 */
+.flowpics figure{border-radius:4px}
+.flowpics figcaption{font-size:12.5px;font-weight:600}
+.homevid video{border-radius:8px}
+.btn{border-radius:8px;padding:15px 22px;font-size:16px}
+.midcta b{font-size:24px;letter-spacing:-.035em}
+.field-note{border-radius:0;background:none;padding:2px 0 2px 16px;border-left-width:2px}
+
+/* 등장 효과는 약하게 */
+.rv{transform:translateY(10px);transition-duration:.5s}
+
+/* GPT 의견 반영: 도면 장식은 아껴 씁니다 (격자는 시공 순서 구역만, 치수선은 핵심 구역 4곳만) */
+.homevids{background-image:none}
+.kicker{display:none;width:36px;height:7px;border-left-width:1px;border-right-width:1px;background-size:100% 1px}
+#basics .kicker,#calc .kicker,#team .kicker,#factory .kicker{display:block}
+@media (max-width:899px){.wrap{padding-left:24px;padding-right:24px}}
+.calc-fig{margin-left:-8px;margin-right:-8px}
+/* 넓은 화면: 시공 순서는 위에서 아래로 읽히게 두 단으로 */
+@media (min-width:900px){.basics-list{display:block;columns:2;column-gap:64px}.basics-list li{break-inside:avoid}}
