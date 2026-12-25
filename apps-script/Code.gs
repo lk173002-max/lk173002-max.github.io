@@ -105,8 +105,8 @@ function visit_(first) {
 }
 
 // ── 유입 기록: "광고유입" 시트에 날짜·출처별 숫자만 셉니다 (이름·전화 없음, 하루 3,000번까지)
-// 출처: 광고 주소 끝의 ?from=pl 같은 표시, 표시가 없으면 direct. 열: 방문 / 견적확인 / 문의 / 전화 / 문자
-const TRACK_EV = { visit: 3, view: 4, inquiry: 5, tel: 6, sms: 7 };
+// 출처: 광고 주소 끝의 ?from=pl 같은 표시, 표시가 없으면 direct. 열: 방문 / 견적확인 / 문의 / 전화 / 문자 / 카톡
+const TRACK_EV = { visit: 3, view: 4, inquiry: 5, tel: 6, sms: 7, kakao: 8 };
 function track_(src, ev) {
   src = String(src || "").toLowerCase(); const col = TRACK_EV[String(ev || "")];
   if (!/^[a-z0-9_-]{1,12}$/.test(src) || !col) return { ok: false, error: "bad value" };
@@ -116,11 +116,11 @@ function track_(src, ev) {
     if (n >= 3000) return { ok: true, skipped: true };
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     let sh = ss.getSheetByName("광고유입");
-    if (!sh) { sh = ss.insertSheet("광고유입"); sh.appendRow(["날짜", "출처", "방문", "견적확인", "문의", "전화", "문자"]); sh.setFrozenRows(1); }
+    if (!sh) { sh = ss.insertSheet("광고유입"); sh.appendRow(["날짜", "출처", "방문", "견적확인", "문의", "전화", "문자", "카톡"]); sh.setFrozenRows(1); }
     const day = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd"), last = sh.getLastRow();
     let row = 0;
     if (last >= 2) { const from = Math.max(2, last - 29), v = sh.getRange(from, 1, last - from + 1, 2).getDisplayValues(); for (let i = v.length - 1; i >= 0; i--) if (v[i][0] === day && v[i][1] === src) { row = from + i; break; } }
-    if (!row) { sh.appendRow([day, src, 0, 0, 0, 0, 0]); row = sh.getLastRow(); sh.getRange(row, 1).setNumberFormat("@"); }
+    if (!row) { sh.appendRow([day, src, 0, 0, 0, 0, 0, 0]); row = sh.getLastRow(); sh.getRange(row, 1).setNumberFormat("@"); }
     const c = sh.getRange(row, col); c.setValue((Number(c.getValue()) || 0) + 1);
     props.setProperty(key, String(n + 1));
     return { ok: true };

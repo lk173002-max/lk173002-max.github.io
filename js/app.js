@@ -44,10 +44,10 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261225zs").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261225zt").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
   // 평형별 평면도 그림 (data/floor.json). { "단지이름|주소": { "전용㎡": "그림 경로" } }
   let FLOOR = {};
-  fetch("data/floor.json?v=20261225zs").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
+  fetch("data/floor.json?v=20261225zt").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
   function floorImg() {
     const a = state.apt, f = a && FLOOR[a.name + "|" + a.addr];
     const b = $('#qSizes button[aria-checked="true"]');
@@ -471,12 +471,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261225zs").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261225zt").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261225zs").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261225zs").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261225zs").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261225zt").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261225zt").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261225zt").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -1212,7 +1212,7 @@
   const SRC = srcOf();
   function track(ev) { if (!API.track || document.documentElement.classList.contains("is-admin")) return; try { API.track(SRC, ev).catch(() => {}); } catch {} }
   try { const k = "gg_trk_" + today() + "_" + SRC; if (!localStorage.getItem(k)) { localStorage.setItem(k, "1"); track("visit"); } } catch {}
-  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"]'); if (a) track(a.getAttribute("href").startsWith("tel:") ? "tel" : "sms"); });
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href*="pf.kakao.com"]'); if (a) { const u = a.getAttribute("href"); track(u.startsWith("tel:") ? "tel" : u.startsWith("sms:") ? "sms" : "kakao"); } });
   // 오늘 방문자 수(맨 아래 작은 숫자). 같은 날 같은 기기는 한 번만 셉니다.
   if (API.visit) {
     let first = false;

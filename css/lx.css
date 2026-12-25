@@ -341,3 +341,10 @@ h2{font-size:clamp(27px,6.6vw,46px);line-height:1.2;letter-spacing:-.045em;text-
 }
 /* 표지 사진 아래쪽 글자가 잘리지 않게 아래 기준으로 맞춥니다 */
 .cases .case-img img{object-position:center bottom}
+
+/* 카톡 상담 버튼 (아래 고정 줄) */
+.dock{grid-template-columns:1fr 1fr 1fr 1.25fr;gap:5px;padding-left:6px;padding-right:6px}
+.dock-kakao{display:grid;gap:0;line-height:1.2;padding:8px 4px!important;background:#fee500;color:#191600;border:2px solid #fee500!important;text-align:center;border-radius:8px;font-weight:800;text-decoration:none}
+.dock-kakao small{font-size:11px;font-weight:700;opacity:.75}
+.dock a,.dock button{font-size:14px;padding-left:4px;padding-right:4px}
+.dock small{font-size:10.5px}
