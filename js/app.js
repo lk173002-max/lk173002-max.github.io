@@ -44,10 +44,10 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261225zc").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261225zf").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
   // 평형별 평면도 그림 (data/floor.json). { "단지이름|주소": { "전용㎡": "그림 경로" } }
   let FLOOR = {};
-  fetch("data/floor.json?v=20261225zc").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
+  fetch("data/floor.json?v=20261225zf").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
   function floorImg() {
     const a = state.apt, f = a && FLOOR[a.name + "|" + a.addr];
     const b = $('#qSizes button[aria-checked="true"]');
@@ -362,10 +362,10 @@
     $("#qPyeong").closest("label").hidden = curPy() > 0;
     if (!show) return;
     logView(state.apt ? state.apt.name : "", state.size.split(" ")[0]);
-    box.innerHTML = `<p class="band-label">${esc(state.apt ? state.apt.name : "")} ${esc(state.size.split(" ")[0])} 견적 준비 완료</p>
-      <p class="band-big">휴대폰 인증 후 금액 확인</p>
+    box.innerHTML = `<p class="band-label">${esc(state.apt ? state.apt.name : "")} ${esc(state.size.split(" ")[0])} </p>
+      <p class="band-big">견적이 준비됐습니다</p>
       <p class="band-sub"><b>LX하우시스 정품 창 · 정품 유리</b>부가세 포함 · ${esc({ out: "외부창만", all: "외부창 + 내부창", part: "고르신 창만" }[state.range] || "외부창")}</p>
-      <p class="band-note">아래 버튼을 누르고 휴대폰 인증을 하시면 견적 금액과 창별 내역을 바로 보여 드립니다.</p>
+      <p class="band-note">아래 버튼을 누르고 연락처를 남기시면 견적 금액과 창별 내역을 바로 보여 드립니다.</p>
       <p class="band-incl"><b>포함</b> 철거 · 폐기물 처리 · 시공비 · 부자재 · 보양 · 샷시 하부 타일 마감 · 내부 몰딩 마감</p>
       <p class="band-extra">최상층 · 확장 세대 · 사다리차를 못 쓰는 세대는 추가금이 있을 수 있습니다.</p>`;
     const fi = floorImg();
@@ -471,12 +471,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261225zc").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261225zf").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261225zc").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261225zc").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261225zc").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261225zf").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261225zf").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261225zf").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
