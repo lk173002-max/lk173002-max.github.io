@@ -86,10 +86,10 @@ function build(sp) {
     } else if (r.t === "balcony") {
       const hz = w >= h, c = k || (hz ? "r" : "b");
       const px = hz ? (c === "l" ? x + 28 : x + w - 28) : x + w / 2, py = hz ? y + h / 2 : c === "t" ? y + 28 : y + h - 28;
-      plants.push([px, py, Math.min(12, Math.min(w, h) / 3)]);
+      if (!r.o.open) plants.push([px, py, Math.min(12, Math.min(w, h) / 3)]);
       if (r.o.wash) f.push(`<rect x="${r1(x + 8)}" y="${r1(y + 8)}" width="30" height="30" rx="4" fill="#fff"/><circle cx="${r1(x + 23)}" cy="${r1(y + 23)}" r="9" fill="#e6eef2"/>`);
     } else if (r.t === "entrance") {
-      const hz = w >= h;
+      const hz = k ? "tb".includes(k) : w >= h;
       f.push(hz ? `<rect x="${r1(x + 4)}" y="${r1(k === "t" ? y + 3 : y + h - 16)}" width="${r1(w - 8)}" height="13" fill="#cdb594"/>` : `<rect x="${r1(k === "l" ? x + 3 : x + w - 16)}" y="${r1(y + 4)}" width="13" height="${r1(h - 8)}" fill="#cdb594"/>`);
     }
   }
@@ -97,7 +97,7 @@ function build(sp) {
   o.push(`<path d="${ln.join("")}" fill="none" stroke="#a69d92" stroke-width=".8"/>`);
   o.push(`<g fill="#8fa98a">${plants.map(([a, b, c]) => `<circle cx="${r1(a)}" cy="${r1(b)}" r="${r1(c)}"/>`).join("")}</g><g fill="#b4c8ae">${plants.map(([a, b, c]) => `<circle cx="${r1(a + c * 0.4)}" cy="${r1(b - c * 0.45)}" r="${r1(c * 0.55)}"/>`).join("")}</g>`);
   // 안쪽 벽
-  o.push(`<g fill="none" stroke="#26221f" stroke-width="6">` + rooms.filter((r) => !OPEN.includes(r.t)).map((r) => rect(r, "")).join("") + (sp.walls || []).map(([a, b, c, d]) => `<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}"/>`).join("") + `</g>`);
+  o.push(`<g fill="none" stroke="#26221f" stroke-width="6">` + rooms.filter((r) => !OPEN.includes(r.t) && !r.o.open).map((r) => rect(r, "")).join("") + (sp.walls || []).map(([a, b, c, d]) => `<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}"/>`).join("") + `</g>`);
   // 설비 칸
   for (const [a, b, c, d] of sp.shaft || []) o.push(`<rect x="${X(a)}" y="${Y(b)}" width="${L(c)}" height="${L(d)}" fill="#26221f"/><path d="M${X(a) + 3} ${Y(b) + 3}L${r1(X(a) + L(c) - 3)} ${r1(Y(b) + L(d) - 3)}M${r1(X(a) + L(c) - 3)} ${Y(b) + 3}L${X(a) + 3} ${r1(Y(b) + L(d) - 3)}" stroke="#f4f1eb" stroke-width="1.2"/>`);
   // 문: [경첩x, 경첩y, 문짝 방향, 벽 따라 열리는 방향, 폭mm, 바깥문 여부]
@@ -123,7 +123,7 @@ function build(sp) {
   o.push((sp.out || []).map((w) => win(w, true)).join(""));
   // 입구
   if (sp.entry) {
-    const [ex, ey, d] = sp.entry, a = D[d], px = X(ex) - a[0] * 96, py = Y(ey) - a[1] * 26;
+    const [ex, ey, d] = sp.entry, a = D[d], px = X(ex) - a[0] * (a[0] < 0 ? 66 : 96), py = Y(ey) - a[1] * 26;
     o.push(`<path d="M${r1(px)} ${r1(py)}l${a[0] * 16} ${a[1] * 16}m${-a[0] * 6 - a[1] * 5} ${-a[1] * 6 - a[0] * 5}l${a[0] * 6 + a[1] * 5} ${a[1] * 6 + a[0] * 5}l${-a[0] * 6 + a[1] * 5} ${-a[1] * 6 + a[0] * 5}" fill="none" stroke="#c8102e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="${r1(px - a[0] * 4 + (a[1] ? -24 : 0))}" y="${r1(py - a[1] * 6 + (a[1] ? (a[1] > 0 ? 18 : 2) : -12))}" font-size="11" font-weight="700" fill="#c8102e" letter-spacing="1">입구</text>`);
   }
   // 방 이름
