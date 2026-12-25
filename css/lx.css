@@ -221,3 +221,15 @@ button.done-head span{font-size:14px;font-weight:700;color:var(--ink-2);text-dec
 .midcta .btn{background:#fff;color:#86201d}
 .midcta .btn-line{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
 @media (min-width:900px){.midcta-in{grid-template-columns:1fr auto;align-items:center}}
+
+/* 기본에 충실한 시공 */
+.basics{background:#1a1210;color:#fff}
+.basics h2{color:#fff}
+.basics .kicker{color:#ff9384}
+.basics .sec-lead{color:#d8ccc6}
+.basics-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.basics-list li{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.basics-no{flex:0 0 auto;font-size:22px;font-weight:900;color:#ff9384;line-height:1.2;font-variant-numeric:tabular-nums}
+.basics-list b{display:block;font-size:17px}
+.basics-list div span{display:block;margin-top:3px;color:#d8ccc6;font-size:14.5px;line-height:1.55;word-break:keep-all}
+@media (min-width:900px){.basics-list{grid-template-columns:repeat(3,1fr);gap:14px}}
