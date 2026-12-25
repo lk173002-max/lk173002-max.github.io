@@ -80,7 +80,7 @@ function build(sp) {
       }
     } else if (r.t === "bath") {
       const c = k || "t", by = c.includes("b") ? y + h - 22 : y + 20;
-      f.push(`<circle cx="${r1(x + w * 0.3)}" cy="${r1(by)}" r="${Math.min(11, w * 0.13)}" fill="#fff"/><ellipse cx="${r1(x + w * 0.7)}" cy="${r1(by + (c.includes("b") ? -3 : 3))}" rx="10" ry="13" fill="#fff"/>`);
+      f.push(`<circle cx="${r1(x + w * (r.o.sx || 0.3))}" cy="${r1(by)}" r="${Math.min(11, w * 0.13)}" fill="#fff"/><ellipse cx="${r1(x + w * 0.7)}" cy="${r1(by + (c.includes("b") ? -3 : 3))}" rx="10" ry="13" fill="#fff"/>`);
       if (r.o.tub) { const tw = Math.min(34, w * 0.4); f.push(`<rect x="${r1(r.o.tub === "r" ? x + w - tw - 5 : x + 5)}" y="${r1(c.includes("b") ? y + 5 : y + 40)}" width="${r1(tw)}" height="${r1(h - 46)}" rx="12" fill="#fff"/>`); }
       ln.push(`M${r1(x + w / 2 + 2.5)} ${r1(y + h / 2)}a2.5 2.5 0 1 0 -5 0a2.5 2.5 0 1 0 5 0`);
     } else if (r.t === "balcony") {

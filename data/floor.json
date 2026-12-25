@@ -984,5 +984,23 @@
  },
  "시흥금강1차|경기도 시흥시 매화동": {
   "82": "photos/floor/sh-geumgang1-82.svg?v=1"
+ },
+ "대야벽산1차|경기도 시흥시 대야동": {
+  "77": "photos/floor/dy-byeoksan1-77.svg?v=1"
+ },
+ "서강2차|경기도 시흥시 대야동": {
+  "60": "photos/floor/dy-seogang2-60.svg?v=1",
+  "85": "photos/floor/dy-seogang2-85.svg?v=1"
+ },
+ "은행서해|경기도 시흥시 대야동": {
+  "60": "photos/floor/dy-seohae-60.svg?v=1"
+ },
+ "대야우남한신|경기도 시흥시 대야동": {
+  "60": "photos/floor/dy-unam-60.svg?v=1",
+  "85": "photos/floor/dy-unam-85.svg?v=1"
+ },
+ "대야우성2차아파트|경기도 시흥시 대야동": {
+  "42": "photos/floor/dy-useong2-42.svg?v=1",
+  "60": "photos/floor/dy-useong2-60.svg?v=1"
  }
 }
