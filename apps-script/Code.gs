@@ -39,6 +39,7 @@ function doPost(e) {
     if (p.action === "report") return out_(report_(p.no, p.phone, p.fields || {}));
     if (p.action === "visit") return out_(visit_(!!p.first));
     if (p.action === "view") return out_(view_(p.apt, p.size));
+    if (p.action === "track") return out_(track_(p.src, p.ev));
     return out_({ ok: false, error: "unknown action" });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
@@ -100,6 +101,29 @@ function visit_(first) {
     if (!first) return { ok: true, today: 0 };
     sh.appendRow([day, 1]); sh.getRange(sh.getLastRow(), 1).setNumberFormat("@");
     return { ok: true, today: 1 };
+  } finally { lock.releaseLock(); }
+}
+
+// ── 유입 기록: "광고유입" 시트에 날짜·출처별 숫자만 셉니다 (이름·전화 없음, 하루 3,000번까지)
+// 출처: 광고 주소 끝의 ?from=pl 같은 표시, 표시가 없으면 direct. 열: 방문 / 견적확인 / 문의 / 전화 / 문자
+const TRACK_EV = { visit: 3, view: 4, inquiry: 5, tel: 6, sms: 7 };
+function track_(src, ev) {
+  src = String(src || "").toLowerCase(); const col = TRACK_EV[String(ev || "")];
+  if (!/^[a-z0-9_-]{1,12}$/.test(src) || !col) return { ok: false, error: "bad value" };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties(), key = "track_" + today_(), n = Number(props.getProperty(key) || 0);
+    if (n >= 3000) return { ok: true, skipped: true };
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName("광고유입");
+    if (!sh) { sh = ss.insertSheet("광고유입"); sh.appendRow(["날짜", "출처", "방문", "견적확인", "문의", "전화", "문자"]); sh.setFrozenRows(1); }
+    const day = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd"), last = sh.getLastRow();
+    let row = 0;
+    if (last >= 2) { const from = Math.max(2, last - 29), v = sh.getRange(from, 1, last - from + 1, 2).getDisplayValues(); for (let i = v.length - 1; i >= 0; i--) if (v[i][0] === day && v[i][1] === src) { row = from + i; break; } }
+    if (!row) { sh.appendRow([day, src, 0, 0, 0, 0, 0]); row = sh.getLastRow(); sh.getRange(row, 1).setNumberFormat("@"); }
+    const c = sh.getRange(row, col); c.setValue((Number(c.getValue()) || 0) + 1);
+    props.setProperty(key, String(n + 1));
+    return { ok: true };
   } finally { lock.releaseLock(); }
 }
 
