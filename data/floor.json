@@ -951,5 +951,20 @@
  "광명상우2차|경기도 광명시 광명동": {
   "74": "photos/floor/gm-sangwoo2-74.svg?v=1",
   "83": "photos/floor/gm-sangwoo2-83.svg?v=1"
+ },
+ "소하미도2차|경기도 광명시 소하동": {
+  "60": "photos/floor/gm-mido2-60.svg?v=1",
+  "85": "photos/floor/gm-mido2-85.svg?v=1"
+ },
+ "소하미도3차|경기도 광명시 소하동": {
+  "60": "photos/floor/gm-mido3-60.svg?v=1",
+  "85": "photos/floor/gm-mido3-85.svg?v=1"
+ },
+ "성원|경기도 광명시 소하동": {
+  "85": "photos/floor/gm-seongwon-85.svg?v=1"
+ },
+ "개운고층|경기도 광명시 소하동": {
+  "81": "photos/floor/gm-gaeun-81.svg?v=1",
+  "82": "photos/floor/gm-gaeun-82.svg?v=1"
  }
 }
