@@ -130,3 +130,10 @@ button.done-head span{font-size:14px;font-weight:700;color:var(--ink-2);text-dec
 .band-floor figcaption{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:8px}
 .band-floor img{max-width:100%;height:auto;border-radius:8px}
 .band-floor small{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+
+/* 휴대폰 첫 화면에도 시공 사진 두 장을 보여 줍니다 */
+@media (max-width:899px){
+  .hero2-visual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero2-visual .shot{position:static;width:auto;transform:none;aspect-ratio:4/5;border-width:3px}
+  .hero2-visual .float{display:none}
+}

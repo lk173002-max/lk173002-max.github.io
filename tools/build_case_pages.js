@@ -102,7 +102,7 @@ ${same.length ? `<div class="cs-near"><h2>${esc(aptOf[c.id])} 다른 시공사�
     <p class="foot-big">전국 시공 가능</p>
     <a class="foot-tel" href="tel:15772728">1577-2728</a>
     <a class="foot-tel" href="tel:01089889723">010-8988-9723</a>
-    <p class="foot-small">아파트 샷시·창호 교체 · 원데이 시공 · AS 2년</p>
+    <p class="foot-small">아파트 샷시·창호 교체 · 원데이 시공 · 창틀 10년 보증 · AS 2년</p>
     <p class="foot-copy">© 공간창호</p>
   </div>
 </footer>
