@@ -348,3 +348,8 @@ h2{font-size:clamp(27px,6.6vw,46px);line-height:1.2;letter-spacing:-.045em;text-
 .dock-kakao small{font-size:11px;font-weight:700;opacity:.75}
 .dock a,.dock button{font-size:14px;padding-left:4px;padding-right:4px}
 .dock small{font-size:10.5px}
+
+/* 카톡 상담 버튼 (넓은 화면): 휴대폰에는 아래 고정 줄에 이미 있어 숨깁니다 */
+.btn.btn-kakao{display:none;background:#fee500!important;color:#191600!important;border:2px solid #fee500;border-radius:8px}
+.btn.btn-kakao:hover{background:#f5dc00!important;border-color:#f5dc00}
+@media (min-width:900px){.btn.btn-kakao{display:inline-flex;align-items:center;justify-content:center}}
