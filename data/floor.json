@@ -966,5 +966,23 @@
  "개운고층|경기도 광명시 소하동": {
   "81": "photos/floor/gm-gaeun-81.svg?v=1",
   "82": "photos/floor/gm-gaeun-82.svg?v=1"
+ },
+ "신천우남한신|경기도 시흥시 신천동": {
+  "60": "photos/floor/sh-unam-60.svg?v=1",
+  "85": "photos/floor/sh-unam-85.svg?v=1"
+ },
+ "신천상아아파트|경기도 시흥시 신천동": {
+  "68": "photos/floor/sh-sanga-68.svg?v=1"
+ },
+ "신천뉴월드|경기도 시흥시 신천동": {
+  "43": "photos/floor/sh-newworld-43.svg?v=1",
+  "60": "photos/floor/sh-newworld-60.svg?v=1",
+  "85": "photos/floor/sh-newworld-85.svg?v=1"
+ },
+ "매화금강2차|경기도 시흥시 매화동": {
+  "60": "photos/floor/sh-geumgang2-60.svg?v=1"
+ },
+ "시흥금강1차|경기도 시흥시 매화동": {
+  "82": "photos/floor/sh-geumgang1-82.svg?v=1"
  }
 }
