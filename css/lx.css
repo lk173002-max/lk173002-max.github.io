@@ -305,3 +305,23 @@ h2{font-size:clamp(27px,6.6vw,46px);line-height:1.2;letter-spacing:-.045em;text-
 .calc-fig{margin-left:-8px;margin-right:-8px}
 /* 넓은 화면: 시공 순서는 위에서 아래로 읽히게 두 단으로 */
 @media (min-width:900px){.basics-list{display:block;columns:2;column-gap:64px}.basics-list li{break-inside:avoid}}
+
+/* 검수 뒤 손질 (2026-12-25) */
+/* 첫 화면 배지: 휴대폰에서 한 줄에 들어가게 */
+@media (max-width:520px){.hero2 .hero2-badges{gap:0 12px}.hero2 .hero2-badges li{font-size:13px;gap:6px;white-space:nowrap}}
+/* "책임집니다" 4칸: 순서가 아니므로 번호를 빼고, 카드 대신 윗선 하나로 */
+.why-no{display:none}
+.why-card{border:0;border-top:2px solid #2a2422;border-radius:0;background:none;padding:18px 0 6px;overflow:visible}
+.why-card::after{display:none}
+.why-card:hover{transform:none;box-shadow:none}
+.why-card h3{margin-top:0;font-size:20px;letter-spacing:-.03em}
+/* SNS: 알록달록한 상자 대신 같은 톤의 차분한 목록 */
+.sns-card{background:#fff!important;color:#2a2422;border:1px solid var(--line);border-radius:8px;padding:18px 20px 16px}
+.sns-card b{font-size:19px;font-weight:800}
+.sns-card span{color:var(--ink-2);font-size:14.5px}
+.sns-card i{display:none}
+.sns-card:hover{transform:none;border-color:#aa2d29}
+/* 넓은 화면: 견적 순서 4칸을 한 줄에 */
+@media (min-width:900px){.flow-list{grid-template-columns:repeat(4,1fr)}}
+/* SNS 목록: 휴대폰에서 두 칸으로 줄여 짧게 */
+@media (max-width:899px){.sns{grid-template-columns:1fr 1fr;gap:10px}.sns-card{padding:14px 14px 12px}.sns-card b{font-size:17px}.sns-card span{font-size:13px}}
