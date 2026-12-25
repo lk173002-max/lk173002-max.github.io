@@ -44,10 +44,10 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261225za").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261225zs").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
   // 평형별 평면도 그림 (data/floor.json). { "단지이름|주소": { "전용㎡": "그림 경로" } }
   let FLOOR = {};
-  fetch("data/floor.json?v=20261225za").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
+  fetch("data/floor.json?v=20261225zs").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
   function floorImg() {
     const a = state.apt, f = a && FLOOR[a.name + "|" + a.addr];
     const b = $('#qSizes button[aria-checked="true"]');
@@ -347,13 +347,10 @@
   radioGroup($("#qSizes"), (v) => {
     state.size = v; $("#qToScope").disabled = false;
     floorLink(v);
-    // 평형을 누르면 금액 범위가 화면 가운데 오도록 내려 줍니다 (단지 정보가 길어 아래에 가려지지 않게).
+    // 평형을 누르면 안내 상자가 화면 가운데 오도록 내려 줍니다 (단지 정보가 길어 아래에 가려지지 않게).
     loadWins().then(() => { const b = $("#qBand"); if (!b.hidden) b.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   });
-  // 연락처 없이 먼저 보여 주는 예상 금액 범위. 정확한 금액과 창별 내역은 인증 뒤 결과 화면에서만 보입니다.
-  // 범위는 계산 금액의 -7% ~ +7% 를 10만원 단위로 넓혀 잡습니다.
-  const BAND = 0.07, B_UNIT = 100000;
-  const man = (v) => Math.round(v / 10000).toLocaleString("ko-KR");
+  // 평형을 고르면 나오는 안내 상자. 금액은 겉에 보여 주지 않고, 휴대폰 인증 뒤 결과 화면에서만 보입니다.
   function renderBand() {
     const box = $("#qBand");
     if (!box) return;
@@ -364,12 +361,11 @@
     $("#qToScope").textContent = r && r.vat > 0 ? "우리 집 상세 견적 보기" : "다음";
     $("#qPyeong").closest("label").hidden = curPy() > 0;
     if (!show) return;
-    const lo = Math.floor((r.vat * (1 - BAND)) / B_UNIT) * B_UNIT, hi = Math.ceil((r.vat * (1 + BAND)) / B_UNIT) * B_UNIT;
     logView(state.apt ? state.apt.name : "", state.size.split(" ")[0]);
-    box.innerHTML = `<p class="band-label">${esc(state.apt ? state.apt.name : "")} ${esc(state.size.split(" ")[0])} 예상 금액</p>
-      <p class="band-big">약 ${man(lo)}만 ~ ${man(hi)}만 원</p>
+    box.innerHTML = `<p class="band-label">${esc(state.apt ? state.apt.name : "")} ${esc(state.size.split(" ")[0])} </p>
+      <p class="band-big">견적이 준비됐습니다</p>
       <p class="band-sub"><b>LX하우시스 정품 창 · 정품 유리</b>부가세 포함 · ${esc({ out: "외부창만", all: "외부창 + 내부창", part: "고르신 창만" }[state.range] || "외부창")}</p>
-      <p class="band-note">연락처 없이 보는 금액 범위입니다. 상세 견적은 휴대폰 번호 확인 후 바로 보여 드립니다.</p>
+      <p class="band-note">아래 버튼을 누르고 연락처를 남기시면 견적 금액과 창별 내역을 바로 보여 드립니다.</p>
       <p class="band-incl"><b>포함</b> 철거 · 폐기물 처리 · 시공비 · 부자재 · 보양 · 샷시 하부 타일 마감 · 내부 몰딩 마감</p>
       <p class="band-extra">최상층 · 확장 세대 · 사다리차를 못 쓰는 세대는 추가금이 있을 수 있습니다.</p>`;
     const fi = floorImg();
@@ -475,12 +471,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261225za").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261225zs").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261225za").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261225za").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261225za").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261225zs").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261225zs").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261225zs").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -915,7 +911,7 @@
     // 금액이 나온 손님은 시기 화면을 건너뛰고, 시기는 연락처 화면에서 골라도 되고 안 골라도 됩니다.
     if (state.step === 2) {
       if (!state.when) state.when = "미선택";
-      $("#quoteForm").before($("#qWhenTitle"), $("#qWhen"));
+      $("#quoteForm .agree").before($("#qWhenTitle"), $("#qWhen"));
       $("#qWhenTitle").textContent = "언제쯤 시공하실 예정인가요? (선택)";
     }
     renderSummary();
@@ -1013,6 +1009,7 @@
     try {
       const res = await API.create(item);
       state.no = res.no; state.phone = item.phone;
+      track("inquiry");
       renderResult(item, r);
       showStep(6, false);
       loadBoard(1);
@@ -1175,7 +1172,8 @@
     update(no, phone, fields) { return this.call({ action: "update", no, phone, fields }); },
     report(no, phone, fields) { return this.call({ action: "report", no, phone, fields }); },
     visit(first) { return this.call({ action: "visit", first }); },
-    view(apt, size) { return this.call({ action: "view", apt, size }); }
+    view(apt, size) { return this.call({ action: "view", apt, size }); },
+    track(src, ev) { return fetch(CFG.API_URL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "track", src, ev }) }); }
   } : {
     all() { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } },
     async create(item) { const a = this.all(), no = Date.now(); a.unshift({ ...item, no, date: today(), state: "접수완료" }); localStorage.setItem(LS, JSON.stringify(a)); return { ok: true, no }; },
@@ -1198,7 +1196,23 @@
     const key = "gg_view_" + today() + "_" + apt + "_" + size;
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch { return; }
     API.view(apt, size).then(() => loadBoard(1)).catch(() => {});
+    track("view");
   }
+  // 어디서 들어온 손님인지(광고 주소 끝의 ?from=pl 같은 표시)를 날짜별 숫자로만 셉니다. 이름·전화는 보내지 않습니다.
+  // 표시는 7일 동안 기억하고, 표시 없이 들어온 손님은 "직접"으로 셉니다.
+  function srcOf() {
+    try {
+      const q = (new URLSearchParams(location.search).get("from") || "").toLowerCase();
+      if (/^[a-z0-9_-]{1,12}$/.test(q)) { localStorage.setItem("gg_src", JSON.stringify({ v: q, t: Date.now() })); return q; }
+      const s = JSON.parse(localStorage.getItem("gg_src") || "null");
+      if (s && Date.now() - s.t < 7 * 864e5) return s.v;
+    } catch {}
+    return "direct";
+  }
+  const SRC = srcOf();
+  function track(ev) { if (!API.track || document.documentElement.classList.contains("is-admin")) return; try { API.track(SRC, ev).catch(() => {}); } catch {} }
+  try { const k = "gg_trk_" + today() + "_" + SRC; if (!localStorage.getItem(k)) { localStorage.setItem(k, "1"); track("visit"); } } catch {}
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"]'); if (a) track(a.getAttribute("href").startsWith("tel:") ? "tel" : "sms"); });
   // 오늘 방문자 수(맨 아래 작은 숫자). 같은 날 같은 기기는 한 번만 셉니다.
   if (API.visit) {
     let first = false;
