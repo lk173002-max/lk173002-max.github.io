@@ -325,3 +325,19 @@ h2{font-size:clamp(27px,6.6vw,46px);line-height:1.2;letter-spacing:-.045em;text-
 @media (min-width:900px){.flow-list{grid-template-columns:repeat(4,1fr)}}
 /* SNS 목록: 휴대폰에서 두 칸으로 줄여 짧게 */
 @media (max-width:899px){.sns{grid-template-columns:1fr 1fr;gap:10px}.sns-card{padding:14px 14px 12px}.sns-card b{font-size:17px}.sns-card span{font-size:13px}}
+
+/* 다른 사이트 공부 뒤 손질 (2026-12-25): 사진을 더 크게, 상자 느낌은 덜어 냅니다 */
+/* 흐르는 사진 띠: 휴대폰에서 사진 한 장이 화면의 3분의 2쯤 차도록 */
+.flowpics figure{width:66vw;max-width:400px}
+/* 시공사례: 첫 사진은 크게 한 장, 나머지는 두 칸. 사진은 인화지처럼 각지게 */
+.case-img{border-radius:4px!important;box-shadow:none}
+.case:hover .case-img img{transform:none}
+.case b{font-size:15.5px;letter-spacing:-.02em}
+@media (max-width:899px){
+  .cases .case:first-child{grid-column:1/-1}
+  .cases .case:first-child .case-img{aspect-ratio:3/2}
+  .cases .case:first-child b{font-size:19px;margin-top:12px}
+  .cases .case:nth-child(8){display:none}
+}
+/* 표지 사진 아래쪽 글자가 잘리지 않게 아래 기준으로 맞춥니다 */
+.cases .case-img img{object-position:center bottom}
