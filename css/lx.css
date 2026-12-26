@@ -384,3 +384,6 @@ h2{font-size:clamp(27px,6.6vw,46px);line-height:1.2;letter-spacing:-.045em;text-
 .case-filter button[aria-pressed="true"]{background:#1a1210;border-color:#1a1210;color:#fff}
 .case .case-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .case-tags i{font-style:normal;font-size:12.5px;font-weight:600;line-height:1;padding:5px 8px;border-radius:4px;background:#f4eeeb;color:#4a3b36}
+
+/* 우리만 알아보는 표시: 실측 자료가 있는 집 */
+.res-mk{font-style:normal;margin-left:4px;opacity:.45;font-size:.8em}
