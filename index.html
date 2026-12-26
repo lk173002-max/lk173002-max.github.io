@@ -28,11 +28,11 @@
 {"@type":"Question","name":"누가 시공하나요?","acceptedAnswer":{"@type":"Answer","text":"대표가 직접 상담하고, 모든 현장을 공간창호 직영 시공팀이 직접 시공합니다."}},
 {"@type":"Question","name":"어느 지역까지 시공하나요?","acceptedAnswer":{"@type":"Answer","text":"전국 어디든 직접 방문해 실측하고 시공합니다. 전화 1577-2728 · 010-8988-9723."}}]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261225zy">
-<link rel="stylesheet" href="css/pro.css?v=20261225zy">
-<link rel="stylesheet" href="css/cases.css?v=20261225zy">
-<link rel="stylesheet" href="css/bright.css?v=20261225zy">
-<link rel="stylesheet" href="css/lx.css?v=20261225zy">
+<link rel="stylesheet" href="css/style.css?v=20261226a">
+<link rel="stylesheet" href="css/pro.css?v=20261226a">
+<link rel="stylesheet" href="css/cases.css?v=20261226a">
+<link rel="stylesheet" href="css/bright.css?v=20261226a">
+<link rel="stylesheet" href="css/lx.css?v=20261226a">
 </head>
 <body>
 
@@ -76,18 +76,23 @@
       <div class="hero2-copy">
         <p class="eyebrow"><img src="photos/lx-hausys-logo.png" alt="LX하우시스" width="888" height="144"> 뷰프레임 시공</p>
         <h1>공장에서 시공까지,<br><em>공간창호가 직접</em> 합니다</h1>
-        <p class="lead">하남 직영 공장에서 만든 창을 직영 시공팀이 보통 하루 만에 시공합니다. 아파트와 평형을 고르면 우리 집 창 구성에 맞춰 견적을 계산합니다.</p>
-        <p class="find-title"><b>우리 아파트 LX하우시스</b> 견적 보기</p>
+      </div>
+      <div class="hero2-card">
+        <p class="find-title">우리 아파트 LX하우시스 견적 보기</p>
         <div class="hero-find" id="heroFind">
         <form class="apt-search" id="heroSearch" role="search" autocomplete="off">
           <label for="heroQ" class="sr">아파트 이름</label>
           <input id="heroQ" name="q" type="search" placeholder="아파트 이름" enterkeyhint="search" aria-controls="heroSuggest" aria-autocomplete="list">
-          <button type="submit">LX하우시스 견적 보기</button>
+          <button type="submit">아파트 검색</button>
         </form>
         <ul class="hero-suggest" id="heroSuggest" aria-label="검색한 아파트" hidden></ul>
         <p class="sr" id="heroSuggestSr" aria-live="polite"></p>
         </div>
         <p class="hint" id="aptCount">전국 아파트 단지 정보를 불러오는 중입니다.</p>
+        <ol class="hero2-steps" aria-label="견적 보는 순서"><li>아파트 검색</li><li>평형 선택</li><li>창 구성 확인</li><li>견적 확인</li></ol>
+      </div>
+      <div class="hero2-more">
+        <p class="lead">하남 직영 공장에서 만든 창을 직영 시공팀이 보통 하루 만에 시공합니다. 아파트와 평형을 고르면 우리 집 창 구성에 맞춰 견적을 계산합니다.</p>
         <ul class="hero2-badges"><li>LX하우시스 정품</li><li>하청 없는 직영 시공</li><li>AS 10년 보증</li></ul>
       </div>
     </div>
@@ -167,6 +172,7 @@
         <div><p class="kicker">GALLERY</p><h2>직접 시공한 현장 사진</h2></div>
         <p class="sec-note" id="caseNote">공간창호가 직접 시공한 현장입니다.</p>
       </div>
+      <div class="case-filter" id="caseFilter" role="group" aria-label="제품별로 보기" hidden><button type="button" data-b="" aria-pressed="true">전체</button><button type="button" data-b="LX" aria-pressed="false">LX하우시스</button><button type="button" data-b="KCC" aria-pressed="false">KCC</button></div>
       <div class="cases" id="caseList"></div>
       <a class="btn cases-all" href="cases.html" id="caseAll">시공사례 전체 보기</a>
     </div>
@@ -620,10 +626,10 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=20261225zy"></script>
-<script src="js/app.js?v=20261225zy"></script>
-<script src="js/info.js?v=20261225zy"></script>
-<script src="js/homevids.js?v=20261225zy"></script>
+<script src="js/config.js?v=20261226a"></script>
+<script src="js/app.js?v=20261226a"></script>
+<script src="js/info.js?v=20261226a"></script>
+<script src="js/homevids.js?v=20261226a"></script>
 <script>
 (function(){var els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});

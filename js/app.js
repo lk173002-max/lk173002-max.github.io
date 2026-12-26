@@ -44,10 +44,10 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261225zy").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261226a").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
   // 평형별 평면도 그림 (data/floor.json). { "단지이름|주소": { "전용㎡": "그림 경로" } }
   let FLOOR = {};
-  fetch("data/floor.json?v=20261225zy").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
+  fetch("data/floor.json?v=20261226a").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
   function floorImg() {
     const a = state.apt, f = a && FLOOR[a.name + "|" + a.addr];
     const b = $('#qSizes button[aria-checked="true"]');
@@ -471,12 +471,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261225zy").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261226a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261225zy").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261225zy").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261225zy").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261226a").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261226a").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261226a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -1296,13 +1296,29 @@
 
   // ---------- 시공사례 ----------
   fetch("data/blog_cases.json").then((r) => r.json()).then((cases) => {
-    const box = $("#caseList");
+    const box = $("#caseList"), filter = $("#caseFilter");
     if (!cases.length) return;
-    box.innerHTML = cases.slice(0, 8).map((c) => `
+    // 꼬리표: 평형은 글 제목에 적힌 경우만, 날짜는 블로그 후기를 쓴 달
+    const tags = (c) => {
+      const py = (c.title.match(/(\d{2,3})\s*평/) || [])[1], ym = /^(\d{4})-(\d{2})/.exec(c.date || "");
+      return [py && py + "평", c.brand, ym && `후기 ${ym[1]}.${ym[2]}`].filter(Boolean).map((t) => `<i>${esc(t)}</i>`).join("");
+    };
+    // 제품을 고르면 전체 글에서 그 제품만 추려 앞 8곳을 보여 줍니다.
+    const draw = (brand) => {
+      box.innerHTML = cases.filter((c) => !brand || (c.brand || "").includes(brand)).slice(0, 8).map((c) => `
       <a class="case cs-card" href="cases/${esc(c.id)}.html">
         <div class="case-img"><img src="photos/blog/${esc(c.id)}/01.jpg" alt="${esc(c.title)} 시공 사진" loading="lazy" width="900" height="675"></div>
-        <b>${esc(c.title)}</b><span>${esc(c.region)} · 사진 ${c.n}장</span>
+        <b>${esc(c.title)}</b><span>${esc(c.region)} · 사진 ${c.n}장</span><span class="case-tags">${tags(c)}</span>
       </a>`).join("");
+    };
+    draw("");
+    filter.hidden = false;
+    filter.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      filter.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      draw(b.dataset.b);
+    });
     $("#caseAll").textContent = `시공사례 전체 보기 (${cases.length}곳)`;
     doneFeed(cases);
   }).catch(() => {});
