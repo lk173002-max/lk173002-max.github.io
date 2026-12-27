@@ -1002,5 +1002,29 @@
  "대야우성2차아파트|경기도 시흥시 대야동": {
   "42": "photos/floor/dy-useong2-42.svg?v=1",
   "60": "photos/floor/dy-useong2-60.svg?v=1"
+ },
+ "대야늘푸른벽산|경기도 시흥시 대야동": {
+  "85": "photos/floor/dy-npbyeoksan-85.svg?v=1",
+  "100": "photos/floor/dy-npbyeoksan-100.svg?v=1",
+  "135": "photos/floor/dy-npbyeoksan-135.svg?v=1"
+ },
+ "대야청구2차|경기도 시흥시 대야동": {
+  "60": "photos/floor/dy-cheonggu2-60.svg?v=1",
+  "85": "photos/floor/dy-cheonggu2-85.svg?v=1",
+  "102": "photos/floor/dy-cheonggu2-102.svg?v=1"
+ },
+ "삼보아파트|경기도 시흥시 대야동": {
+  "71": "photos/floor/dy-sambo-71.svg?v=1",
+  "78": "photos/floor/dy-sambo-78.svg?v=1",
+  "83": "photos/floor/dy-sambo-83.svg?v=1"
+ },
+ "대야우성1단지|경기도 시흥시 대야동": {
+  "102": "photos/floor/dy-useong1-102.svg?v=1",
+  "135": "photos/floor/dy-useong1-135.svg?v=1"
+ },
+ "대야청구1차|경기도 시흥시 대야동": {
+  "85": "photos/floor/dy-cheonggu1-85.svg?v=1",
+  "101": "photos/floor/dy-cheonggu1-101.svg?v=1",
+  "135": "photos/floor/dy-cheonggu1-135.svg?v=1"
  }
 }
