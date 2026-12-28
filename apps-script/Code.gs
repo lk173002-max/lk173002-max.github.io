@@ -29,7 +29,7 @@ function doPost(e) {
   try {
     const p = JSON.parse(e.postData.contents);
     if (p.action === "sms") return out_(smsSend_(p.phone));
-    if (p.action === "verify") return out_(smsVerify_(p.phone, p.code));
+    if (p.action === "verify") return out_(smsVerify_(p.phone, p.code, p));
     if (p.action === "create") return out_(create_(p.item || {}));
     if (p.action === "list") return out_(list_(Number(p.page) || 1, Math.min(Number(p.size) || 10, 30)));
     if (p.action === "check") return out_(check_(p.name, p.phone));
@@ -332,7 +332,19 @@ function smsSend_(phone) {
   } finally { lock.releaseLock(); }
 }
 
-function smsVerify_(phone, code) {
+// ── 휴대폰 인증을 마친 손님 기록: "인증기록" 시트 (동의한 경우에만, 문의를 안 남겨도 번호가 남음)
+function verified_(d, p) {
+  try {
+    if (!p || !p.agree) return;
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName("인증기록");
+    if (!sh) { sh = ss.insertSheet("인증기록"); sh.appendRow(["일시", "전화번호", "이름", "단지명", "평형"]); sh.setFrozenRows(1); }
+    sh.appendRow([Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy.MM.dd HH:mm"), d.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3"), clean_(p.name, 20), clean_(p.apt, 60), clean_(p.size, 40)]);
+    sh.getRange(sh.getLastRow(), 1, 1, 2).setNumberFormat("@");
+  } catch (err) { console.error("인증기록 저장 실패", err); }
+}
+
+function smsVerify_(phone, code, p) {
   const d = digits_(phone), cache = CacheService.getScriptCache();
   const props = PropertiesService.getScriptProperties(), phoneKey = "smsP_" + today_() + "_" + d;
   const again = () => Number(props.getProperty(phoneKey) || 0) < 2 ? "인증번호를 5번 틀렸습니다. 인증번호를 1번 더 받을 수 있습니다" : "인증번호를 여러 번 틀렸습니다. 오늘은 더 받을 수 없으니 전화로 문의해 주세요";
@@ -347,6 +359,7 @@ function smsVerify_(phone, code) {
   cache.remove("otp_" + d);
   const token = Utilities.getUuid();
   cache.put("tok_" + d, token, 1800);
+  verified_(d, p);
   return { ok: true, token };
 }
 

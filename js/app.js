@@ -44,10 +44,10 @@
   let aptsReady = null;
   // 블로그에 올린 실제 시공 단지 (tools/build_done.js → data/done.json). { "단지이름|주소": [{id,title,date}] }
   let DONE = {};
-  const doneReady = fetch("data/done.json?v=20261227a").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
+  const doneReady = fetch("data/done.json?v=20261228a").then((r) => r.json()).then((j) => (DONE = j)).catch(() => null);
   // 평형별 평면도 그림 (data/floor.json). { "단지이름|주소": { "전용㎡": "그림 경로" } }
   let FLOOR = {};
-  fetch("data/floor.json?v=20261227a").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
+  fetch("data/floor.json?v=20261228a").then((r) => r.json()).then((j) => (FLOOR = j)).catch(() => null);
   function floorImg() {
     const a = state.apt, f = a && FLOOR[a.name + "|" + a.addr];
     const b = $('#qSizes button[aria-checked="true"]');
@@ -471,12 +471,12 @@
   // ---------- 단지별 창 치수 자료 (공간창호 견적) ----------
   let EST = null, VERIFIED = {}, INNER = {}, INNER_STD = {};
   // 평면도·로드뷰로 확인한 창 구성 (없어도 동작합니다)
-  const verReady = fetch("data/verified.json?v=20261227a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
+  const verReady = fetch("data/verified.json?v=20261228a").then((r) => r.json()).then((j) => (VERIFIED = j)).catch(() => null);
   // 평면도로 확인한 내부창 개수 (없어도 동작합니다)
   // 평면도로 센 집들로 만든 평형 표준 (tools/build_inner_std.js)
-  fetch("data/inner_std.json?v=20261227a").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
-  fetch("data/inner.json?v=20261227a").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
-  const estReady = fetch("data/estimates.json?v=20261227a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
+  fetch("data/inner_std.json?v=20261228a").then((r) => r.json()).then((j) => (INNER_STD = j)).catch(() => null);
+  fetch("data/inner.json?v=20261228a").then((r) => r.json()).then((j) => (INNER = j)).catch(() => null);
+  const estReady = fetch("data/estimates.json?v=20261228a").then((r) => r.json()).then((j) => verReady.then(() => (EST = j))).catch(() => null);
   const won = (n) => Math.round(n).toLocaleString("ko-KR");
   function findData() {
     const none = { est: null, base: null };
@@ -956,6 +956,7 @@
     });
     send.addEventListener("click", async () => {
       if (!validPhone(f.phone.value)) { say("휴대폰 번호를 먼저 정확히 입력해 주세요."); f.phone.focus(); return; }
+      if (!f.agree.checked) { say("개인정보 수집·이용에 동의해 주세요. 인증하신 번호는 견적 상담을 위해 저장됩니다."); f.agree.focus(); return; }
       send.disabled = true; say("인증번호를 보내는 중…", true);
       try {
         await API.call({ action: "sms", phone: fmtPhone(f.phone.value) });
@@ -969,7 +970,7 @@
       const code = $("#qCode").value.trim();
       if (!/^\d{6}$/.test(code)) { say("인증번호 6자리를 입력해 주세요."); $("#qCode").focus(); return; }
       try {
-        const r = await API.call({ action: "verify", phone: fmtPhone(f.phone.value), code });
+        const r = await API.call({ action: "verify", phone: fmtPhone(f.phone.value), code, name: f.name.value.trim(), apt: state.apt ? state.apt.name : "", size: (state.size || "").split(" ")[0], agree: f.agree.checked });
         vf.token = r.token; vf.phone = digits(f.phone.value);
         $("#qCodeRow").hidden = true; send.hidden = true; say("✓ 휴대폰 인증이 완료되었습니다.", true);
       } catch (err) { say(err.message && err.message !== "fail" ? err.message : "인증하지 못했습니다. 다시 시도해 주세요."); }

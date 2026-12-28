@@ -28,11 +28,11 @@
 {"@type":"Question","name":"누가 시공하나요?","acceptedAnswer":{"@type":"Answer","text":"대표가 직접 상담하고, 모든 현장을 공간창호 직영 시공팀이 직접 시공합니다."}},
 {"@type":"Question","name":"어느 지역까지 시공하나요?","acceptedAnswer":{"@type":"Answer","text":"전국 어디든 직접 방문해 실측하고 시공합니다. 전화 1577-2728 · 010-8988-9723."}}]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261227a">
-<link rel="stylesheet" href="css/pro.css?v=20261227a">
-<link rel="stylesheet" href="css/cases.css?v=20261227a">
-<link rel="stylesheet" href="css/bright.css?v=20261227a">
-<link rel="stylesheet" href="css/lx.css?v=20261227a">
+<link rel="stylesheet" href="css/style.css?v=20261228a">
+<link rel="stylesheet" href="css/pro.css?v=20261228a">
+<link rel="stylesheet" href="css/cases.css?v=20261228a">
+<link rel="stylesheet" href="css/bright.css?v=20261228a">
+<link rel="stylesheet" href="css/lx.css?v=20261228a">
 </head>
 <body>
 
@@ -554,6 +554,7 @@
         <div class="hp" aria-hidden="true"><label>홈페이지<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label>이름 (필수)<input name="name" required maxlength="20" autocomplete="name"></label>
         <label>전화번호 (필수)<input name="phone" type="tel" inputmode="numeric" required maxlength="13" placeholder="010-0000-0000" autocomplete="tel"></label>
+        <label class="agree"><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다 (필수) <a href="#" data-open-privacy>내용 보기</a></label>
         <div class="verify" id="qVerify" hidden>
           <button type="button" class="btn btn-line btn-wide" id="qSmsSend">인증번호 받기</button>
           <div class="verify-row" id="qCodeRow" hidden>
@@ -565,7 +566,6 @@
         <label id="qAddrLabel">주소 (필수)<input name="address" required maxlength="80" placeholder="예) 경기 고양시 덕양구 행신동" autocomplete="street-address"></label>
         <label hidden>동·호수 (선택)<input name="unit" maxlength="20" placeholder="예) 101동 1203호"></label>
         <label id="qMemoLabel">문의 내용 (선택)<textarea name="memo" rows="3" maxlength="500" placeholder="현재 창 상태, 궁금한 점 등을 적어 주세요"></textarea></label>
-        <label class="agree"><input type="checkbox" name="agree" required> 개인정보 수집·이용에 동의합니다 (필수) <a href="#" data-open-privacy>내용 보기</a></label>
         <p class="form-msg" id="quoteMsg" role="alert"></p>
         <button class="btn btn-wide" type="submit" id="qSubmit">견적 확인하기</button>
       </form>
@@ -621,6 +621,7 @@
     <div class="sheet-top"><span></span><p class="sheet-title" id="pvTitle">개인정보 수집·이용 안내</p><button type="button" class="close" data-close>닫기</button></div>
     <div class="policy">
       <p><b>수집 항목</b> 이름, 전화번호, 주소·단지명, 평형, 문의 내용</p>
+      <p><b>수집 시점</b> 휴대폰 인증을 마치면 그때 입력하신 이름·전화번호와 보신 단지·평형이 저장됩니다.</p>
       <p><b>이용 목적</b> 견적 상담, 방문 실측 일정 안내, 시공 및 AS 연락</p>
       <p><b>보관 기간</b> 상담 종료 후 1년 (시공한 경우 AS 기간 종료 시까지). 삭제를 원하시면 1577-2728 또는 010-8988-9723으로 요청해 주세요.</p>
       <p>남겨주신 정보는 공간창호 외의 곳에 제공하지 않습니다. 동의하지 않으실 수 있으며, 이 경우 온라인 견적 접수 대신 전화로 상담받으실 수 있습니다.</p>
@@ -628,10 +629,10 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=20261227a"></script>
-<script src="js/app.js?v=20261227a"></script>
-<script src="js/info.js?v=20261227a"></script>
-<script src="js/homevids.js?v=20261227a"></script>
+<script src="js/config.js?v=20261228a"></script>
+<script src="js/app.js?v=20261228a"></script>
+<script src="js/info.js?v=20261228a"></script>
+<script src="js/homevids.js?v=20261228a"></script>
 <script>
 (function(){var els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
