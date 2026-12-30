@@ -403,3 +403,13 @@ h2{font-size:clamp(27px,6.6vw,46px);line-height:1.2;letter-spacing:-.045em;text-
 body{padding-bottom:76px}
 body:has(dialog[open]) .deskbar{display:none}
 }
+
+/* 견적 결과 화면: 다음 진행 순서와 카톡 상담 버튼 */
+.res-next{margin:18px 0 16px;padding:16px;border:1.5px solid #e6dcd7;border-radius:10px;background:#fff}
+.res-next h3{margin:0 0 12px;font-size:17px}
+.res-next ol{list-style:none;margin:0;padding:0;counter-reset:rn;display:grid;gap:12px}
+.res-next li{counter-increment:rn;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start}
+.res-next li::before{content:counter(rn);grid-row:1/3;width:28px;height:28px;border-radius:50%;background:#aa2d29;color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center}
+.res-next b{font-size:16px;line-height:1.5}
+.res-next span{grid-column:2;color:var(--ink-2);font-size:15px;line-height:1.5;word-break:keep-all}
+.done-actions .res-kakao,.done-actions .res-kakao:hover{background:#fee500;color:#191600;border:2px solid #fee500;margin-bottom:8px}
