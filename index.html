@@ -28,11 +28,11 @@
 {"@type":"Question","name":"누가 시공하나요?","acceptedAnswer":{"@type":"Answer","text":"대표가 직접 상담하고, 모든 현장을 공간창호 직영 시공팀이 직접 시공합니다."}},
 {"@type":"Question","name":"어느 지역까지 시공하나요?","acceptedAnswer":{"@type":"Answer","text":"전국 어디든 직접 방문해 실측하고 시공합니다. 전화 1577-2728 · 010-8988-9723."}}]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261228a">
-<link rel="stylesheet" href="css/pro.css?v=20261228a">
-<link rel="stylesheet" href="css/cases.css?v=20261228a">
-<link rel="stylesheet" href="css/bright.css?v=20261228a">
-<link rel="stylesheet" href="css/lx.css?v=20261228a">
+<link rel="stylesheet" href="css/style.css?v=20261231a">
+<link rel="stylesheet" href="css/pro.css?v=20261231a">
+<link rel="stylesheet" href="css/cases.css?v=20261231a">
+<link rel="stylesheet" href="css/bright.css?v=20261231a">
+<link rel="stylesheet" href="css/lx.css?v=20261231a">
 </head>
 <body>
 
@@ -420,6 +420,14 @@
   <button type="button" class="dock-quote" data-open-quote>우리 집 가격 보기</button>
 </div>
 
+<!-- 넓은 화면 하단 고정 줄 -->
+<div class="deskbar" aria-label="상담 바로가기">
+  <div class="wrap deskbar-in">
+    <p><b>공장에서 만들어 직접 시공합니다</b><span>견적은 무료, 실측도 무료입니다</span></p>
+    <div class="deskbar-btns"><button class="btn" type="button" data-open-quote>우리 아파트 견적 보기</button><a class="btn btn-line" href="tel:15772728">전화 1577-2728</a><a class="btn btn-kakao" href="https://pf.kakao.com/_evhDX/chat" target="_blank" rel="noopener">카톡 상담</a></div>
+  </div>
+</div>
+
 <!-- 시공 글을 견적 화면을 떠나지 않고 보는 창 -->
 <dialog class="sheet" id="caseView" aria-label="시공 글">
   <div class="case-top"><p>공간창호 시공 글</p><button type="button" class="btn" data-close>닫고 견적으로 돌아가기</button></div>
@@ -629,10 +637,10 @@
   </div>
 </dialog>
 
-<script src="js/config.js?v=20261228a"></script>
-<script src="js/app.js?v=20261228a"></script>
-<script src="js/info.js?v=20261228a"></script>
-<script src="js/homevids.js?v=20261228a"></script>
+<script src="js/config.js?v=20261231a"></script>
+<script src="js/app.js?v=20261231a"></script>
+<script src="js/info.js?v=20261231a"></script>
+<script src="js/homevids.js?v=20261231a"></script>
 <script>
 (function(){var els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
