@@ -92,7 +92,7 @@ ${body}<p class="cs-src">이 현장은 공간창호 블로그에도 올라와 �
 ${same.length ? `<div class="cs-near"><h2>${esc(aptOf[c.id])} 다른 시공사례</h2><div class="cases">${same.map(card).join("")}</div></div>\n` : ""}${near.length ? `<div class="cs-near"><h2>${esc(area(c.region))} 다른 시공사례</h2><div class="cases">${near.map(card).join("")}</div></div>\n` : ""}</main>
 <section class="cs-cta">
   <div class="wrap">
-    <p class="cs-cta-t">${esc(aptOf[c.id] || "우리 아파트")}도 연락처 없이 예상 금액부터 확인해 보세요</p>
+    <p class="cs-cta-t">${esc(aptOf[c.id] || "우리 아파트")}도 무료로 견적을 받아 보세요</p>
     <div class="cs-cta-b"><a class="btn" href="./#top">우리 아파트 견적 보기</a><a class="btn btn-line" href="tel:15772728">전화 상담 1577-2728</a><a class="btn btn-line" href="tel:01089889723">휴대폰 010-8988-9723</a></div>
   </div>
 </section>
@@ -106,6 +106,13 @@ ${same.length ? `<div class="cs-near"><h2>${esc(aptOf[c.id])} 다른 시공사�
     <p class="foot-copy">© 공간창호</p>
   </div>
 </footer>
+<!-- 휴대폰 하단 고정 버튼 -->
+<div class="dock">
+  <a href="tel:15772728" class="dock-call">전화 상담<small>1577-2728</small></a>
+  <a href="sms:01089889723" class="dock-sms">문자 상담<small>편하실 때 답장</small></a>
+  <a href="https://pf.kakao.com/_evhDX/chat" class="dock-kakao" target="_blank" rel="noopener">카톡 상담<small>채팅으로 문의</small></a>
+  <a href="./#top" class="dock-quote">우리 집 견적 보기</a>
+</div>
 </body>
 </html>
 `);

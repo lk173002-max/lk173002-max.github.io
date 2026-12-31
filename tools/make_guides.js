@@ -96,6 +96,13 @@ ${g.faq.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${a}</p><
     <p class="foot-copy">© 공간창호</p>
   </div>
 </footer>
+<!-- 휴대폰 하단 고정 버튼 -->
+<div class="dock">
+  <a href="tel:15772728" class="dock-call">전화 상담<small>1577-2728</small></a>
+  <a href="sms:01089889723" class="dock-sms">문자 상담<small>편하실 때 답장</small></a>
+  <a href="https://pf.kakao.com/_evhDX/chat" class="dock-kakao" target="_blank" rel="noopener">카톡 상담<small>채팅으로 문의</small></a>
+  <a href="./#top" class="dock-quote">우리 집 견적 보기</a>
+</div>
 </body>
 </html>
 `;

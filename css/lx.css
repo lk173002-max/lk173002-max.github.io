@@ -413,3 +413,4 @@ body:has(dialog[open]) .deskbar{display:none}
 .res-next b{font-size:16px;line-height:1.5}
 .res-next span{grid-column:2;color:var(--ink-2);font-size:15px;line-height:1.5;word-break:keep-all}
 .done-actions .res-kakao,.done-actions .res-kakao:hover{background:#fee500;color:#191600;border:2px solid #fee500;margin-bottom:8px}
+.dock a.dock-quote{display:grid;place-items:center}
