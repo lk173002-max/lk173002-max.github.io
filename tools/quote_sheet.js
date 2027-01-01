@@ -32,7 +32,7 @@ td.n{text-align:right}.big{display:flex;gap:16px}.box{flex:1;border:2px solid #0
 <table><tr><th>위치</th><th>가로(mm)</th><th>세로(mm)</th></tr>${wins.map((w) => `<tr><td>${esc(w.pos || "")}${w.kind ? " (" + esc(w.kind) + ")" : ""}</td><td>${w.w}</td><td>${w.h}</td></tr>`).join("")}
 <tr><td><b>합계</b></td><td colspan="2"><b>샷시 ${tot}평(자)</b></td></tr></table>
 <div class="big"><div class="box">LX하우시스 뷰프레임<b>${won(vat)}</b>부가세 포함 (미포함 ${won(up(est))})</div></div>
-<p class="note">${opt.memo ? esc(opt.memo) + "<br>" : ""}· 위 금액은 치수 기준 견적이며, 무료 실측 후 확정됩니다.<br>· 장비, 확장, 15층 이상 및 최상층 등 현장 상황에 따라 견적은 변동될 수 있습니다. 참고만 해 주세요.<br>· 시공은 하루에 끝나며(원데이 시공), AS는 2년입니다.</p>
+<p class="note">${opt.memo ? esc(opt.memo) + "<br>" : ""}· 위 금액은 치수 기준 견적이며, 무료 실측 후 확정됩니다.<br>· 장비, 확장, 15층 이상 및 최상층 등 현장 상황에 따라 견적은 변동될 수 있습니다. 참고만 해 주세요.<br>· 시공은 하루에 끝나며(원데이 시공), AS는 10년입니다.</p>
 <footer>공간창호 · ${PHONE} · 공간창호.kr</footer></html>`;
 (async () => {
   const { chromium } = require("playwright");
