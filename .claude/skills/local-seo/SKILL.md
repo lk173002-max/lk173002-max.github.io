@@ -22,7 +22,7 @@ node tools/seo_check.js
 ## 3. 구조화 데이터 (index.html 의 `application/ld+json`)
 - 현재 `HomeAndConstructionBusiness`. 필요하면 `areaServed`, `openingHoursSpecification`, `geo`, `priceRange`, `logo` 추가.
 - 자주 묻는 질문이 화면에 있으면 같은 내용으로 `FAQPage` 를 추가합니다(화면에 없는 질문은 넣지 않음).
-  좋은 질문 예: 시공 기간(하루), AS 기간(2년), 실측 비용, LX하우시스와 KCC 차이, 겨울 시공 가능 여부 — **답은 사용자에게 확인**.
+  좋은 질문 예: 시공 기간(하루), AS 기간(10년), 실측 비용, LX하우시스와 KCC 차이, 겨울 시공 가능 여부 — **답은 사용자에게 확인**.
 - 고친 뒤 JSON 문법은 `node tools/seo_check.js` 로 다시 확인합니다.
 
 ## 4. 검색엔진 등록 (사용자가 직접 해야 하는 일 안내)
